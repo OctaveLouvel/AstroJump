@@ -1,0 +1,9 @@
+build/*
+doc/*
+bin/*
+
+.vscode
+
+!*/.gitkeep 
+!doc/doxyfile
+!doc/mainpage.md
