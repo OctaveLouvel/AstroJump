@@ -10,14 +10,12 @@ class Planete {
 
     private:
     /**
-     * @param positionX : position en x de la planete
-     * @param positionY : position en y de la planete
+     * @param position : position de la planete
      * @param masse : masse de la planete
      * @param rayon : rayon de la planete
      * @param rayonAttraction : rayon d'attraction de la planete
      */
-    float positionX;
-    float positionY;
+    float position[2];
     float masse;
     float rayon;
     float rayonAttraction;
@@ -26,13 +24,12 @@ class Planete {
     /**
     * @brief Constructeur de la classe Planete
     *
-    * @param positionX : position en x de la planete
-    * @param positionY : position en y de la planete
+    * @param position : position de la planete
     * @param masse : masse de la planete
     * @param rayon : rayon de la planete
     * @param rayonAttraction : rayon
     */
-    Planete (float positionX, float positionY, float masse, float rayon, float rayonAttraction);
+    Planete (float position[], float masse, float rayon, float rayonAttraction);
 
     /**
      * @brief Destructeur de la classe Planete
@@ -40,17 +37,12 @@ class Planete {
     ~Planete();
 
     /**
-     * @brief Getter de la position en x de la planete
-     * @return Un réel qui représente la position X de la planète
+     * @brief Getter de la position de la planete
+     * @return Un tableau de deux réels qui représente la position X de la planète
      */
-    float getPositionX();
+    float* getPosition();
 
-    /**
-     * @brief Getter de la position en y de la planete
-     * @return Un réel qui représente la position Y de la planète
-     */
-    float getPositionY();
-
+   
     /**
      * @brief Getter de la masse de la planete
      * @return Un réel qui représente la masse de la planète
@@ -68,7 +60,12 @@ class Planete {
      * @return Un réel qui représente le rayon d'attraction de la planète
      */
     float getRayonAttraction();
-}
+
+    /**
+     * @brief Fonction de test de régression
+     */
+    void testRegression();
+};
 
 
 #endif
