@@ -1,14 +1,14 @@
 #include <iostream>
 #include "joueur.h"
 
-joueur::joueur(){
+Joueur:: Joueur(float pos[], float ori, float mas, float ray){
 
 }
 
-joueur::~joueur(){
+Joueur::~Joueur(){
 
 }
 
-void joueur::setVitesse(float vitX, float vitY){
+void Joueur::setVitesse(float vitX, float vitY){
     
 }
