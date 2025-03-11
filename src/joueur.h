@@ -2,20 +2,22 @@
 #define JOUEUR_H
 
 //Penser à faire la doc
-class joueur{
+class Joueur{
 private:
-    float positionX;
-    float poxitionY;
-    float vitesseX;
-    float vitesseY;
+    float position[2];
+    float vitesse[2];
     float orientation;
     float masse;
     float rayon;
     //Oxygene moduleOxygene
 public:
-    joueur(/* args */);
-    ~joueur();
-    void setVitesse(float vitX, float vitY);
+    Joueur(float pos[], float ori, float mas, float ray);
+    ~Joueur();
+    void setVitesse(float vit[]);
+    void setPosition();
+    void setOrientation(float angle);
+    float getMasse();
+    float getRayon();
 };
-
+ 
 #endif
