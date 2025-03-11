@@ -16,7 +16,6 @@ public:
     joueur(/* args */);
     ~joueur();
     void setVitesse(float vitX, float vitY);
-    void appliquerGravite();
 };
 
 #endif
