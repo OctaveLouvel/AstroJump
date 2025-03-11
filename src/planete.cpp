@@ -11,9 +11,7 @@ Planete::Planete(float pos[], float mas, float ray, float rayAtt) {
     rayonAttraction = rayAtt;
 }
 
-Planete::~Planete() {
-    cout << "Destruction de la planete" << endl;
-}
+Planete::~Planete() { }
 
 float* Planete::getPosition() {
     return position;
@@ -48,9 +46,6 @@ void Planete:: testRegression()
     assert(p.getMasse()==10);
     assert(p.getRayon()==5);
     assert(p.getRayonAttraction()==3);
-
-    cout<< "Test de la destruction"<<endl;
-    p.~Planete();
 
     cout<< "Tests ok"<<endl;
 }
