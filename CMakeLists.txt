@@ -3,7 +3,7 @@ project(Project-S)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../bin)
 set(SRCS_TXT ./src/affichageSDL.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
-set(STCS_SDL ./src/affichageTxt.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
+set(SRCS_SDL ./src/affichageTxt.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
 
 add_executable(test_txt ${SRCS_TXT})
 add_executable(test_sdl ${SRCS_SDL})
