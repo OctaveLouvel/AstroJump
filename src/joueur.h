@@ -13,7 +13,7 @@ private:
 public:
     Joueur(float pos[], float ori, float mas, float ray);
     ~Joueur();
-    void setVitesse(float vit[]);
+    void seDeplacer(); // void Vitesse(args)
     void setPosition();
     void setOrientation(float angle);
     float getMasse();
