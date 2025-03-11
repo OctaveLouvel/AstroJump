@@ -11,7 +11,7 @@ private:
     float rayon;
     //Oxygene moduleOxygene
 public:
-    Joueur(float pos[], float ori, float mas, float ray);
+    Joueur();
     ~Joueur();
     void seDeplacer(); // void Vitesse(args)
     void setPosition();
