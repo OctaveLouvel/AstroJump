@@ -64,7 +64,7 @@ class Planete {
     /**
      * @brief Fonction de test de régression
      */
-    void testRegression();
+    void static testRegression();
 };
 
 
