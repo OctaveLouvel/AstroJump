@@ -10,8 +10,6 @@ class AffichageTxt{
     public:
     AffichageTxt();
 
-    char* tabXYasChar(unsigned int x, unsigned int y);
-
     void afficherTxt();
 
     void getEvent();

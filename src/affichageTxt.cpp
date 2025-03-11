@@ -15,10 +15,6 @@ void AffichageTxt:: getEvent()
     jeu.impulsion(angle, intensite);
 }
 
-char* tabXYasChar()
-{
-    /
-}
 
 void AffichageTxt:: afficherTxt ()
 {
@@ -55,7 +51,5 @@ void AffichageTxt:: boucleTxt ()
         jeu.boucleJeu();
 
     } while (ok);
-    
-
 
 }
