@@ -6,10 +6,15 @@ using namespace std;
 class AffichageTxt{
     private:
     Jeu jeu;
-    
+
     public:
+    AffichageTxt();
 
-    void AfficherTxt(const Jeu & jeu);
+    char* tabXYasChar(unsigned int x, unsigned int y);
 
-    void GetEvent(const Jeu & jeu);
+    void afficherTxt();
+
+    void getEvent();
+
+    void boucleTxt();
 };
