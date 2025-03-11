@@ -1,12 +1,12 @@
 #ifndef PLANETE_H
 #define PLANETE_H
 
-class Planete {
-    /**
+/**
     * @class Planete
     *
     * @brief Une classe pour créer des Planete avec leur position, masse, rayon et rayon d'attraction
     */
+class Planete {
 
     private:
     /**
@@ -64,7 +64,7 @@ class Planete {
     /**
      * @brief Fonction de test de régression
      */
-    void static testRegression();
+    static void testRegression();
 };
 
 
