@@ -1,3 +1,6 @@
+#ifndef AFFICHAGETXT_H
+#define AFFICHAGETXT_H
+
 #include "jeu.h"
 #include <iostream>
 using namespace std;
@@ -16,3 +19,5 @@ class AffichageTxt{
 
     void boucleTxt();
 };
+
+#endif
