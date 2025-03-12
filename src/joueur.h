@@ -27,8 +27,11 @@ private:
 public:
     /**
      * @brief Constructeur de la classe Joueur
+     * 
+     * @param mas : masse du joueur (par défaut 1)
+     * @param ray : rayon du joueur (par défaut 1)
      */
-    Joueur();
+    Joueur(float mas, float ray);
     /**
      * @brief Destructeur de la classe Joueur
      */
