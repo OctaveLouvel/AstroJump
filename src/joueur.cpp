@@ -1,15 +1,20 @@
 #include <iostream>
 using namespace std;
 #include "joueur.h"
-
+#include <assert.h>
 
 Joueur:: Joueur(float mas=1, float ray=1){
+    acceleration[0]=0;
+    acceleration[1]=0;
     vitesse[0]=0;
     vitesse[1]=0;
     position[0]=0;
     position[1]=0;
     orientation=0;
+
+    assert(mas>0);
     masse=mas;
+    assert(ray>0);
     rayon=ray;
 }
 
@@ -32,6 +37,7 @@ void Joueur:: setAcceleration(float accX, float accY){
 }
 
 void Joueur:: setOrientation(float angle){
+    assert(angle>=0 && angle<=360);
     orientation=angle;
 }
 
@@ -53,4 +59,63 @@ float Joueur:: getMasse(){
 
 float Joueur:: getRayon(){
     return rayon;
+}
+
+void Joueur:: testRegressionJoueur()
+{
+    cout<<"creation du joueur"<<endl;
+    Joueur joueur1;
+    Joueur joueur2(2, 5);
+
+    cout<<"Test du constructeur"<<endl;
+    assert(joueur1.acceleration[0]==0);
+    assert(joueur1.acceleration[1]==0);
+    assert(joueur1.vitesse[0]==0);
+    assert(joueur1.vitesse[1]==0);
+    assert(joueur1.position[0]==0);
+    assert(joueur1.position[1]==0);
+    assert(joueur1.orientation==0);
+    assert(joueur1.masse==1);
+    assert(joueur1.rayon==1);
+
+    assert(joueur2.acceleration[0]==0);
+    assert(joueur2.acceleration[1]==0);
+    assert(joueur2.vitesse[0]==0);
+    assert(joueur2.vitesse[1]==0);
+    assert(joueur2.position[0]==0);
+    assert(joueur2.position[1]==0);
+    assert(joueur2.orientation==0);
+    assert(joueur2.masse==2);
+    assert(joueur2.rayon==5);
+
+    cout<<"Test des setters"<<endl;
+    joueur1.setPosition(1, 2);
+    assert(joueur1.position[0]==1);
+    assert(joueur1.position[1]==2);
+
+    joueur1.setVitesse(3, 4);
+    assert(joueur1.vitesse[0]==3);
+    assert(joueur1.vitesse[1]==4);
+
+    joueur1.setAcceleration(5, 6);
+    assert(joueur1.acceleration[0]==5);
+    assert(joueur1.acceleration[1]==6);
+
+    joueur1.setOrientation(7);
+    assert(joueur1.orientation==7);
+
+    cout<<"Test des getters"<<endl;
+    assert(joueur1.getPosition()[0]==1);
+    assert(joueur1.getPosition()[1]==2);
+
+    assert(joueur1.getVitesse()[0]==3);
+    assert(joueur1.getVitesse()[1]==4);
+
+    assert(joueur1.getAcceleration()[0]==5);
+    assert(joueur1.getAcceleration()[1]==6);
+
+    assert(joueur1.getMasse()==1);
+    assert(joueur1.getRayon()==1);
+
+    cout<<"Tests ok"<<endl;
 }

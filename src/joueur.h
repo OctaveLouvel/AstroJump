@@ -102,6 +102,12 @@ public:
      * @return Un réel qui représente le rayon du joueur
      */
     float getRayon();
+
+    /**
+     * @brief Fonction de test de régression de la classe Joueur
+     */
+    static void testRegressionJoueur();
+
 };
  
 #endif
