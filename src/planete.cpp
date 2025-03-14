@@ -29,11 +29,13 @@ float Planete::getRayonAttraction() {
     return rayonAttraction;
 }
 
-void Planete:: testRegression()
+void Planete:: testRegressionPlanete()
 {
-    cout<< "Test du constructeur"<<endl;
+    cout<< "création de la planète"<<endl;
     float pos[2]= {1, 2};
     Planete p(pos, 10, 5, 3);
+
+    cout<< "Test du constructeur"<<endl;
     assert(p.position[0]==1);
     assert(p.position[1]==2);
     assert(p.masse==10);

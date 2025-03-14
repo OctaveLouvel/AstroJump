@@ -62,9 +62,9 @@ class Planete {
     float getRayonAttraction();
 
     /**
-     * @brief Fonction de test de régression
+     * @brief Fonction de test de régression de la classe Planète
      */
-    static void testRegression();
+    static void testRegressionPlanete();
 };
 
 

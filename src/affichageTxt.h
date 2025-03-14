@@ -1,3 +1,6 @@
+#ifndef AFFICHAGETXT_H
+#define AFFICHAGETXT_H
+
 #include "jeu.h"
 #include <iostream>
 using namespace std;
@@ -6,10 +9,15 @@ using namespace std;
 class AffichageTxt{
     private:
     Jeu jeu;
-    
+
     public:
+    AffichageTxt();
 
-    void AfficherTxt(const Jeu & jeu);
+    void afficherTxt();
 
-    void GetEvent(const Jeu & jeu);
+    void getEvent();
+
+    void boucleTxt();
 };
+
+#endif
