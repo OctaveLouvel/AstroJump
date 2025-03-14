@@ -1,7 +1,7 @@
 #include "jeu.h"
 
 
-Jeu::Jeu(int h, int l){
+Jeu::Jeu(int h, int l) : j(0, 0) {
     hauteur = h;
     largeur = l;
     nbPlanete = 0;

@@ -53,11 +53,11 @@ float* Joueur:: getAcceleration(){
     return acceleration;
 }
 
-float Joueur:: getMasse(){
+float Joueur:: getMasse()const{
     return masse;
 }
 
-float Joueur:: getRayon(){
+float Joueur:: getRayon()const{
     return rayon;
 }
 

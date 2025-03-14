@@ -56,8 +56,8 @@ public:
     /**
      * @brief Setter de l'acceleration du joueur
      * 
-     * @param vitX : acceleration en x
-     * @param vitY : acceleration en y
+     * @param accX : acceleration en x
+     * @param accY : acceleration en y
      */
     void setAcceleration(float accX, float accY);
 
@@ -94,14 +94,14 @@ public:
      * 
      * @return Un réel qui représente la masse du joueur
      */
-    float getMasse();
+    float getMasse() const;
 
     /**
      * @brief Getter du rayon du joueur
      * 
      * @return Un réel qui représente le rayon du joueur
      */
-    float getRayon();
+    float getRayon() const;
 
     /**
      * @brief Fonction de test de régression de la classe Joueur
