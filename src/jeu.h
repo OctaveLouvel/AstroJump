@@ -28,7 +28,14 @@ public:
     ~Jeu();
     void lancerNiveau();
     void terminerNiveau();
+    /**
+     * @brief Charge le niveau @param numNiveau
+     *  **/
     void chargerNiveau(int numNiveau);
+    /**
+     * @brief Manipulations relative à une frame de jeu
+     *  **/
+    void boucleJeu();
 
 
     //Par rapport au joueur
