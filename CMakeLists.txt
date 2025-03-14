@@ -6,7 +6,7 @@ set(SRCS_TXT ./src/affichageSDL.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cp
 set(SRCS_SDL ./src/affichageTxt.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
 
 add_executable(test_txt ${SRCS_TXT})
-add_executable(test_sdl ${SRCS_SDL})
+#add_executable(test_sdl ${SRCS_SDL})
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -ggdb")
 

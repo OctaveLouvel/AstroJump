@@ -106,7 +106,7 @@ public:
     /**
      * @brief Fonction de test de régression de la classe Joueur
      */
-    static void testRegressionJoueur();
+    static void testRegression();
 
 };
  

@@ -27,7 +27,7 @@ class Planete {
     * @param position : position de la planete
     * @param masse : masse de la planete
     * @param rayon : rayon de la planete
-    * @param rayonAttraction : rayon
+    * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
     */
     Planete (float position[], float masse, float rayon, float rayonAttraction);
 
@@ -64,7 +64,7 @@ class Planete {
     /**
      * @brief Fonction de test de régression de la classe Planète
      */
-    static void testRegressionPlanete();
+    static void testRegression();
 };
 
 

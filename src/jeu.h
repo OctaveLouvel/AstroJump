@@ -4,9 +4,10 @@
 #include <iostream>
 #include <vector>
 #include <time.h>
+using namespace std;
+
 #include "joueur.h"
 #include "planete.h"
-using namespace std;
 
 /**
     * @class Jeu
@@ -33,6 +34,21 @@ public:
     //Par rapport au joueur
     void gravite();
     void impulsion(float orientation, float intensite);
+
+    //asseceurs
+    /**
+     * @return entier, le nombre de planetes 
+     *  **/
+    int getNbPlanetes()const;
+    /**
+     * @return Un pointeur sur le joueur
+     *  **/
+    Joueur& getJoueur()const;
+    /**
+     * @param indice l'indice de la planete recupérée
+     * @return Le tableau de planete
+     *  **/
+    Planete& getPlanete(int indice)const;
 
 };
 

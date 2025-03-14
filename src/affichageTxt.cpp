@@ -1,22 +1,22 @@
-#include <affichageTxt.h>
+#include "affichageTxt.h"
 #include <iostream>
 using namespace std;
 
-void AffichageTxt:: getEvent()
+void AffichageTxt::getEvent()
 {
     unsigned int angle, intensite;
 
-    cout<< "Se déplacer: "<<endl<<" Angle de déplacement (0° - 360°)"<<endl;
+    cout<< "Se déplacer: "<<endl<<" Angle de déplacement (0° <-> 360°)"<<endl;
     cin>>angle;
 
-    cout<< "Intensité du déplacement (0-10): "<<endl;
+    cout<< "Intensité du déplacement (0 <-> 10): "<<endl;
     cin>>intensite;
 
     jeu.impulsion(angle, intensite);
 }
 
 
-void AffichageTxt:: afficherTxt ()
+void AffichageTxt::afficherTxt()
 {
     cout<< "Position des planètes : "<<endl;
     for (int i=0; i<jeu.getNbPlanetes(); i++)
@@ -29,12 +29,12 @@ void AffichageTxt:: afficherTxt ()
     cout<<endl;
 
     cout<< "Le joueur est posé sur une planète: ";
-    if (jeu.getJoueur().getSurPlanete()) cout<<"oui"<<endl;
+    if (jeu.getJoueur().estSurPlanete()) cout<<"oui"<<endl;
     else cout<<"non"<<endl;
 
 }
 
-void AffichageTxt:: boucleTxt ()
+void AffichageTxt::boucleTxt()
 {
     int niveau;
     cout<<"Choixir niveau : 1";

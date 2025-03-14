@@ -61,7 +61,7 @@ float Joueur:: getRayon()const{
     return rayon;
 }
 
-void Joueur:: testRegressionJoueur()
+void Joueur:: testRegression()
 {
     cout<<"creation du joueur"<<endl;
     Joueur joueur1;

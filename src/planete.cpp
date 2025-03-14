@@ -29,7 +29,7 @@ float Planete::getRayonAttraction() {
     return rayonAttraction;
 }
 
-void Planete:: testRegressionPlanete()
+void Planete:: testRegression()
 {
     cout<< "création de la planète"<<endl;
     float pos[2]= {1, 2};
