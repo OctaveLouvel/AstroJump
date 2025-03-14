@@ -17,6 +17,8 @@ void Jeu::impulsion(float orientation, float intensite){
 }
 
 void Jeu::chargerNiveau(int num){
+    j.setPosition(50,50);
+
     tab_p.empty();
     float position[2] = {50,50};
     Planete p1(position, 10, 10, 20);

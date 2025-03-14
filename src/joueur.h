@@ -6,6 +6,7 @@ class Joueur{
 private:
     float position[2];
     float vitesse[2];
+    float acceleration[2];
     float orientation;
     float masse;
     float rayon;
@@ -13,11 +14,18 @@ private:
 public:
     Joueur();
     ~Joueur();
-    void seDeplacer(); // void Vitesse(args)
-    void setPosition();
+
+    //muttateur
+    void setPosition(float posX,float posY);
+    void setVitesse(float vitX,float vitY);
+    void setAcceleration(float accX,float accY);
     void setOrientation(float angle);
-    float getMasse();
-    float getRayon();
+    //asseceur
+    void getPosition(float pos[])const;
+    void getVitesse(float vit[])const;
+    void getAcceleration(float acc[])const;
+    float getMasse()const;
+    float getRayon()const;
 };
  
 #endif
