@@ -38,70 +38,57 @@ public:
     ~Joueur();
 
     /**
-     * @brief Setter de la position du joueur
-     * 
-     * @param posX : position en x
-     * @param posY : position en y
+     * @param posX : nouvelle position en x
+     * @param posY : nouvelle position en y
      */
     void setPosition(float posX, float posY); 
 
     /**
-     * @brief Setter de la vitesse du joueur
-     * 
-     * @param vitX : vitesse en x
-     * @param vitY : vitesse en y
+     * @param vitX : nouvelle vitesse en x
+     * @param vitY : nouvelle vitesse en y
      */
     void setVitesse(float vitX, float vitY);
     
     /**
-     * @brief Setter de l'acceleration du joueur
-     * 
-     * @param accX : acceleration en x
-     * @param accY : acceleration en y
+     * @param accX : nouvelle acceleration en x
+     * @param accY : nouvelle acceleration en y
      */
     void setAcceleration(float accX, float accY);
 
     /**
-     * @brief Setter de l'orientation du joueur
-     * 
-     * @param angle : orientation du joueur
+     * @param angle : nouvelle orientation du joueur
      */
     void setOrientation(float angle);
 
     /**
-     * @brief Getter de la position du joueur
-     * 
      * @return Un tableau de deux réels qui représente la position du joueur
      */
     float* getPosition();
 
     /**
-     * @brief Getter de la vitesse du joueur
-     * 
      * @return Un tableau de deux réels qui représente la vitesse du joueur
      */
     float* getVitesse();
 
     /**
-     * @brief Getter de l'acceleration du joueur
-     * 
      * @return Un tableau de deux réels qui représente l'acceleration du joueur
      */
     float* getAcceleration();
 
     /**
-     * @brief Getter de la masse du joueur
-     * 
      * @return Un réel qui représente la masse du joueur
      */
     float getMasse() const;
 
     /**
-     * @brief Getter du rayon du joueur
-     * 
      * @return Un réel qui représente le rayon du joueur
      */
     float getRayon() const;
+
+    /**
+     * @return Un booléen qui dit si le joeur est sur la surface de la planete en position de saut
+     */
+    bool estSurPlanete();
 
     /**
      * @brief Fonction de test de régression de la classe Joueur
