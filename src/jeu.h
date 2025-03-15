@@ -9,11 +9,13 @@ using namespace std;
 #include "joueur.h"
 #include "planete.h"
 
+class AffichageTxt;
+
 /**
-    * @class Jeu
-    *
-    * @brief La classe principale et le contôleur
-    */
+* @class Jeu
+*
+* @brief La classe principale et le contôleur
+*/
 class Jeu{
 private:
     int hauteur;
@@ -22,39 +24,58 @@ private:
     int nbPlanete;
     vector<Planete> tab_p;
     clock_t timer;
+    AffichageTxt& aff;
     
 public:
-    Jeu(int hauteur = 100, int largeur = 100);
+    /**
+     * @brief Constructeur de Jeu
+    */
+    Jeu(AffichageTxt& affichage, int hauteur = 100, int largeur = 100);
     ~Jeu();
+    /**
+     * @brief Lance le niveau qui as été chargé
+    */
     void lancerNiveau();
+    /**
+     * @brief Arrete le niveau en cours
+    */
     void terminerNiveau();
     /**
      * @brief Charge le niveau @param numNiveau
-     *  **/
+    */
     void chargerNiveau(int numNiveau);
     /**
      * @brief Manipulations relative à une frame de jeu
-     *  **/
+    */
     void boucleJeu();
 
 
     //Par rapport au joueur
+    /**
+     * @brief Applique la gravité au joueur
+    */
     void gravite();
+    /**
+     * @brief Donne une impulsion au joueur selon un angle et avec
+     * une certaine force
+     * @param orientation : entre 0 et 360
+     * @param intensite : entre 0 et 10
+    */
     void impulsion(float orientation, float intensite);
 
     //asseceurs
     /**
      * @return entier, le nombre de planetes 
-     *  **/
+    */
     int getNbPlanetes()const;
     /**
      * @return Un pointeur sur le joueur
-     *  **/
+    */
     Joueur& getJoueur()const;
     /**
      * @param indice l'indice de la planete recupérée
      * @return Le tableau de planete
-     *  **/
+    */
     Planete& getPlanete(int indice)const;
 
 };

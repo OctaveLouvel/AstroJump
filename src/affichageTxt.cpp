@@ -1,8 +1,12 @@
-#include "affichageTxt.h"
 #include <iostream>
 using namespace std;
 
-void AffichageTxt::getEvent()
+#include "affichageTxt.h"
+#include "jeu.h"
+
+AffichageTxt::AffichageTxt(){}
+
+string AffichageTxt::getEvent()
 {
     unsigned int angle, intensite;
 
@@ -12,7 +16,7 @@ void AffichageTxt::getEvent()
     cout<< "Intensité du déplacement (0 <-> 10): "<<endl;
     cin>>intensite;
 
-    jeu.impulsion(angle, intensite);
+    return angle+intensite;
 }
 
 
@@ -41,15 +45,5 @@ void AffichageTxt::boucleTxt()
     cin>>niveau;
     jeu.chargerNiveau(1);
     
-
-    bool ok = true;
-
-    do
-    {
-        afficherTxt();
-
-        jeu.boucleJeu();
-
-    } while (ok);
-
+    jeu.boucleJeu();
 }
