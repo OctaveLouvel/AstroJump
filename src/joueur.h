@@ -1,6 +1,12 @@
 #ifndef JOUEUR_H
 #define JOUEUR_H
 
+enum OuEstJoueur{
+    SUR_PLANETE,
+    DANS_ATTRACTION,
+    DANS_ESPACE
+};
+
 /**
 * @class Joueur
 *
@@ -22,6 +28,7 @@ private:
     float orientation;
     float masse;
     float rayon;
+    OuEstJoueur situation;
     //Oxygene moduleOxygene
 
 public:
@@ -86,14 +93,16 @@ public:
     float getRayon() const;
 
     /**
-     * @return Un booléen qui dit si le joeur est sur la surface de la planete en position de saut
-     */
-    bool estSurPlanete();
+     * @return La situation du joueur
+    */
+    OuEstJoueur getSituation()const;
 
     /**
      * @brief Fonction de test de régression de la classe Joueur
      */
     static void testRegression();
+
+    
 
 };
  

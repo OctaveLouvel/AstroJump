@@ -61,7 +61,8 @@ public:
      * @param orientation : entre 0 et 360
      * @param intensite : entre 0 et 10
     */
-    void impulsion(float orientation, float intensite);
+    void nouvellePosition (float orientation=0, float intensite=0);
+    //void impulsion(float orientation, float intensite);
 
     //asseceurs
     /**
@@ -77,7 +78,6 @@ public:
      * @return Le tableau de planete
     */
     Planete& getPlanete(int indice)const;
-
 };
 
 #endif

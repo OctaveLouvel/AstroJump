@@ -4,11 +4,16 @@ using namespace std;
 #include "affichageTxt.h"
 #include "jeu.h"
 
-AffichageTxt::AffichageTxt(){}
+//AffichageTxt::AffichageTxt(){}
 
-string AffichageTxt::getEvent()
+int* AffichageTxt::getEventTxt()
 {
-    unsigned int angle, intensite;
+    unsigned int angle, intensite, finDuJeu;
+
+    cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+    cin>>finDuJeu;
+
+    if (finDuJeu) return NULL;
 
     cout<< "Se déplacer: "<<endl<<" Angle de déplacement (0° <-> 360°)"<<endl;
     cin>>angle;
@@ -16,7 +21,9 @@ string AffichageTxt::getEvent()
     cout<< "Intensité du déplacement (0 <-> 10): "<<endl;
     cin>>intensite;
 
-    return angle+intensite;
+    int tab[2] = {angle, intensite};
+
+    return tab;
 }
 
 
@@ -45,5 +52,47 @@ void AffichageTxt::boucleTxt()
     cin>>niveau;
     jeu.chargerNiveau(1);
     
-    jeu.boucleJeu();
+    while(!finDuJeu)
+    {
+        afficherTxt();
+
+        switch (jeu.getJoueur().getSituation())
+        {
+            case SUR_PLANETE:
+                cout<<"Le joueur est sur une planète"<<endl;
+                int* event = getEventTxt();
+                if (event == NULL) finDuJeu = true;
+                else
+                {
+                    jeu.nouvellePosition(event[0], event[1]);
+                }
+                break;
+
+            case DANS_ATTRACTION:
+                cout<<"Le joueur est dans l'attraction d'une planète"<<endl;
+                jeu.nouvellePosition();
+                break;
+
+            case DANS_ESPACE:
+                bool changerDeDirection;
+                cout<<"Le joueur est dans l'espace"<<endl;
+                cout<<"Veux tu changer de direction ?"<<endl;
+
+                cin>>changerDeDirection;
+                if (changerDeDirection)
+                {
+                    int* event = getEventTxt();
+                    if (event == NULL) finDuJeu = true;
+                    else
+                    {
+                        jeu.nouvellePosition(event[0], event[1]);
+                    }
+                }
+                else 
+                {
+                    jeu.nouvellePosition();
+                }
+                break;
+        }
+    }
 }
