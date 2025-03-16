@@ -3,7 +3,7 @@ using namespace std;
 #include "joueur.h"
 #include <assert.h>
 
-Joueur:: Joueur(float mas=1, float ray=1){
+Joueur:: Joueur(float mas, float ray){
     acceleration[0]=0;
     acceleration[1]=0;
     vitesse[0]=0;
@@ -41,6 +41,10 @@ void Joueur:: setOrientation(float angle){
     orientation=angle;
 }
 
+void Joueur:: setSituation(OuEstJoueur sit){
+    situation=sit;
+}
+
 float* Joueur:: getPosition(){
     return position;
 }
@@ -59,6 +63,10 @@ float Joueur:: getMasse()const{
 
 float Joueur:: getRayon()const{
     return rayon;
+}
+
+OuEstJoueur Joueur:: getSituation()const {
+    return situation;
 }
 
 void Joueur:: testRegression()

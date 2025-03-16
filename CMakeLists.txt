@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.25)
 project(Project-S)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../bin)
-set(SRCS_TXT ./src/affichageSDL.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
-set(SRCS_SDL ./src/affichageTxt.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
+set(SRCS_TXT ./src/affichageTxt.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
+set(SRCS_SDL ./src/affichageSDL.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
 
 add_executable(test_txt ${SRCS_TXT})
 #add_executable(test_sdl ${SRCS_SDL})

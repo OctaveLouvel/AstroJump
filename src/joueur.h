@@ -38,7 +38,7 @@ public:
      * @param mas : masse du joueur (par défaut 1)
      * @param ray : rayon du joueur (par défaut 1)
      */
-    Joueur(float mas, float ray);
+    Joueur(float mas=1, float ray=1);
     /**
      * @brief Destructeur de la classe Joueur
      */
@@ -66,6 +66,11 @@ public:
      * @param angle : nouvelle orientation du joueur
      */
     void setOrientation(float angle);
+
+    /**
+     * @param sit : nouvelle situation du joueur
+     */
+    void setSituation(OuEstJoueur sit);
 
     /**
      * @return Un tableau de deux réels qui représente la position du joueur

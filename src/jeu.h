@@ -24,13 +24,17 @@ private:
     int nbPlanete;
     vector<Planete> tab_p;
     clock_t timer;
-    AffichageTxt& aff;
+    //AffichageTxt& aff;
     
 public:
     /**
      * @brief Constructeur de Jeu
     */
-    Jeu(AffichageTxt& affichage, int hauteur = 100, int largeur = 100);
+    Jeu(int haut=100, int larg=100);
+
+    /**
+     * @brief Destructeur de Jeu
+    */
     ~Jeu();
     /**
      * @brief Lance le niveau qui as été chargé
@@ -72,12 +76,12 @@ public:
     /**
      * @return Un pointeur sur le joueur
     */
-    Joueur& getJoueur()const;
+    Joueur& getJoueur();
     /**
      * @param indice l'indice de la planete recupérée
      * @return Le tableau de planete
     */
-    Planete& getPlanete(int indice)const;
+    Planete& getPlanete(int indice);
 };
 
 #endif
