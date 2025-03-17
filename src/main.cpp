@@ -7,8 +7,7 @@ using namespace std;
 int main(){
     //Joueur::testRegression();
     //Planete::testRegression();
-   
-    cout<<"test"<<endl;
+    
     Jeu jeu(100, 100);
     boucleTxt(jeu);
 

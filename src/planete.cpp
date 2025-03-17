@@ -3,9 +3,9 @@
 #include <assert.h>
 using namespace std;
 
-Planete::Planete(float pos[], float mas, float ray, float rayAtt) {
-    position[0] = pos[0];
-    position[1] = pos[1];
+Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt) {
+    position[0] = posX;
+    position[1] = posY;
     masse = mas;
     rayon = ray;
     rayonAttraction = rayAtt;
@@ -13,27 +13,26 @@ Planete::Planete(float pos[], float mas, float ray, float rayAtt) {
 
 Planete::~Planete() { }
 
-float* Planete::getPosition() {
+const float* Planete::getPosition() const{
     return position;
 }
 
-float Planete::getMasse() {
+float Planete::getMasse() const{
     return masse;
 }
 
-float Planete::getRayon() {
+float Planete::getRayon() const{
     return rayon;
 }
 
-float Planete::getRayonAttraction() {
+float Planete::getRayonAttraction() const{
     return rayonAttraction;
 }
 
 void Planete:: testRegression()
 {
     cout<< "création de la planète"<<endl;
-    float pos[2]= {1, 2};
-    Planete p(pos, 10, 5, 3);
+    Planete p(1,2, 10, 5, 3);
 
     cout<< "Test du constructeur"<<endl;
     assert(p.position[0]==1);

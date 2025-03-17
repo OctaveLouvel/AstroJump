@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <time.h>
+#include <math.h>
 using namespace std;
 
 #include "joueur.h"
@@ -58,7 +59,7 @@ public:
     /**
      * @brief Applique la gravité au joueur
     */
-    void gravite();
+    void gravite(const Planete& p);
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
      * une certaine force
@@ -67,6 +68,8 @@ public:
     */
     void nouvellePosition (float orientation=0, float intensite=0);
     //void impulsion(float orientation, float intensite);
+
+    void updatePos();
 
     //asseceurs
     /**

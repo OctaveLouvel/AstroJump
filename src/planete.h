@@ -29,7 +29,7 @@ class Planete {
     * @param rayon : rayon de la planete
     * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
     */
-    Planete (float position[], float masse, float rayon, float rayonAttraction);
+    Planete (float positionX,float positionY , float masse, float rayon, float rayonAttraction);
 
     /**
      * @brief Destructeur de la classe Planete
@@ -40,26 +40,26 @@ class Planete {
      * @brief Getter de la position de la planete
      * @return Un tableau de deux réels qui représente la position X de la planète
      */
-    float* getPosition();
+    const float* getPosition() const;
 
    
     /**
      * @brief Getter de la masse de la planete
      * @return Un réel qui représente la masse de la planète
      */
-    float getMasse();
+    float getMasse() const;
 
     /**
      * @brief Getter du rayon de la planete
      * @return Un réel qui représente le rayon de la planète
      */
-    float getRayon();
+    float getRayon() const;
 
     /**
      * @brief Getter du rayon d'attraction de la planete
      * @return Un réel qui représente le rayon d'attraction de la planète
      */
-    float getRayonAttraction();
+    float getRayonAttraction() const;
 
     /**
      * @brief Fonction de test de régression de la classe Planète

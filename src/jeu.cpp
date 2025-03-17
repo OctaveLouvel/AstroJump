@@ -24,8 +24,6 @@ void Jeu::nouvellePosition(float orientation, float intensite){
     else if (posX==1){ j.setSituation(DANS_ATTRACTION);}
     else if (posX==2) {j.setSituation(DANS_ESPACE);}
     else if (posX==5) {j.setSituation(SUR_PLANETE);}
-
-
 }
 
 void Jeu::chargerNiveau(int num){
@@ -33,8 +31,7 @@ void Jeu::chargerNiveau(int num){
     j.setPosition(50,50);
 
     tab_p.clear();
-    float position[2] = {50,50};
-    Planete p1(position, 10, 10, 20);
+    Planete p1(50,50, 10, 10, 20);
     tab_p.push_back(p1);
 }
 
@@ -54,15 +51,44 @@ Planete& Jeu:: getPlanete(int indice)
     return tab_p[indice];
 }
 
+void Jeu::updatePos(){
+    j.setPosition(
+        j.getPosition()[0] + j.getVitesse()[0],
+        j.getPosition()[1] + j.getVitesse()[1]
+    );
+    j.setVitesse(
+        j.getVitesse()[0] + j.getAcceleration()[0], // ajouter la gravité 
+        j.getVitesse()[1] + j.getAcceleration()[1] // ajouter gravité
+    );
+}
 
+void Jeu::gravite(const Planete& p){
+    double G = 6.6743*pow(10,-11); // Surement à changer
 
-/*
+    float cubicDistance = pow(j.getPosition()[0] - p.getPosition()[0],2) +
+        pow(j.getPosition()[1] - p.getPosition()[1],2);
+
+    float force = G*(p.getMasse() * j.getMasse()) / cubicDistance;
+
+    j.setAcceleration(
+        j.getPosition()[0]-p.getPosition()[0]/sqrt(cubicDistance)*force, 
+        j.getPosition()[1]-p.getPosition()[1]/sqrt(cubicDistance)*force
+    );
+}
+
 void Jeu::boucleJeu(){
+    Planete p(50,50,10,5,10);// plus tard la planete donnée à gravité sera la plus proche ou un tableau
     while (true) {
-        aff.getEvent();
-        gravite();
+        //aff.getEvent();
+        if(j.getSituation() == DANS_ATTRACTION){
+            gravite(p);
+        }
+        if(j.getSituation() == SUR_PLANETE){
+            j.setVitesse(0,0);
+        }
+        updatePos();
         // Other game loop logic
     }
 }
-*/
+
 
