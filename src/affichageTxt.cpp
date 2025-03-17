@@ -8,7 +8,7 @@ using namespace std;
 //constructeur
 //AffichageTxt::AffichageTxt() {}
 
-void getEventTxt(unsigned int tab[], bool& finDuJeu)
+void AffichageTxt::getEvent(unsigned int tab[], bool finDuJeu)
 {
 
     cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
@@ -25,8 +25,7 @@ void getEventTxt(unsigned int tab[], bool& finDuJeu)
 }
 
 
-//void AffichageTxt::afficherTxt(const Jeu& jeu)
-void afficherTxt(Jeu& jeu)
+void AffichageTxt::afficherTxt(const Jeu& jeu)
 {
     cout<< "Position des planètes : "<<endl;
     for (int i=0; i<jeu.getNbPlanetes(); i++)
@@ -54,8 +53,8 @@ void afficherTxt(Jeu& jeu)
     cout<<endl;
 }
 
-//void AffichageTxt::boucleTxt(Jeu& jeu)
-void boucleTxt(Jeu& jeu){
+void AffichageTxt::boucleTxt(Jeu& jeu){
+//void boucleTxt(Jeu& jeu){
     bool finDuJeu = false;
     int niveau;
     cout<<"Choisir niveau : 1"<<endl;

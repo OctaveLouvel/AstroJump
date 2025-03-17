@@ -10,11 +10,11 @@ using namespace std;
     *
     * @brief Une classe pour afficher sous format texte les proprietes des objects
     */
-//class AffichageTxt{
-//private:
-    //Jeu jeu;
+class AffichageTxt{
+private:
+    // Jeu jeu;
     // bool finDuJeu; // booleen qui reste vrai tant que le joueur ne veut pas finir la partie ou qu'il n'est pas mort;
-//public:
+public:
     /**
     * @brief Constructeur de la classe AfficheTexte
     */
@@ -29,7 +29,7 @@ using namespace std;
     * @brief Gestion des events
     * @return correspond à la touche pressée
     */
-    string getEvent();
+    void getEvent(unsigned int tab[], bool finDuJeu);
 
     /**
      * @brief Gestion des events
@@ -42,6 +42,6 @@ using namespace std;
     * @brief Boucle qui permet de faire l'affichage
     */
     void boucleTxt( Jeu& jeu);
-//};
+};
 
 #endif

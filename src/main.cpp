@@ -8,9 +8,8 @@ int main(){
     //Joueur::testRegression();
     //Planete::testRegression();
     
-    Jeu jeu(100, 100);
-    boucleTxt(jeu);
-
+    Jeu jeu(192, 108);
+    
 
     return 0;
 }

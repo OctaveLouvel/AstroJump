@@ -3,10 +3,7 @@
 #include "joueur.h"
 
 
-Jeu::Jeu(int h, int l) : j(){
-    hauteur = h;
-    largeur = l;
-    nbPlanete = 0;
+Jeu::Jeu(int h, int l, AffichageTxt& affichage) : hauteur(h), largeur(l), nbPlanete(0), aff(affichage), j() {
     tab_p.clear();
  }
 
@@ -36,18 +33,16 @@ void Jeu::chargerNiveau(int num){
 }
 
 
-int Jeu:: getNbPlanetes() const
+int Jeu::getNbPlanetes() const
 {
     return nbPlanete;
 }
 
-Joueur& Jeu:: getJoueur()
-{
+const Joueur& Jeu::getJoueur() const {
     return j;
 }
 
-Planete& Jeu:: getPlanete(int indice)
-{
+const Planete& Jeu::getPlanete(int indice)const{
     return tab_p[indice];
 }
 
