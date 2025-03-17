@@ -67,7 +67,8 @@ public:
      * @param intensite : entre 0 et 10
     */
     void nouvellePosition (float orientation=0, float intensite=0);
-    //void impulsion(float orientation, float intensite);
+    
+    void impulsion(float orientation, float intensite);
 
     void updatePos();
 

@@ -55,8 +55,7 @@ void afficherTxt(Jeu& jeu)
 }
 
 //void AffichageTxt::boucleTxt(Jeu& jeu)
-void boucleTxt(Jeu& jeu)
-{
+void boucleTxt(Jeu& jeu){
     bool finDuJeu = false;
     int niveau;
     cout<<"Choisir niveau : 1"<<endl;

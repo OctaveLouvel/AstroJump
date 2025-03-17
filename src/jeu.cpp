@@ -52,13 +52,20 @@ Planete& Jeu:: getPlanete(int indice)
 }
 
 void Jeu::updatePos(){
+    j.setVitesse(
+        j.getVitesse()[0] + j.getAcceleration()[0], // ajouter la gravité 
+        j.getVitesse()[1] + j.getAcceleration()[1] // ajouter gravité
+    );
     j.setPosition(
         j.getPosition()[0] + j.getVitesse()[0],
         j.getPosition()[1] + j.getVitesse()[1]
     );
+}
+
+void Jeu::impulsion(float orientation, float intensite){
     j.setVitesse(
-        j.getVitesse()[0] + j.getAcceleration()[0], // ajouter la gravité 
-        j.getVitesse()[1] + j.getAcceleration()[1] // ajouter gravité
+        j.getVitesse()[0] + sin(orientation)*intensite,
+        j.getVitesse()[1] + cos(orientation)*intensite
     );
 }
 
@@ -71,8 +78,8 @@ void Jeu::gravite(const Planete& p){
     float force = G*(p.getMasse() * j.getMasse()) / cubicDistance;
 
     j.setAcceleration(
-        j.getPosition()[0]-p.getPosition()[0]/sqrt(cubicDistance)*force, 
-        j.getPosition()[1]-p.getPosition()[1]/sqrt(cubicDistance)*force
+        (j.getPosition()[0]-p.getPosition()[0])/sqrt(cubicDistance)*force, 
+        (j.getPosition()[1]-p.getPosition()[1])/sqrt(cubicDistance)*force
     );
 }
 
