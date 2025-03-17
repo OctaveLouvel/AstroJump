@@ -3,7 +3,7 @@
 #include "joueur.h"
 
 
-Jeu::Jeu(int h, int l, AffichageTxt& affichage) : hauteur(h), largeur(l), nbPlanete(0), aff(affichage), j() {
+Jeu::Jeu(int h, int l, AffichageTxt& affichage) : j(0, 0), aff(affichage), hauteur(h), largeur(l), nbPlanete(0) {
     tab_p.clear();
  }
 

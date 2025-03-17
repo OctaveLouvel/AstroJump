@@ -18,7 +18,7 @@ public:
     /**
     * @brief Constructeur de la classe AfficheTexte
     */
-    //AffichageTxt();
+    AffichageTxt();
 
     /**
     * @brief Affiche les positions des objets

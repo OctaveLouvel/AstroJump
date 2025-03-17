@@ -21,18 +21,17 @@ class Jeu{
 private:
     int hauteur;
     int largeur;
+    AffichageTxt& aff;
     Joueur j;
     int nbPlanete;
     vector<Planete> tab_p;
     clock_t timer;
-    AffichageTxt& aff;
     
 public:
     /**
      * @brief Constructeur de Jeu
     */
     Jeu(int haut=100, int larg=100, AffichageTxt& affichage);
-
     /**
      * @brief Destructeur de Jeu
     */
@@ -67,9 +66,16 @@ public:
      * @param intensite : entre 0 et 10
     */
     void nouvellePosition (float orientation=0, float intensite=0);
-    
+    /**
+     * @brief Donne une impulsion au joueur selon un angle et avec
+     * une certaine force
+     * @param orientation : entre 0 et 360
+     * @param intensite : entre 0 et 10
+    */
     void impulsion(float orientation, float intensite);
-
+    /**
+     * @brief appelé chaque frame pour le déplacement du joueur
+    */
     void updatePos();
 
     //asseceurs
