@@ -49,11 +49,11 @@ const float* Joueur:: getPosition()const{
     return position;
 }
 
-float* Joueur:: getVitesse(){
+const float* Joueur:: getVitesse() const{
     return vitesse;
 }
 
-float* Joueur:: getAcceleration(){
+const float* Joueur:: getAcceleration()const {
     return acceleration;
 }
 
