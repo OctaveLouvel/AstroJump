@@ -1,5 +1,6 @@
 #include <iostream>
-#include <unistd.h>
+#include <chrono>
+#include <thread>
 using namespace std;
 
 #include "affichageTxt.h"
@@ -24,7 +25,7 @@ void AffichageTxt::getEventTxt(float& angle,float& intensite, bool& finDuJeu)
 
     cout<< "Se déplacer: "<<endl<<" Angle de déplacement (0° <-> 360°)"<<endl;
     cin>>angle;
-    while(angle<= 0 || angle>=360)
+    while(angle< 0 || angle>=360)
     {
         cout << angle << endl;
         cout<< "Angle invalide, veuillez entrer un angle entre 0 et 360"<<endl;
@@ -33,7 +34,7 @@ void AffichageTxt::getEventTxt(float& angle,float& intensite, bool& finDuJeu)
 
     cout<< "Intensité du déplacement (0 <-> 10): "<<endl;
     cin>>intensite;
-    while(intensite<= 0 || intensite>=10)
+    while(intensite< 0 || intensite>10)
     {
         cout<< "Intensité invalide, veuillez entrer une intensité entre 0 et 10"<<endl;
         cin>>intensite;
@@ -71,8 +72,8 @@ void AffichageTxt::afficherTxt()
 
 void AffichageTxt::boucleTxt(){
     bool finDuJeu = false;
-    int niveau = choixNiveau();
-    jeu.chargerNiveau(niveau);
+    //int niveau = choixNiveau();
+    jeu.chargerNiveau(1);
     initFichierLog();
 
      while(!finDuJeu)
@@ -84,7 +85,7 @@ void AffichageTxt::boucleTxt(){
             getEventTxt(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
-        sleep(0.5);
+        this_thread::sleep_for(chrono::milliseconds(100));
         afficherTxt();
 
         
@@ -148,7 +149,7 @@ void AffichageTxt::boucleFichierLog(){
     ofstream file("../log/log.txt",ios::app);
 
     if(file.is_open()){
-        file << jeu.getJoueur().getPosition()[0] << ',' << jeu.getJoueur().getPosition()[1] << ';';
+        file << jeu.getJoueur().getPosition()[0] << ',' << jeu.getJoueur().getPosition()[1] << ';';  //jeu.getJoueur().getVitesse()[0] << ',' << jeu.getJoueur().getVitesse()[1] << jeu.getJoueur().getAcceleration()[0] << ',' << jeu.getJoueur().getAcceleration()[1] << ';';
         file.close();
     }
     

@@ -17,12 +17,15 @@ Jeu::~Jeu(){
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(70,80);
+    j.setPosition(0,85);
+    j.setVitesse(3,0);
 
     tab_p.clear();
     Planete p1(50,50, 10, 10, 40);
     tab_p.push_back(p1);
-    nbPlanete = 1;
+    Planete p2(150,70, 10, 10, 30);
+    tab_p.push_back(p2);
+    nbPlanete = 2;
 }
 
 
@@ -47,7 +50,6 @@ int Jeu::getLargeur()const{
     return largeur;
 }
 
-//Marche ptet pas
 void Jeu::updatePos(){
     j.setVitesse(
         j.getVitesse()[0] + j.getAcceleration()[0], // ajouter la gravité 
@@ -59,7 +61,6 @@ void Jeu::updatePos(){
     );
 }
 
-//Peut pas tester car gravité marche pas
 void Jeu::impulsion(float orientation, float intensite){
     j.setVitesse(
         j.getVitesse()[0] + sin(orientation)*intensite,
@@ -71,17 +72,16 @@ float Jeu::cubicDistance(const Joueur& j, const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
 }
 
-//Ne marche pas
 void Jeu::gravite(const Planete* p){
-    double G = 6.6; // Surement à changer
+    double G = 6.6* pow(10,-1); // Surement à changer
 
     float distance = cubicDistance(j,*p);
 
     float force = -G*(p->getMasse() * j.getMasse()) / distance;
 
     j.setAcceleration(
-        abs(j.getPosition()[0]-p->getPosition()[0])/sqrt(distance)*force, 
-        abs(j.getPosition()[1]-p->getPosition()[1])/sqrt(distance)*force
+        (j.getPosition()[0]-p->getPosition()[0])/sqrt(distance)*force, 
+        (j.getPosition()[1]-p->getPosition()[1])/sqrt(distance)*force
     );
 }
 
@@ -97,19 +97,18 @@ Planete* Jeu::updateSituation(){
         else if(distance <= pow(tab_p[i].getRayonAttraction(),2)){
             j.setSituation(DANS_ATTRACTION);
             return &tab_p[i];
-        }else{ 
-            j.setSituation(DANS_ESPACE);
-            return nullptr;
         }
-
     }
+    j.setSituation(DANS_ESPACE);
+            return nullptr;
+            j.setAcceleration(0,0);
 }
 
 bool Jeu::update(){
     bool demander = false;
     Planete* pProche = updateSituation();
     if(j.getSituation() == DANS_ATTRACTION){
-        gravite(pProche); // plus tard mettre la planete la plus proche
+        gravite(pProche);
     }
     if(j.getSituation() == SUR_PLANETE){
         j.setVitesse(0,0);
