@@ -5,27 +5,34 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-//constructeur
-//AffichageTxt::AffichageTxt() {}
+AffichageTxt:: AffichageTxt (Jeu& jeu){}
 
-void AffichageTxt::getEvent(unsigned int tab[], bool finDuJeu)
+unsigned int AffichageTxt::choixNiveau(){}
+
+void AffichageTxt::getEvent(unsigned int& angle, unsigned int& intensite)
 {
-
-    cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
-    cin>>finDuJeu;
-    if (finDuJeu) { return;} 
+    //cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+    //cin>>finDuJeu;
+    //if (finDuJeu) { return;} 
 
     cout<< "Se déplacer: "<<endl<<" Angle de déplacement (0° <-> 360°)"<<endl;
-    cin>>tab[0];
-    assert(tab[0]>= 0 && tab[0]<=360);
+    cin>>angle;
+    while(angle>= 0 || angle<=360)
+    {
+        cout<< "Angle invalide, veuillez entrer un angle entre 0 et 360"<<endl;
+        cin>>angle;
+    }
 
     cout<< "Intensité du déplacement (0 <-> 10): "<<endl;
-    cin>>tab[1];
-    assert(tab[1]>= 0 && tab[1]<=10);
+    cin>>intensite;
+    while(intensite>= 0 || intensite<=10)
+    {
+        cout<< "Intensité invalide, veuillez entrer une intensité entre 0 et 10"<<endl;
+        cin>>intensite;
+    }
 }
 
-
-void AffichageTxt::afficherTxt(const Jeu& jeu)
+void AffichageTxt::afficherTxt()
 {
     cout<< "Position des planètes : "<<endl;
     for (int i=0; i<jeu.getNbPlanetes(); i++)

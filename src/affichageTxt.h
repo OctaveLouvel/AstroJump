@@ -18,18 +18,24 @@ public:
     /**
     * @brief Constructeur de la classe AfficheTexte
     */
-    AffichageTxt();
+    AffichageTxt(Jeu& jeu);
+
+    /**
+    * @brief Demande à l'utilisateur de choisir le niveau
+    * @return un entier qui représente le niveau choisi
+    */
+    unsigned int choixNiveau();
 
     /**
     * @brief Affiche les positions des objets
     */
-    void afficherTxt(const Jeu& jeu);
+    void afficherTxt();
 
     /**
     * @brief Gestion des events
     * @return correspond à la touche pressée
     */
-    void getEvent(unsigned int tab[], bool finDuJeu);
+    void getEvent(unsigned int& angle, unsigned int& intensite);
 
     /**
      * @brief Gestion des events
