@@ -16,10 +16,10 @@ Jeu::~Jeu(){
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(60,50);
+    j.setPosition(70,50);
 
     tab_p.clear();
-    Planete p1(50,50, 10, 10, 20);
+    Planete p1(50,50, 10, 10, 40);
     tab_p.push_back(p1);
     Planete p2(25,25, 7, 5, 10);
     tab_p.push_back(p2);
@@ -42,6 +42,7 @@ const Planete& Jeu::getPlanete(int indice)const{
     return tab_p[indice];
 }
 
+//Marche ptet pas
 void Jeu::updatePos(){
     j.setVitesse(
         j.getVitesse()[0] + j.getAcceleration()[0], // ajouter la gravité 
@@ -53,6 +54,7 @@ void Jeu::updatePos(){
     );
 }
 
+//Peut pas tester car gravité marche pas
 void Jeu::impulsion(float orientation, float intensite){
     j.setVitesse(
         j.getVitesse()[0] + sin(orientation)*intensite,
@@ -64,6 +66,7 @@ float Jeu::cubicDistance(const Joueur& j, const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
 }
 
+//Ne marche pas
 void Jeu::gravite(const Planete* p){
     double G = 6.6; // Surement à changer
 
@@ -77,6 +80,7 @@ void Jeu::gravite(const Planete* p){
     );
 }
 
+//Marche bien
 Planete* Jeu::updateSituation(){
     float distance;
     for(int i =0; i<nbPlanete;i++){

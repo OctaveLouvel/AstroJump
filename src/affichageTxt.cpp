@@ -1,4 +1,5 @@
 #include <iostream>
+#include <unistd.h>
 using namespace std;
 
 #include "affichageTxt.h"
@@ -17,21 +18,22 @@ unsigned int AffichageTxt::choixNiveau(){
 
 void AffichageTxt::getEventTxt(float& angle,float& intensite, bool& finDuJeu)
 {
-    cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
-    cin>>finDuJeu;
-    if (finDuJeu) { return;} 
+    // cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+    // cin>>finDuJeu;
+    // if (finDuJeu) { return;} 
 
     cout<< "Se déplacer: "<<endl<<" Angle de déplacement (0° <-> 360°)"<<endl;
     cin>>angle;
-    while(angle>= 0 || angle<=360)
+    while(angle<= 0 || angle>=360)
     {
+        cout << angle << endl;
         cout<< "Angle invalide, veuillez entrer un angle entre 0 et 360"<<endl;
         cin>>angle;
     }
 
     cout<< "Intensité du déplacement (0 <-> 10): "<<endl;
     cin>>intensite;
-    while(intensite>= 0 || intensite<=10)
+    while(intensite<= 0 || intensite>=10)
     {
         cout<< "Intensité invalide, veuillez entrer une intensité entre 0 et 10"<<endl;
         cin>>intensite;
@@ -83,6 +85,7 @@ void AffichageTxt::boucleTxt(){
             getEventTxt(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
+        sleep(1);
 
         
         // switch (jeu.getJoueur().getSituation())
