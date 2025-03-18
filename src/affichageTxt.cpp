@@ -5,7 +5,7 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-AffichageTxt:: AffichageTxt(Jeu& j) jeu(j){}
+AffichageTxt:: AffichageTxt(Jeu& j): jeu(j){}
 
 
 unsigned int AffichageTxt::choixNiveau(){
@@ -66,51 +66,51 @@ void AffichageTxt::afficherTxt()
     cout<<endl;
 }
 
-void AffichageTxt::boucleTxt(Jeu& jeu){
-//void boucleTxt(Jeu& jeu){
-    bool finDuJeu = false;
-    int niveau;
-    cout<<"Choisir niveau : 1"<<endl;
-    cin>>niveau;
-    //jeu.chargerNiveau(1);
+// void AffichageTxt::boucleTxt(Jeu& jeu){
+// //void boucleTxt(Jeu& jeu){
+//     bool finDuJeu = false;
+//     int niveau;
+//     cout<<"Choisir niveau : 1"<<endl;
+//     cin>>niveau;
+//     //jeu.chargerNiveau(1);
     
-    jeu.nouvellePosition();
+//     jeu.nouvellePosition();
     
-    while(!finDuJeu)
-    {
-        afficherTxt(jeu);
-        unsigned int event[2];
+//     while(!finDuJeu)
+//     {
+//         afficherTxt(jeu);
+//         unsigned int event[2];
 
-        switch (jeu.getJoueur().getSituation())
-        {
-            case SUR_PLANETE:
-                getEventTxt(event, finDuJeu);
-                if (!finDuJeu){ 
-                    jeu.nouvellePosition(event[0], event[1]);
-                }
-                break;
+//         switch (jeu.getJoueur().getSituation())
+//         {
+//             case SUR_PLANETE:
+//                 getEventTxt(event, finDuJeu);
+//                 if (!finDuJeu){ 
+//                     jeu.nouvellePosition(event[0], event[1]);
+//                 }
+//                 break;
 
-            case DANS_ATTRACTION:
-                jeu.nouvellePosition();
-                break;
+//             case DANS_ATTRACTION:
+//                 jeu.nouvellePosition();
+//                 break;
 
-            case DANS_ESPACE:
-                bool changerDeDirection;
-                cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+//             case DANS_ESPACE:
+//                 bool changerDeDirection;
+//                 cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
 
-                cin>>changerDeDirection;
-                if (changerDeDirection)
-                {
-                    getEventTxt(event,finDuJeu);
-                    if (!finDuJeu){
-                        jeu.nouvellePosition(event[0], event[1]);
-                    }
-                }
-                else 
-                {
-                    jeu.nouvellePosition();
-                }
-                break;
-        }
-    }
-}
+//                 cin>>changerDeDirection;
+//                 if (changerDeDirection)
+//                 {
+//                     getEventTxt(event,finDuJeu);
+//                     if (!finDuJeu){
+//                         jeu.nouvellePosition(event[0], event[1]);
+//                     }
+//                 }
+//                 else 
+//                 {
+//                     jeu.nouvellePosition();
+//                 }
+//                 break;
+//         }
+//     }
+// }

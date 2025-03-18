@@ -3,15 +3,13 @@
 #include "joueur.h"
 
 
-Jeu::Jeu(int h, int l){
+Jeu::Jeu(int h, int l) : aff(*this) {
     Joueur j;
-    hauteur =h;
+    hauteur = h;
     largeur = l;
     nbPlanete = 0;
-    AffichageTxt aff;
-    aff.setJeu(*this);
     tab_p.clear();
- }
+}
 
 Jeu::~Jeu(){
     tab_p.clear();
@@ -84,7 +82,7 @@ void Jeu::gravite(const Planete& p){
 
     float distance = cubicDistance(j,p);
 
-    float force = G*(p.getMasse() * j.getMasse()) / distance
+    float force = G*(p.getMasse() * j.getMasse()) / distance;
 
     j.setAcceleration(
         (j.getPosition()[0]-p.getPosition()[0])/sqrt(distance)*force, 
@@ -97,10 +95,12 @@ void Jeu::updateSituation(){
     for(int i; i<nbPlanete;i++){
         distance = cubicDistance(j,tab_p[i]);
         if(distance <= pow(tab_p[0].getRayon(),2)){
-            j.setSituation();
+            j.setSituation(SUR_PLANETE);
         }
         else if(distance <= pow(tab_p[0].getRayonAttraction(),2)){
-
+            j.setSituation(DANS_ATTRACTION);
+        }else{
+            j.setSituation(DANS_ESPACE);
         }
 
     }

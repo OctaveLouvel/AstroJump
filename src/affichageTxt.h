@@ -45,10 +45,10 @@ public:
     void getEvent(float& angle,float& intensite);
 
 
-    /**
-    * @brief Boucle qui permet de faire l'affichage
-    */
-    void boucleTxt( Jeu& jeu);
+    // /**
+    // * @brief Boucle qui permet de faire l'affichage
+    // */
+    // void boucleTxt( Jeu& jeu);
 };
 
 #endif
