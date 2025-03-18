@@ -78,36 +78,42 @@ void AffichageTxt::boucleTxt(){
         afficherTxt();
         float angle, intensite;
 
-        switch (jeu.getJoueur().getSituation())
-        {
-            case SUR_PLANETE:
-                getEventTxt(angle, intensite, finDuJeu);
-                if (!finDuJeu){ 
-                    jeu.nouvellePosition(angle, intensite);
-                }
-                break;
-
-            case DANS_ATTRACTION:
-                jeu.nouvellePosition();
-                break;
-
-            case DANS_ESPACE:
-                bool changerDeDirection;
-                cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
-                cin>>changerDeDirection;
-                if (changerDeDirection)
-                {
-                    getEventTxt(event,finDuJeu);
-                    if (!finDuJeu){
-                        jeu.nouvellePosition(event[0], event[1]);
-                    }
-                }
-                else 
-                {
-                    jeu.nouvellePosition();
-                }
-                break;
+        if (jeu.update())
+        { 
+            getEventTxt(angle, intensite, finDuJeu);
+            jeu.impulsion(angle, intensite);
         }
+
+        
+        // switch (jeu.getJoueur().getSituation())
+        // {
+        //     case SUR_PLANETE:
+        //         getEventTxt(angle, intensite, finDuJeu);
+        //         if (!finDuJeu){ 
+        //             jeu.impulsion(angle, intensite);
+        //         }
+        //         break;
+
+        //     case DANS_ATTRACTION:
+        //         break;
+
+        //     case DANS_ESPACE:
+        //         bool changerDeDirection;
+        //         cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+        //         cin>>changerDeDirection;
+        //         if (changerDeDirection)
+        //         {
+        //             getEventTxt(event,finDuJeu);
+        //             if (!finDuJeu){
+        //                 jeu.nouvellePosition(event[0], event[1]);
+        //             }
+        //         }
+        //         else 
+        //         {
+        //             jeu.nouvellePosition();
+        //         }
+        //         break;
+        // }
         
     }
 }
