@@ -3,8 +3,7 @@
 #include "joueur.h"
 
 
-Jeu::Jeu(int h, int l) : aff(*this) {
-    Joueur j;
+Jeu::Jeu(int h, int l){
     hauteur = h;
     largeur = l;
     nbPlanete = 0;
@@ -13,18 +12,6 @@ Jeu::Jeu(int h, int l) : aff(*this) {
 
 Jeu::~Jeu(){
     tab_p.clear();
-}
-
-//temporaire pour tester la boucle d'affichage
-void Jeu::nouvellePosition(float orientation, float intensite){
-    float posX=j.getPosition()[0];
-    float posY=j.getPosition()[1];
-    j.setPosition(posX+1, posY+1);
-
-    if (posX==0){ j.setSituation(SUR_PLANETE);}
-    else if (posX==1){ j.setSituation(DANS_ATTRACTION);}
-    else if (posX==2) {j.setSituation(DANS_ESPACE);}
-    else if (posX==5) {j.setSituation(SUR_PLANETE);}
 }
 
 void Jeu::chargerNiveau(int num){
@@ -106,23 +93,15 @@ void Jeu::updateSituation(){
     }
 }
 
-void Jeu::boucleJeu(){
-    chargerNiveau(aff.choixNiveau());
-    float orientation;
-    float intensite;
-    while (true) {
-        if(j.getSituation() == DANS_ATTRACTION){
-            gravite(tab_p[0]);
-        }
-        if(j.getSituation() == SUR_PLANETE){
-            j.setVitesse(0,0);
-            aff.getEvent(orientation, intensite);
-            impulsion(orientation,intensite);
-        }
-        updatePos();
-        // Other game loop logic
-        aff.afficherTxt();
+void Jeu::update(){
+    if(j.getSituation() == DANS_ATTRACTION){
+        gravite(tab_p[0]); // plus tard mettre la planete la plus proche
     }
+    if(j.getSituation() == SUR_PLANETE){
+        j.setVitesse(0,0);
+    }
+    updatePos();
+    // Other game loop logic
 }
 
 
