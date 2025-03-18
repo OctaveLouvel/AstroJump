@@ -52,7 +52,7 @@ public:
     /**
      * @brief Applique la gravité au joueur
     */
-    void gravite(const Planete& p);
+    void gravite(const Planete* p);
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
      * une certaine force
@@ -69,7 +69,7 @@ public:
      * @brief appelé chaque frame pour toute les opérations relatives
      * à ce qui est fait à chaque moment
     */
-    void update();
+    bool update();
 
     //asseceurs
     /**
@@ -89,7 +89,7 @@ public:
     /**
      * @brief change la situation du joueur
     */
-    void updateSituation();
+    Planete* updateSituation();
 };
 
 #endif
