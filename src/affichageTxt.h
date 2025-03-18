@@ -44,11 +44,7 @@ public:
     */
     void getEvent(unsigned int& angle, unsigned int& intensite);
 
-
-    /**
-    * @brief Boucle qui permet de faire l'affichage
-    */
-    void boucleTxt( Jeu& jeu);
+    //void boucleTxt( Jeu& jeu);
 };
 
 #endif
