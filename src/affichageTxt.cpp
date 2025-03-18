@@ -1,6 +1,5 @@
 #include <iostream>
 #include <unistd.h>
-#include <fstream>
 using namespace std;
 
 #include "affichageTxt.h"
@@ -71,26 +70,15 @@ void AffichageTxt::afficherTxt()
 
 
 void AffichageTxt::boucleTxt(){
-
-    ofstream monFichier("log.txt");
-
-    if(monFichier.is_open()){
-        monFichier<< jeu.getHauteur() << jeu.getLargeur() << endl;
-        for(int i = 0; i<jeu.getNbPlanetes(); i++){
-            monFichier<< jeu.getPlanete(i).getPosition()[0] << jeu.getPlanete(i).getPosition()[1] << endl;
-        }
-    }
-
-
-
     bool finDuJeu = false;
     int niveau = choixNiveau();
     jeu.chargerNiveau(niveau);
+    initFichierLog();
 
      while(!finDuJeu)
     {
         float angle, intensite;
-
+        boucleFichierLog();
         if (jeu.update())
         { 
             getEventTxt(angle, intensite, finDuJeu);
@@ -133,4 +121,35 @@ void AffichageTxt::boucleTxt(){
     }
 }
 
+void AffichageTxt::initFichierLog(){
+    ofstream file("log.txt");
 
+    if(file.is_open()){
+        file.clear();
+        file<< jeu.getHauteur() << ';' << jeu.getLargeur() << endl;
+        file<< jeu.getNbPlanetes() << endl;
+        for(int i = 0; i<jeu.getNbPlanetes(); i++){
+            file<< jeu.getPlanete(i).getPosition()[0] << ',' << jeu.getPlanete(i).getPosition()[1] << ';';
+        }
+        file << endl;
+        for(int i = 0; i<jeu.getNbPlanetes(); i++){
+            file<< jeu.getPlanete(i).getRayon() << ';';
+        }
+        file << endl;
+        for(int i = 0; i<jeu.getNbPlanetes(); i++){
+            file<< jeu.getPlanete(i).getRayonAttraction() << ';';
+        }
+        file << endl;
+        file.close();
+    }
+}
+
+void AffichageTxt::boucleFichierLog(){
+    ofstream file("log.txt",ios::app);
+
+    if(file.is_open()){
+        file << jeu.getJoueur().getPosition()[0] << ',' << jeu.getJoueur().getPosition()[1] << ';';
+        file.close();
+    }
+    
+}

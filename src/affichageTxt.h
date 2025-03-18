@@ -3,6 +3,7 @@
 
 #include "jeu.h"
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 /**
@@ -39,6 +40,8 @@ public:
     */
     void getEventTxt(float& angle,float& intensite, bool& finDuJeu);
 
+    void initFichierLog();
+    void boucleFichierLog();
 
     /**
     * @brief Boucle qui permet de faire l'affichage

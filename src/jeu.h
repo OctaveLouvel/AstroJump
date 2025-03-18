@@ -66,6 +66,11 @@ public:
     void updatePos();
 
     /**
+     * @brief change la situation du joueur
+    */
+    Planete* updateSituation();
+
+    /**
      * @brief appelé chaque frame pour toute les opérations relatives
      * à ce qui est fait à chaque moment
     */
@@ -86,10 +91,10 @@ public:
     */
     const Planete& getPlanete(int indice) const;
 
-    /**
-     * @brief change la situation du joueur
-    */
-    Planete* updateSituation();
+    int getHauteur()const;
+    int getLargeur()const;
+
+    
 };
 
 #endif

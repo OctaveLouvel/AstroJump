@@ -14,9 +14,10 @@ Jeu::~Jeu(){
     tab_p.clear();
 }
 
+
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(52,80);
+    j.setPosition(70,80);
 
     tab_p.clear();
     Planete p1(50,50, 10, 10, 40);
@@ -36,6 +37,14 @@ const Joueur& Jeu::getJoueur() const{
 
 const Planete& Jeu::getPlanete(int indice)const{
     return tab_p[indice];
+}
+
+int Jeu::getHauteur()const{
+    return hauteur;
+}
+
+int Jeu::getLargeur()const{
+    return largeur;
 }
 
 //Marche ptet pas
