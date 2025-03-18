@@ -5,7 +5,7 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-AffichageTxt:: AffichageTxt(Jeu& j) jeu(j){}
+AffichageTxt:: AffichageTxt(Jeu& j) : jeu(j){}
 
 
 unsigned int AffichageTxt::choixNiveau(){
@@ -66,6 +66,7 @@ void AffichageTxt::afficherTxt()
     cout<<endl;
 }
 
+/*
 void AffichageTxt::boucleTxt(Jeu& jeu){
 //void boucleTxt(Jeu& jeu){
     bool finDuJeu = false;
@@ -113,4 +114,4 @@ void AffichageTxt::boucleTxt(Jeu& jeu){
                 break;
         }
     }
-}
+}*/
