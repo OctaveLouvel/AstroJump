@@ -9,6 +9,7 @@ using namespace std;
 
 #include "joueur.h"
 #include "planete.h"
+#include "affichageTxt.h" // Ensure this header file defines the AffichageTxt class
 
 class AffichageTxt;
 
@@ -37,10 +38,6 @@ public:
     */
     ~Jeu();
     /**
-     * @brief Lance le niveau qui as été chargé
-    */
-    void lancerNiveau();
-    /**
      * @brief Arrete le niveau en cours
     */
     void terminerNiveau();
@@ -53,8 +50,7 @@ public:
     */
     void boucleJeu();
 
-    float Jeu::cubicDistance(const Joueur& j, const Planete& p)const ;
-
+    float cubicDistance(const Joueur& j, const Planete& p)const;
 
     //Par rapport au joueur
     /**
@@ -95,6 +91,9 @@ public:
     */
     const Planete& getPlanete(int indice) const;
 
+    /**
+     * @brief change la situation du joueur
+    */
     void updateSituation();
 };
 

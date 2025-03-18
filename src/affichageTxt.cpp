@@ -5,7 +5,11 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
+<<<<<<< HEAD
 AffichageTxt:: AffichageTxt(Jeu& j) : jeu(j){}
+=======
+AffichageTxt:: AffichageTxt(Jeu& j): jeu(j){}
+>>>>>>> 44171e2891fa5bdfad47f9abadca168546008230
 
 
 unsigned int AffichageTxt::choixNiveau(){
@@ -66,6 +70,7 @@ void AffichageTxt::afficherTxt()
     cout<<endl;
 }
 
+<<<<<<< HEAD
 /*
 void AffichageTxt::boucleTxt(Jeu& jeu){
 //void boucleTxt(Jeu& jeu){
@@ -74,31 +79,41 @@ void AffichageTxt::boucleTxt(Jeu& jeu){
     cout<<"Choisir niveau : 1"<<endl;
     cin>>niveau;
     //jeu.chargerNiveau(1);
+=======
+// void AffichageTxt::boucleTxt(Jeu& jeu){
+// //void boucleTxt(Jeu& jeu){
+//     bool finDuJeu = false;
+//     int niveau;
+//     cout<<"Choisir niveau : 1"<<endl;
+//     cin>>niveau;
+//     //jeu.chargerNiveau(1);
+>>>>>>> 44171e2891fa5bdfad47f9abadca168546008230
     
-    jeu.nouvellePosition();
+//     jeu.nouvellePosition();
     
-    while(!finDuJeu)
-    {
-        afficherTxt(jeu);
-        unsigned int event[2];
+//     while(!finDuJeu)
+//     {
+//         afficherTxt(jeu);
+//         unsigned int event[2];
 
-        switch (jeu.getJoueur().getSituation())
-        {
-            case SUR_PLANETE:
-                getEventTxt(event, finDuJeu);
-                if (!finDuJeu){ 
-                    jeu.nouvellePosition(event[0], event[1]);
-                }
-                break;
+//         switch (jeu.getJoueur().getSituation())
+//         {
+//             case SUR_PLANETE:
+//                 getEventTxt(event, finDuJeu);
+//                 if (!finDuJeu){ 
+//                     jeu.nouvellePosition(event[0], event[1]);
+//                 }
+//                 break;
 
-            case DANS_ATTRACTION:
-                jeu.nouvellePosition();
-                break;
+//             case DANS_ATTRACTION:
+//                 jeu.nouvellePosition();
+//                 break;
 
-            case DANS_ESPACE:
-                bool changerDeDirection;
-                cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+//             case DANS_ESPACE:
+//                 bool changerDeDirection;
+//                 cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
 
+<<<<<<< HEAD
                 cin>>changerDeDirection;
                 if (changerDeDirection)
                 {
@@ -115,3 +130,21 @@ void AffichageTxt::boucleTxt(Jeu& jeu){
         }
     }
 }*/
+=======
+//                 cin>>changerDeDirection;
+//                 if (changerDeDirection)
+//                 {
+//                     getEventTxt(event,finDuJeu);
+//                     if (!finDuJeu){
+//                         jeu.nouvellePosition(event[0], event[1]);
+//                     }
+//                 }
+//                 else 
+//                 {
+//                     jeu.nouvellePosition();
+//                 }
+//                 break;
+//         }
+//     }
+// }
+>>>>>>> 44171e2891fa5bdfad47f9abadca168546008230
