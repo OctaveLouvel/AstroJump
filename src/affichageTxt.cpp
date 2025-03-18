@@ -77,7 +77,6 @@ void AffichageTxt::boucleTxt(){
 
      while(!finDuJeu)
     {
-        afficherTxt();
         float angle, intensite;
 
         if (jeu.update())
@@ -85,7 +84,8 @@ void AffichageTxt::boucleTxt(){
             getEventTxt(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
-        sleep(1);
+        sleep(0.5);
+        afficherTxt();
 
         
         // switch (jeu.getJoueur().getSituation())
