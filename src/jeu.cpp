@@ -49,7 +49,7 @@ int Jeu::getNbPlanetes() const
     return nbPlanete;
 }
 
-const Joueur& Jeu::getJoueur() const {
+const Joueur& Jeu::getJoueur() const{
     return j;
 }
 

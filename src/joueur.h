@@ -75,7 +75,7 @@ public:
     /**
      * @return Un tableau de deux réels qui représente la position du joueur
      */
-    float* getPosition()const;
+    const float* getPosition() const;
 
     /**
      * @return Un tableau de deux réels qui représente la vitesse du joueur

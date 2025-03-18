@@ -5,11 +5,8 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-AffichageTxt:: AffichageTxt(){}
+AffichageTxt:: AffichageTxt(Jeu& j) jeu(j){}
 
-void AffichageTxt:: setJeu (Jeu& j){
-    jeu = j;
-}
 
 unsigned int AffichageTxt::choixNiveau(){
     unsigned int niveau;
