@@ -9,9 +9,6 @@ using namespace std;
 
 #include "joueur.h"
 #include "planete.h"
-#include "affichageTxt.h" // Ensure this header file defines the AffichageTxt class
-
-class AffichageTxt;
 
 /**
 * @class Jeu
@@ -22,7 +19,6 @@ class Jeu{
 private:
     int hauteur;
     int largeur;
-    AffichageTxt aff;
     Joueur j;
     int nbPlanete;
     vector<Planete> tab_p;
@@ -32,7 +28,7 @@ public:
     /**
      * @brief Constructeur de Jeu
     */
-    Jeu(int haut=100, int larg=100);
+    Jeu(int haut=192, int larg=108);
     /**
      * @brief Destructeur de Jeu
     */
@@ -63,18 +59,17 @@ public:
      * @param orientation : entre 0 et 360
      * @param intensite : entre 0 et 10
     */
-    void nouvellePosition (float orientation=0, float intensite=0);
-    /**
-     * @brief Donne une impulsion au joueur selon un angle et avec
-     * une certaine force
-     * @param orientation : entre 0 et 360
-     * @param intensite : entre 0 et 10
-    */
     void impulsion(float orientation, float intensite);
     /**
      * @brief appelé chaque frame pour le déplacement du joueur
     */
     void updatePos();
+
+    /**
+     * @brief appelé chaque frame pour toute les opérations relatives
+     * à ce qui est fait à chaque moment
+    */
+    void update();
 
     //asseceurs
     /**
