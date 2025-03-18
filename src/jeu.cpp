@@ -64,43 +64,50 @@ float Jeu::cubicDistance(const Joueur& j, const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
 }
 
-void Jeu::gravite(const Planete& p){
+void Jeu::gravite(const Planete* p){
     double G = 6.6; // Surement à changer
 
-    float distance = cubicDistance(j,p);
+    float distance = cubicDistance(j,*p);
 
-    float force = G*(p.getMasse() * j.getMasse()) / distance;
+    float force = G*(p->getMasse() * j.getMasse()) / distance;
 
     j.setAcceleration(
-        (j.getPosition()[0]-p.getPosition()[0])/sqrt(distance)*force, 
-        (j.getPosition()[1]-p.getPosition()[1])/sqrt(distance)*force
+        (j.getPosition()[0]-p->getPosition()[0])/sqrt(distance)*force, 
+        (j.getPosition()[1]-p->getPosition()[1])/sqrt(distance)*force
     );
 }
 
-void Jeu::updateSituation(){
+Planete* Jeu::updateSituation(){
     float distance;
     for(int i; i<nbPlanete;i++){
         distance = cubicDistance(j,tab_p[i]);
-        if(distance <= pow(tab_p[0].getRayon(),2)){
+        if(distance <= pow(tab_p[i].getRayon(),2)){
             j.setSituation(SUR_PLANETE);
+            return &tab_p[i];
         }
-        else if(distance <= pow(tab_p[0].getRayonAttraction(),2)){
+        else if(distance <= pow(tab_p[i].getRayonAttraction(),2)){
             j.setSituation(DANS_ATTRACTION);
-        }else{
+            return &tab_p[i];
+        }else{ 
             j.setSituation(DANS_ESPACE);
+            return nullptr;
         }
 
     }
 }
 
-void Jeu::update(){
+bool Jeu::update(){
+    bool demander = false;
+    Planete* pProche = updateSituation();
     if(j.getSituation() == DANS_ATTRACTION){
-        gravite(tab_p[0]); // plus tard mettre la planete la plus proche
+        gravite(pProche); // plus tard mettre la planete la plus proche
     }
     if(j.getSituation() == SUR_PLANETE){
         j.setVitesse(0,0);
+        demander = true;
     }
     updatePos();
+    return demander;
     // Other game loop logic
 }
 
