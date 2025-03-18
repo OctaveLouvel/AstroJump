@@ -8,7 +8,8 @@ Jeu::Jeu(int h, int l){
     hauteur =h;
     largeur = l;
     nbPlanete = 0;
-    AffichageTxt aff(*this);
+    AffichageTxt aff;
+    aff.setJeu(*this);
     tab_p.clear();
  }
 
@@ -74,18 +75,35 @@ void Jeu::impulsion(float orientation, float intensite){
     );
 }
 
+float Jeu::cubicDistance(const Joueur& j, const Planete& p)const{
+    return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
+}
+
 void Jeu::gravite(const Planete& p){
-    double G = 6.6743*pow(10,-11); // Surement à changer
+    double G = 6.6; // Surement à changer
 
-    float cubicDistance = pow(j.getPosition()[0] - p.getPosition()[0],2) +
-        pow(j.getPosition()[1] - p.getPosition()[1],2);
+    float distance = cubicDistance(j,p);
 
-    float force = G*(p.getMasse() * j.getMasse()) / cubicDistance;
+    float force = G*(p.getMasse() * j.getMasse()) / distance
 
     j.setAcceleration(
-        (j.getPosition()[0]-p.getPosition()[0])/sqrt(cubicDistance)*force, 
-        (j.getPosition()[1]-p.getPosition()[1])/sqrt(cubicDistance)*force
+        (j.getPosition()[0]-p.getPosition()[0])/sqrt(distance)*force, 
+        (j.getPosition()[1]-p.getPosition()[1])/sqrt(distance)*force
     );
+}
+
+void Jeu::updateSituation(){
+    float distance;
+    for(int i; i<nbPlanete;i++){
+        distance = cubicDistance(j,tab_p[i]);
+        if(distance <= pow(tab_p[0].getRayon(),2)){
+            j.setSituation();
+        }
+        else if(distance <= pow(tab_p[0].getRayonAttraction(),2)){
+
+        }
+
+    }
 }
 
 void Jeu::boucleJeu(){
