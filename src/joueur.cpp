@@ -45,7 +45,7 @@ void Joueur:: setSituation(OuEstJoueur sit){
     situation=sit;
 }
 
-float* Joueur:: getPosition(){
+const float* Joueur:: getPosition()const{
     return position;
 }
 
