@@ -5,12 +5,8 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-<<<<<<< HEAD
-AffichageTxt:: AffichageTxt(Jeu& j) : jeu(j){}
-=======
-AffichageTxt:: AffichageTxt(Jeu& j): jeu(j){}
->>>>>>> 44171e2891fa5bdfad47f9abadca168546008230
 
+AffichageTxt:: AffichageTxt(){}
 
 unsigned int AffichageTxt::choixNiveau(){
     unsigned int niveau;
@@ -19,11 +15,11 @@ unsigned int AffichageTxt::choixNiveau(){
     return niveau;
 }
 
-void AffichageTxt::getEvent(float& angle,float& intensite)
+void AffichageTxt::getEventTxt(float& angle,float& intensite, bool& finDuJeu)
 {
-    //cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
-    //cin>>finDuJeu;
-    //if (finDuJeu) { return;} 
+    cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+    cin>>finDuJeu;
+    if (finDuJeu) { return;} 
 
     cout<< "Se déplacer: "<<endl<<" Angle de déplacement (0° <-> 360°)"<<endl;
     cin>>angle;
@@ -70,50 +66,34 @@ void AffichageTxt::afficherTxt()
     cout<<endl;
 }
 
-<<<<<<< HEAD
-/*
-void AffichageTxt::boucleTxt(Jeu& jeu){
-//void boucleTxt(Jeu& jeu){
+
+void AffichageTxt::boucleTxt(){
+
     bool finDuJeu = false;
-    int niveau;
-    cout<<"Choisir niveau : 1"<<endl;
-    cin>>niveau;
-    //jeu.chargerNiveau(1);
-=======
-// void AffichageTxt::boucleTxt(Jeu& jeu){
-// //void boucleTxt(Jeu& jeu){
-//     bool finDuJeu = false;
-//     int niveau;
-//     cout<<"Choisir niveau : 1"<<endl;
-//     cin>>niveau;
-//     //jeu.chargerNiveau(1);
->>>>>>> 44171e2891fa5bdfad47f9abadca168546008230
-    
-//     jeu.nouvellePosition();
-    
-//     while(!finDuJeu)
-//     {
-//         afficherTxt(jeu);
-//         unsigned int event[2];
+    int niveau = choixNiveau();
+    jeu.chargerNiveau(niveau);
 
-//         switch (jeu.getJoueur().getSituation())
-//         {
-//             case SUR_PLANETE:
-//                 getEventTxt(event, finDuJeu);
-//                 if (!finDuJeu){ 
-//                     jeu.nouvellePosition(event[0], event[1]);
-//                 }
-//                 break;
+     while(!finDuJeu)
+    {
+        afficherTxt();
+        float angle, intensite;
 
-//             case DANS_ATTRACTION:
-//                 jeu.nouvellePosition();
-//                 break;
+        switch (jeu.getJoueur().getSituation())
+        {
+            case SUR_PLANETE:
+                getEventTxt(angle, intensite, finDuJeu);
+                if (!finDuJeu){ 
+                    jeu.nouvellePosition(angle, intensite);
+                }
+                break;
 
-//             case DANS_ESPACE:
-//                 bool changerDeDirection;
-//                 cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+            case DANS_ATTRACTION:
+                jeu.nouvellePosition();
+                break;
 
-<<<<<<< HEAD
+            case DANS_ESPACE:
+                bool changerDeDirection;
+                cout<<"Veux tu changer de direction ?"<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
                 cin>>changerDeDirection;
                 if (changerDeDirection)
                 {
@@ -128,23 +108,8 @@ void AffichageTxt::boucleTxt(Jeu& jeu){
                 }
                 break;
         }
+        
     }
-}*/
-=======
-//                 cin>>changerDeDirection;
-//                 if (changerDeDirection)
-//                 {
-//                     getEventTxt(event,finDuJeu);
-//                     if (!finDuJeu){
-//                         jeu.nouvellePosition(event[0], event[1]);
-//                     }
-//                 }
-//                 else 
-//                 {
-//                     jeu.nouvellePosition();
-//                 }
-//                 break;
-//         }
-//     }
-// }
->>>>>>> 44171e2891fa5bdfad47f9abadca168546008230
+}
+
+
