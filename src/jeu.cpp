@@ -3,7 +3,12 @@
 #include "joueur.h"
 
 
-Jeu::Jeu(int h, int l, AffichageTxt& affichage) : j(0, 0), aff(affichage), hauteur(h), largeur(l), nbPlanete(0) {
+Jeu::Jeu(int h, int l){
+    Joueur j;
+    hauteur =h;
+    largeur = l;
+    nbPlanete = 0;
+    AffichageTxt aff(*this);
     tab_p.clear();
  }
 
@@ -30,6 +35,11 @@ void Jeu::chargerNiveau(int num){
     tab_p.clear();
     Planete p1(50,50, 10, 10, 20);
     tab_p.push_back(p1);
+    Planete p2(25,25, 7, 5, 10);
+    tab_p.push_back(p2);
+    Planete p3(75,75, 10, 2, 5);
+    tab_p.push_back(p3);
+    nbPlanete = 3;
 }
 
 
@@ -79,7 +89,7 @@ void Jeu::gravite(const Planete& p){
 }
 
 void Jeu::boucleJeu(){
-    Planete p(50,50,10,5,10);// plus tard la planete donnée à gravité sera la plus proche ou un tableau
+    chargerNiveau(aff.choisirniveau());
     while (true) {
         aff.getEvent();
         if(j.getSituation() == DANS_ATTRACTION){
