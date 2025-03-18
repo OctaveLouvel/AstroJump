@@ -8,7 +8,7 @@ int main(){
     //Planete::testRegression();
     
     AffichageTxt window;
-    
+    window.boucleTxt();
 
     return 0;
 }

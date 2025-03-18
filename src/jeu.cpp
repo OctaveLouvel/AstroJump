@@ -16,7 +16,7 @@ Jeu::~Jeu(){
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(50,50);
+    j.setPosition(60,50);
 
     tab_p.clear();
     Planete p1(50,50, 10, 10, 20);
@@ -79,7 +79,7 @@ void Jeu::gravite(const Planete* p){
 
 Planete* Jeu::updateSituation(){
     float distance;
-    for(int i; i<nbPlanete;i++){
+    for(int i =0; i<nbPlanete;i++){
         distance = cubicDistance(j,tab_p[i]);
         if(distance <= pow(tab_p[i].getRayon(),2)){
             j.setSituation(SUR_PLANETE);
