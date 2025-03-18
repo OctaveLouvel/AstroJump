@@ -89,18 +89,21 @@ void Jeu::gravite(const Planete& p){
 }
 
 void Jeu::boucleJeu(){
-    chargerNiveau(aff.choisirniveau());
+    chargerNiveau(aff.choixNiveau());
+    float orientation;
+    float intensite;
     while (true) {
-        aff.getEvent();
         if(j.getSituation() == DANS_ATTRACTION){
-            gravite(p);
+            gravite(tab_p[0]);
         }
         if(j.getSituation() == SUR_PLANETE){
             j.setVitesse(0,0);
+            aff.getEvent(orientation, intensite);
+            impulsion(orientation,intensite);
         }
         updatePos();
         // Other game loop logic
-        aff.afficherTxt(*this);
+        aff.afficherTxt();
     }
 }
 
