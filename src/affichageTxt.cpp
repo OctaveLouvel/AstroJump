@@ -1,5 +1,6 @@
 #include <iostream>
 #include <unistd.h>
+#include <fstream>
 using namespace std;
 
 #include "affichageTxt.h"
@@ -70,6 +71,17 @@ void AffichageTxt::afficherTxt()
 
 
 void AffichageTxt::boucleTxt(){
+
+    ofstream monFichier("log.txt");
+
+    if(monFichier.is_open()){
+        monFichier<< jeu.getHauteur() << jeu.getLargeur() << endl;
+        for(int i = 0; i<jeu.getNbPlanetes(); i++){
+            monFichier<< jeu.getPlanete(i).getPosition()[0] << jeu.getPlanete(i).getPosition()[1] << endl;
+        }
+    }
+
+
 
     bool finDuJeu = false;
     int niveau = choixNiveau();
