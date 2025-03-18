@@ -12,7 +12,7 @@ using namespace std;
     */
 class AffichageTxt{
 private:
-    // Jeu jeu;
+    Jeu& jeu;
     // bool finDuJeu; // booleen qui reste vrai tant que le joueur ne veut pas finir la partie ou qu'il n'est pas mort;
 public:
     /**

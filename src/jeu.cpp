@@ -81,7 +81,7 @@ void Jeu::gravite(const Planete& p){
 void Jeu::boucleJeu(){
     Planete p(50,50,10,5,10);// plus tard la planete donnée à gravité sera la plus proche ou un tableau
     while (true) {
-        //aff.getEvent();
+        aff.getEvent();
         if(j.getSituation() == DANS_ATTRACTION){
             gravite(p);
         }
@@ -90,6 +90,7 @@ void Jeu::boucleJeu(){
         }
         updatePos();
         // Other game loop logic
+        aff.afficherTxt(*this);
     }
 }
 

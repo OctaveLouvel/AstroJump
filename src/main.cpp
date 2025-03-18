@@ -7,8 +7,7 @@ int main(){
     //Joueur::testRegression();
     //Planete::testRegression();
     
-    AffichageTxt affichage;
-    Jeu jeu(192, 108, affichage);
+    Jeu jeu(192, 108);
 
     jeu.boucleJeu();
 

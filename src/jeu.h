@@ -21,7 +21,7 @@ class Jeu{
 private:
     int hauteur;
     int largeur;
-    AffichageTxt& aff;
+    AffichageTxt aff;
     Joueur j;
     int nbPlanete;
     vector<Planete> tab_p;
@@ -31,7 +31,7 @@ public:
     /**
      * @brief Constructeur de Jeu
     */
-    Jeu(int haut=100, int larg=100, AffichageTxt& affichage);
+    Jeu(int haut=100, int larg=100);
     /**
      * @brief Destructeur de Jeu
     */
