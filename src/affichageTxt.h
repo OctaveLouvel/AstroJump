@@ -12,13 +12,15 @@ using namespace std;
     */
 class AffichageTxt{
 private:
-    Jeu& jeu;
+    const Jeu& jeu;
     // bool finDuJeu; // booleen qui reste vrai tant que le joueur ne veut pas finir la partie ou qu'il n'est pas mort;
 public:
     /**
     * @brief Constructeur de la classe AfficheTexte
     */
-    AffichageTxt(Jeu& jeu);
+    AffichageTxt();
+
+    void setJeu(Jeu& j);
 
     /**
     * @brief Demande à l'utilisateur de choisir le niveau
@@ -33,16 +35,12 @@ public:
 
     /**
     * @brief Gestion des events
-    * @return correspond à la touche pressée
+    * 
+    * @param angle un entier qui représente l'angle
+    * @param intensite un entier qui représente l'intensité
     */
     void getEvent(unsigned int& angle, unsigned int& intensite);
 
-    /**
-     * @brief Gestion des events
-     * @return un tableau deux 2 entiers: l'angle et l'intensité
-     * 
-    */
-    void getEventTxt(unsigned int tab[], bool& finDuJeu);
 
     /**
     * @brief Boucle qui permet de faire l'affichage

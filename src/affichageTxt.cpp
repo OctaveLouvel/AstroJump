@@ -5,9 +5,18 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-AffichageTxt:: AffichageTxt (Jeu& jeu){}
+AffichageTxt:: AffichageTxt(){}
 
-unsigned int AffichageTxt::choixNiveau(){}
+void AffichageTxt:: setJeu (Jeu& j){
+    jeu = j;
+}
+
+unsigned int AffichageTxt::choixNiveau(){
+    unsigned int niveau;
+    cout<<"Choisir niveau : (1 <-> 1)"<<endl;
+    cin>>niveau;
+    return niveau;
+}
 
 void AffichageTxt::getEvent(unsigned int& angle, unsigned int& intensite)
 {
@@ -41,7 +50,7 @@ void AffichageTxt::afficherTxt()
     }
     cout<<endl; 
 
-    cout<< "Position du joueur : ["<<jeu.getJoueur().getPosition()[0]<< " , "<<jeu.getJoueur().getPosition()[1]<<"]"<<endl;
+    cout<< "Position du joueur : ["<<jeu.getJoueur().getPosition()[0] << " , "<<jeu.getJoueur().getPosition()[1]<<"]"<<endl;
     cout<<endl;
 
     cout<< "Le joueur est : ";
