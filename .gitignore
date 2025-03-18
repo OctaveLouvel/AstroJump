@@ -1,9 +1,11 @@
 build/*
 doc/*
 bin/*
+log/*
 
 .vscode
 
+!log/visualisation.py
 !*/.gitkeep 
 !doc/doxyfile
 !doc/mainpage.md

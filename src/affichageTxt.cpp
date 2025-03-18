@@ -122,7 +122,7 @@ void AffichageTxt::boucleTxt(){
 }
 
 void AffichageTxt::initFichierLog(){
-    ofstream file("log.txt");
+    ofstream file("../log/log.txt");
 
     if(file.is_open()){
         file.clear();
@@ -145,7 +145,7 @@ void AffichageTxt::initFichierLog(){
 }
 
 void AffichageTxt::boucleFichierLog(){
-    ofstream file("log.txt",ios::app);
+    ofstream file("../log/log.txt",ios::app);
 
     if(file.is_open()){
         file << jeu.getJoueur().getPosition()[0] << ',' << jeu.getJoueur().getPosition()[1] << ';';
