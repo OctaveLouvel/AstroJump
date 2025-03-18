@@ -18,7 +18,7 @@ unsigned int AffichageTxt::choixNiveau(){
     return niveau;
 }
 
-void AffichageTxt::getEvent(unsigned int& angle, unsigned int& intensite)
+void AffichageTxt::getEvent(float& angle,float& intensite)
 {
     //cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
     //cin>>finDuJeu;

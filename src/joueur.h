@@ -75,17 +75,17 @@ public:
     /**
      * @return Un tableau de deux réels qui représente la position du joueur
      */
-    float* getPosition();
+    float* getPosition()const;
 
     /**
      * @return Un tableau de deux réels qui représente la vitesse du joueur
      */
-    float* getVitesse();
+    float* getVitesse()const;
 
     /**
      * @return Un tableau de deux réels qui représente l'acceleration du joueur
      */
-    float* getAcceleration();
+    float* getAcceleration()const;
 
     /**
      * @return Un réel qui représente la masse du joueur

@@ -39,7 +39,7 @@ public:
     * @param angle un entier qui représente l'angle
     * @param intensite un entier qui représente l'intensité
     */
-    void getEvent(unsigned int& angle, unsigned int& intensite);
+    void getEvent(float& angle,float& intensite);
 
 
     /**

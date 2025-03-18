@@ -53,6 +53,8 @@ public:
     */
     void boucleJeu();
 
+    float Jeu::cubicDistance(const Joueur& j, const Planete& p)const ;
+
 
     //Par rapport au joueur
     /**
@@ -92,6 +94,8 @@ public:
      * @return Le tableau de planete
     */
     const Planete& getPlanete(int indice) const;
+
+    void updateSituation();
 };
 
 #endif
