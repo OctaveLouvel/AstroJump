@@ -85,33 +85,67 @@ void Jeu::gravite(const Planete* p){
     );
 }
 
+void Jeu::gravite(const vector<Planete*> p){
+    double G = 6.6* pow(10,-1); // Surement à changer
+    vector<float> distance;
+    for(int i =0;i<p.size();i++){
+        distance.push_back(cubicDistance(j,*p[i]));
+    }
+
+    float force = 0;
+    for(int i =0;i<p.size();i++){
+        force += -G*(p[i]->getMasse() * j.getMasse()) / distance[i];
+    }
+    
+    float accX = 0, accY = 0;
+    for(int i =0;i<p.size();i++){
+        accX += (j.getPosition()[0]-p[i]->getPosition()[0])/sqrt(distance[i])*force;
+        accY += (j.getPosition()[1]-p[i]->getPosition()[1])/sqrt(distance[i])*force;
+    }
+    
+    j.setAcceleration(accX,accY);
+}
+
 //Marche bien
-Planete* Jeu::updateSituation(){
+vector<Planete*> Jeu::updateSituation(){
+    bool space = true;
+    vector<Planete*> tab_p_a;
     float distance;
     for(int i =0; i<nbPlanete;i++){
         distance = cubicDistance(j,tab_p[i]);
         if(distance <= pow(tab_p[i].getRayon(),2)){
             j.setSituation(SUR_PLANETE);
-            return &tab_p[i];
+            tab_p_a.clear();
+            tab_p_a.push_back(&tab_p[i]);
+            return tab_p_a;
         }
         else if(distance <= pow(tab_p[i].getRayonAttraction(),2)){
             j.setSituation(DANS_ATTRACTION);
-            return &tab_p[i];
+            tab_p_a.push_back(&tab_p[i]);
+            space = false;
         }
+
     }
-    j.setSituation(DANS_ESPACE);
-            return nullptr;
-            j.setAcceleration(0,0);
+    if(space){
+        j.setSituation(DANS_ESPACE);
+        j.setAcceleration(0,0);
+    }
+    return tab_p_a;
 }
 
 bool Jeu::update(){
     bool demander = false;
-    Planete* pProche = updateSituation();
+    vector<Planete*> pProche = updateSituation();
     if(j.getSituation() == DANS_ATTRACTION){
         gravite(pProche);
     }
     if(j.getSituation() == SUR_PLANETE){
         j.setVitesse(0,0);
+        demander = true;
+    }
+    //à enlever ensuite
+    if((j.getPosition()[0] < 0) || (j.getPosition()[0] > hauteur) ||
+    (j.getPosition()[1] < 0) || (j.getPosition()[1] > largeur)){
         demander = true;
     }
     updatePos();

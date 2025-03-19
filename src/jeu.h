@@ -52,6 +52,7 @@ public:
     /**
      * @brief Applique la gravité au joueur
     */
+    void gravite(const vector<Planete*> p);
     void gravite(const Planete* p);
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
@@ -68,7 +69,7 @@ public:
     /**
      * @brief change la situation du joueur
     */
-    Planete* updateSituation();
+    vector<Planete*> updateSituation();
 
     /**
      * @brief appelé chaque frame pour toute les opérations relatives
