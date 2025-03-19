@@ -15,20 +15,6 @@ Jeu::~Jeu(){
 }
 
 
-void Jeu::chargerNiveau(int num){
-    //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(0,85);
-    j.setVitesse(3,0);
-
-    tab_p.clear();
-    Planete p1(50,50, 10, 10, 40);
-    tab_p.push_back(p1);
-    Planete p2(150,70, 10, 10, 30);
-    tab_p.push_back(p2);
-    nbPlanete = 2;
-}
-
-
 int Jeu::getNbPlanetes() const
 {
     return nbPlanete;
@@ -50,6 +36,19 @@ int Jeu::getLargeur()const{
     return largeur;
 }
 
+void Jeu::chargerNiveau(int num){
+    //Pour l'instant même niveau mais plus tard utilisation de fichiers
+    j.setPosition(80,90);
+    j.setVitesse(0,-1.5);
+
+    tab_p.clear();
+    Planete p1(50,50, 10, 10, 40);
+    tab_p.push_back(p1);
+    Planete p2(150,70, 10, 10, 30);
+    tab_p.push_back(p2);
+    nbPlanete = 2;
+}
+
 void Jeu::updatePos(){
     j.setVitesse(
         j.getVitesse()[0] + j.getAcceleration()[0], // ajouter la gravité 
@@ -63,8 +62,8 @@ void Jeu::updatePos(){
 
 void Jeu::impulsion(float orientation, float intensite){
     j.setVitesse(
-        j.getVitesse()[0] + sin(orientation)*intensite,
-        j.getVitesse()[1] + cos(orientation)*intensite
+        j.getVitesse()[0] + cos(orientation* (M_PI / 180))*intensite,
+        j.getVitesse()[1] + sin(orientation* (M_PI / 180))*intensite
     );
 }
 
@@ -88,17 +87,17 @@ void Jeu::gravite(const Planete* p){
 void Jeu::gravite(const vector<Planete*> p){
     double G = 6.6* pow(10,-1); // Surement à changer
     vector<float> distance;
-    for(int i =0;i<p.size();i++){
+    for(long unsigned int i =0;i<p.size();i++){
         distance.push_back(cubicDistance(j,*p[i]));
     }
 
     float force = 0;
-    for(int i =0;i<p.size();i++){
+    for(long unsigned int i =0;i<p.size();i++){
         force += -G*(p[i]->getMasse() * j.getMasse()) / distance[i];
     }
     
     float accX = 0, accY = 0;
-    for(int i =0;i<p.size();i++){
+    for(long unsigned int i =0;i<p.size();i++){
         accX += (j.getPosition()[0]-p[i]->getPosition()[0])/sqrt(distance[i])*force;
         accY += (j.getPosition()[1]-p[i]->getPosition()[1])/sqrt(distance[i])*force;
     }

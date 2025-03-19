@@ -85,7 +85,7 @@ void AffichageTxt::boucleTxt(){
             getEventTxt(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
-        this_thread::sleep_for(chrono::milliseconds(100));
+        //this_thread::sleep_for(chrono::milliseconds(100));
         afficherTxt();
 
         
@@ -149,8 +149,9 @@ void AffichageTxt::boucleFichierLog(){
     ofstream file("../log/log.txt",ios::app);
 
     if(file.is_open()){
-        file << jeu.getJoueur().getPosition()[0] << ',' << jeu.getJoueur().getPosition()[1] << ';';  //jeu.getJoueur().getVitesse()[0] << ',' << jeu.getJoueur().getVitesse()[1] << jeu.getJoueur().getAcceleration()[0] << ',' << jeu.getJoueur().getAcceleration()[1] << ';';
+        file << jeu.getJoueur().getPosition()[0] << ',' << jeu.getJoueur().getPosition()[1] << '|' <<
+        jeu.getJoueur().getVitesse()[0] << ',' << jeu.getJoueur().getVitesse()[1] << '|' <<
+        jeu.getJoueur().getAcceleration()[0] << ',' << jeu.getJoueur().getAcceleration()[1] << ';';
         file.close();
     }
-    
 }
