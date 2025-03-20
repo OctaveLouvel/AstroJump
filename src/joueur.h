@@ -23,6 +23,7 @@ private:
     * @param rayon : rayon du joueur
     */
     float position[2];
+    float lastPosition[2];
     float vitesse[2];
     float acceleration[2];
     float orientation;
@@ -72,6 +73,8 @@ public:
      */
     void setSituation(OuEstJoueur sit);
 
+    void setLastPosition(float posX, float posY);
+
     /**
      * @return Un tableau de deux réels qui représente la position du joueur
      */
@@ -101,6 +104,8 @@ public:
      * @return La situation du joueur
     */
     OuEstJoueur getSituation()const;
+
+    const float* getLastPosition()const;
 
     /**
      * @brief Fonction de test de régression de la classe Joueur

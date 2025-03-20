@@ -10,6 +10,8 @@ Joueur:: Joueur(float mas, float ray){
     vitesse[1]=0;
     position[0]=0;
     position[1]=0;
+    lastPosition[0]=0;
+    lastPosition[1]=0;
     orientation=0;
 
     assert(mas>0);
@@ -45,6 +47,11 @@ void Joueur:: setSituation(OuEstJoueur sit){
     situation=sit;
 }
 
+void Joueur:: setLastPosition(float posX, float posY){
+    lastPosition[0]=posX;
+    lastPosition[1]=posY;
+}
+
 const float* Joueur:: getPosition()const{
     return position;
 }
@@ -67,6 +74,10 @@ float Joueur:: getRayon()const{
 
 OuEstJoueur Joueur:: getSituation()const {
     return situation;
+}
+
+const float* Joueur:: getLastPosition()const{
+    return lastPosition;
 }
 
 void Joueur:: testRegression()

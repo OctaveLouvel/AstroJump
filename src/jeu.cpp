@@ -1,3 +1,7 @@
+#include <iostream>
+#include <assert.h>
+using namespace std;
+
 #include "jeu.h"
 #include "affichageTxt.h"
 #include "joueur.h"
@@ -38,7 +42,7 @@ int Jeu::getLargeur()const{
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(80,90);
+    j.setPosition(65,65);
     j.setVitesse(0,-1.5);
 
     tab_p.clear();
@@ -132,14 +136,51 @@ vector<Planete*> Jeu::updateSituation(){
     return tab_p_a;
 }
 
+void calculateIntersection(float lastPosX,float lastPosY,float posX,float posY, float planetePosX, float planetePosY, float planeteRayon, float  intersection[]) {
+    // Calcul de la direction du mouvement du joueur
+    cout<<"lastPosX : "<<lastPosX<<endl;
+    cout<<"lastPosY : "<<lastPosY<<endl;
+    cout<<"posX : "<<posX<<endl;
+    cout<<"posY : "<<posY<<endl;
+    float direction[2] = {posX- lastPosX, posY - lastPosY};
+    float norme = sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
+    
+    // Normalisation de la direction
+    cout<<"la norme : "<<norme<<endl;
+    assert(norme != 0);
+    direction[0] /= norme;
+    direction[1] /= norme;
+    
+    // Calcul du point d'intersection sur le rayon de la planète
+    intersection[0] = planetePosX + direction[0] * planeteRayon;
+    intersection[1] = planetePosY + direction[1] * planeteRayon;
+}
+
+void Jeu:: positionSurPlanete(){
+    vector<Planete*> pProche = updateSituation();
+    float lastPosX = j.getLastPosition()[0];
+    float lastPosY = j.getLastPosition()[1];
+    float posX = j.getPosition()[0];
+    float posY = j.getPosition()[1];
+    float planetePosX = pProche[0]->getPosition()[0];
+    float planetePosY = pProche[0]->getPosition()[1];
+    float planeteRayon = pProche[0]->getRayon();
+    float intersection[2];
+    calculateIntersection(lastPosX, lastPosY, posX, posY, planetePosX, planetePosY, planeteRayon, intersection);
+
+    j.setPosition(intersection[0], intersection[1]);
+}
+
 bool Jeu::update(){
     bool demander = false;
     vector<Planete*> pProche = updateSituation();
+
     if(j.getSituation() == DANS_ATTRACTION){
         gravite(pProche);
     }
-    if(j.getSituation() == SUR_PLANETE){
+    else if(j.getSituation() == SUR_PLANETE){
         j.setVitesse(0,0);
+        j.setAcceleration(0,0);
         demander = true;
     }
     //à enlever ensuite
@@ -147,7 +188,15 @@ bool Jeu::update(){
     (j.getPosition()[1] < 0) || (j.getPosition()[1] > largeur)){
         demander = true;
     }
+    if(j.getSituation() != SUR_PLANETE){
+        j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
+    }
     updatePos();
+
+    cout<<"tests: "<<endl;
+    cout<<"Position du joueur : ["<<j.getPosition()[0] << " , "<<j.getPosition()[1]<<"]"<<endl;
+    cout<<"Derrnière position du joueur : ["<<j.getLastPosition()[0] << " , "<<j.getLastPosition()[1]<<"]"<<endl;
+
     return demander;
     // Other game loop logic
 }

@@ -77,6 +77,11 @@ public:
     */
     bool update();
 
+    /**
+     * @brief Permet de repositionner le joueur sur la surface d'une planète
+     */
+    void positionSurPlanete();
+
     //asseceurs
     /**
      * @return entier, le nombre de planetes 
