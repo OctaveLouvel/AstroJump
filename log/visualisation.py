@@ -14,35 +14,62 @@ fichier = open("log/log.txt",'rt')
 ligneList = fichier.readlines()
 fichier.close()
 
-#Extraction
+###Extraction
 winS = ligneList[0][:-1].split(';')
 nbPlanete = int(ligneList[1][:-1])
 posPlanete = ligneList[2][:-2].split(';')
 posPlanete = np.array([list(map(float, pos.split(','))) for pos in posPlanete])
 rayPlanete = ligneList[3][:-2].split(';')
 rayAtraPlanete = ligneList[4][:-2].split(';')
-posJoueur = ligneList[5][:-1].split(';')
-posJoueur = np.array([list(map(float, pos.split(','))) for pos in posJoueur])
+
+temp = ligneList[5][:-1].split(';')
+posJoueur = np.empty([0,2])
+posVit = np.empty([0,2])
+posAcc = np.empty([0,2])
+for i in temp:
+    i = i.split('|')
+    posJoueur = np.append(posJoueur, [list(map(float,i[0].split(',')))], axis=0)
+    posVit = np.append(posVit, [list(map(float,i[1].split(',')))], axis=0)
+    posAcc = np.append(posAcc, [list(map(float,i[2].split(',')))], axis=0)
+
 
 # Filtrer les positions des joueurs pour ne garder que celles dans les limites de la fenêtre
 posJoueur = posJoueur[(posJoueur[:, 0] >= 0) & (posJoueur[:, 0] <= float(winS[0])) & 
                       (posJoueur[:, 1] >= 0) & (posJoueur[:, 1] <= float(winS[1]))]
 
-#Affichage
+###Affichage
 fig = plt.figure(figsize=(16, 9))
 plt.plot([0,int(winS[0]),int(winS[0]),0,0],[0,0,int(winS[1]),int(winS[1]),0])
+
 for i in range(nbPlanete):
     circle = plt.Circle((posPlanete[i][0], posPlanete[i][1]), float(rayPlanete[i]), color='r')
     plt.gca().add_patch(circle)
     circle = plt.Circle((posPlanete[i][0], posPlanete[i][1]), float(rayAtraPlanete[i]), color='b', fill=False)
     plt.gca().add_patch(circle)
-# for i, (x, y) in enumerate(posJoueur):
-#     plt.text(x, y, str(i+1), fontsize=12, ha='right')
-plt.scatter(posJoueur[:,0],posJoueur[:,1])
 
-# def animate(self):
+#Tout afficher en même temps
+# point = plt.scatter(posJoueur[:,0],posJoueur[:,1])
+# print(posAcc[:,0])
+# vit = plt.quiver(posJoueur[:,0],posJoueur[:,1],posVit[:,0],posVit[:,1], 0.1, clim = [0,1])
+# acc = plt.quiver(posJoueur[:,0],posJoueur[:,1],posAcc[:,0],posAcc[:,1], np.sqrt(posAcc[:,0]**2*posAcc[:,1]**2), clim = [0,0.01])
+
+point = plt.scatter(posJoueur[0][0],posJoueur[0][1])
+vit = plt.quiver(posJoueur[0][0],posJoueur[0][1],posVit[0][0],posVit[0][1])
+acc = plt.quiver(posJoueur[0][0],posJoueur[0][1],posAcc[0][0]+0.05,posAcc[0][1])
+
+i =1
+def animate(frame):
+    global posJoueur, posVit, posAcc, i
+    point.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+    vit.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+    vit.set_UVC(posVit[i][0], posVit[i][1])
+    acc.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+    acc.set_UVC(posAcc[i][0], posAcc[i][1])
+    if i < len(posJoueur)-1:
+        plt.pause(0.1)
+        i += 1
+    return
     
-#     return
-# anim = FuncAnimation(fig, animate, interval=2, blit=False,frames=500)
+anim = FuncAnimation(fig, animate, interval=1, blit=False,frames=500)
 
 plt.show()
