@@ -142,7 +142,7 @@ void calculateIntersection(float lastPosX,float lastPosY,float posX,float posY, 
     cout<<"lastPosY : "<<lastPosY<<endl;
     cout<<"posX : "<<posX<<endl;
     cout<<"posY : "<<posY<<endl;
-    float direction[2] = {posX- lastPosX, posY - lastPosY};
+    float direction[2] = {lastPosX- posX, lastPosY - posY};
     float norme = sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
     
     // Normalisation de la direction
@@ -175,23 +175,27 @@ bool Jeu::update(){
     bool demander = false;
     vector<Planete*> pProche = updateSituation();
 
+    if(j.getSituation() == SUR_PLANETE){
+        j.setVitesse(0,0);
+        j.setAcceleration(0,0);
+        positionSurPlanete();
+        demander = true;
+    }
+    else{
     if(j.getSituation() == DANS_ATTRACTION){
         gravite(pProche);
     }
-    else if(j.getSituation() == SUR_PLANETE){
-        j.setVitesse(0,0);
-        j.setAcceleration(0,0);
-        demander = true;
-    }
+
     //à enlever ensuite
     if((j.getPosition()[0] < 0) || (j.getPosition()[0] > hauteur) ||
     (j.getPosition()[1] < 0) || (j.getPosition()[1] > largeur)){
         demander = true;
     }
-    if(j.getSituation() != SUR_PLANETE){
-        j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
-    }
+        
+    j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
+    
     updatePos();
+    }
 
     cout<<"tests: "<<endl;
     cout<<"Position du joueur : ["<<j.getPosition()[0] << " , "<<j.getPosition()[1]<<"]"<<endl;

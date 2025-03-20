@@ -83,7 +83,7 @@ void AffichageTxt::boucleTxt(){
         if (jeu.update())
         { 
             cout<<"Le joueur est sur une planète"<<endl;
-            jeu.positionSurPlanete();
+            boucleFichierLog();
 
             //test
             cout<<"position du joueur: "<<jeu.getJoueur().getPosition()[0]<< " , "<<jeu.getJoueur().getPosition()[1]<<endl;
