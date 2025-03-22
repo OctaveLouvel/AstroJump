@@ -43,58 +43,57 @@ void AffichageTxt::getEventTxt(float& angle,float& intensite, bool& finDuJeu)
 
 void AffichageTxt::afficherTxt()
 {
-    cout<< "Position des planètes : "<<endl;
+    cout<< "Planètes : "<<endl;
     for (int i=0; i<jeu.getNbPlanetes(); i++)
     {
-        cout<< "| Planète "<<i+1<< " : "<<jeu.getPlanete(i).getPosition()[0]<< " , "<< jeu.getPlanete(i).getPosition()[1]<<" | "<<endl;
+        cout<< "| Position "<<i+1<< " =\t"<<jeu.getPlanete(i).getPosition()[0]<< " , "<< jeu.getPlanete(i).getPosition()[1]<<endl;
     }
-    cout<<endl; 
+    cout << "Joueur :" << endl;
+    cout<< "| Position =\t"<<jeu.getJoueur().getPosition()[0] << " , "<<jeu.getJoueur().getPosition()[1]<<endl;
+    cout<< "| Vitesse =\t"<<jeu.getJoueur().getVitesse()[0] << " , "<<jeu.getJoueur().getVitesse()[1]<<endl;
+    cout<< "| Accélé =\t"<<jeu.getJoueur().getAcceleration()[0] << " , "<<jeu.getJoueur().getAcceleration()[1]<<endl;
 
-    cout<< "Position du joueur : ["<<jeu.getJoueur().getPosition()[0] << " , "<<jeu.getJoueur().getPosition()[1]<<"]"<<endl;
-    cout<<endl;
 
-    cout<< "Le joueur est : ";
+    cout<< "| Situation =\t";
     if (jeu.getJoueur().getSituation() == SUR_PLANETE)
     {
-        cout<< "sur une planète"<<endl;
+        cout<< "Sol"<<endl;
     }
     else if (jeu.getJoueur().getSituation() == DANS_ATTRACTION)
     {
-        cout<< "dans l'attraction d'une planète"<<endl;
+        cout<< "Attraction"<<endl;
     }
     else if (jeu.getJoueur().getSituation() == DANS_ESPACE)
     {
-        cout<< "dans l'espace"<<endl;
+        cout<< "Espace"<<endl;
     }
     cout<<endl;
 }
 
 
 void AffichageTxt::boucleTxt(){
-    bool finDuJeu = false;
+    bool finDuJeu = false, demander = false;
     //int niveau = choixNiveau();
     jeu.chargerNiveau(1);
     initFichierLog();
 
-     while(!finDuJeu)
-    {
+    while(!finDuJeu){
         float angle, intensite;
-        boucleFichierLog();
-        if (jeu.update())
-        { 
+        jeu.update(demander, finDuJeu);
+        if (demander){ 
             cout<<"Le joueur est sur une planète"<<endl;
-            boucleFichierLog();
-
             //test
             cout<<"position du joueur: "<<jeu.getJoueur().getPosition()[0]<< " , "<<jeu.getJoueur().getPosition()[1]<<endl;
 
             getEventTxt(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
-        this_thread::sleep_for(chrono::milliseconds(10));
+        boucleFichierLog();
         afficherTxt();
-
+        this_thread::sleep_for(chrono::milliseconds(10));
     }
+    //A changer apres
+    cout << "Vous êtes sortis des bordures" << endl;
 }
 
 void AffichageTxt::initFichierLog(){

@@ -56,7 +56,6 @@ for i in range(nbPlanete):
 point = plt.scatter(posJoueur[0][0],posJoueur[0][1])
 vit = plt.quiver(posJoueur[0][0],posJoueur[0][1],posVit[0][0],posVit[0][1])
 acc = plt.quiver(posJoueur[0][0],posJoueur[0][1],posAcc[0][0]+0.05,posAcc[0][1])
-# Draw an affine line with y = 0.0621667x + 40.6166
 
 
 x = np.linspace(0, float(winS[0]), 400)
@@ -65,7 +64,7 @@ mask = (y >= 0) & (y <= float(winS[1]))
 plt.plot(x[mask], y[mask], label='droite des points', color='g')
 
 # Afficher les deux points spécifiés
-plt.scatter([45.208,41.2229], [40.3031,47.5568], color='purple', label='Point de contact')
+plt.scatter([45.208,45.1601], [41.2229,41.1352], color='purple', label='Point de contact')
 plt.legend()
 
 
@@ -79,8 +78,12 @@ def animate(frame):
     acc.set_UVC(posAcc[i][0], posAcc[i][1])
     if i < len(posJoueur)-1:
         i += 1
+        #plt.pause(1)
+    else:
+        plt.pause(5)
+        i = 0
     return
     
-anim = FuncAnimation(fig, animate, interval=1, blit=False,frames=500)
+anim = FuncAnimation(fig, animate, interval=1, blit=False, frames=500)
 
 plt.show()

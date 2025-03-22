@@ -67,6 +67,11 @@ public:
     void updatePos();
 
     /**
+     * @brief Permet de repositionner le joueur sur la surface d'une planète
+     */
+    void calculateIntersection(const vector<Planete*> p);
+
+    /**
      * @brief change la situation du joueur
     */
     vector<Planete*> updateSituation();
@@ -74,13 +79,10 @@ public:
     /**
      * @brief appelé chaque frame pour toute les opérations relatives
      * à ce qui est fait à chaque moment
+     * @param demander donne à l'affiche le moment auquel il doit prendre en compte les action
+     * @param finDuJeu si vrai alors le jeu est fini
     */
-    bool update();
-
-    /**
-     * @brief Permet de repositionner le joueur sur la surface d'une planète
-     */
-    void positionSurPlanete();
+    void update(bool& demander, bool& finDuJeu);
 
     //asseceurs
     /**

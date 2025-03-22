@@ -5,9 +5,13 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../bin)
 set(SRCS_TXT ./src/affichageTxt.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
 set(SRCS_SDL ./src/affichageSDL.cpp ./src/main.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp)
 
-add_executable(test_txt ${SRCS_TXT})
-#add_executable(test_sdl ${SRCS_SDL})
 
+add_executable(debug_txt ${SRCS_TXT})
+#add_executable(debug_sdl ${SRCS_SDL})
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    add_definitions(-DDEBUG) # Définit la macro DEBUG pour le code C++
+endif()
+#add_definitions(-DDEBUG) # Définit la macro DEBUG pour le code C++
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -ggdb")
 
 # Pas besoin car page web mais remetre pour les erreurs de doc
