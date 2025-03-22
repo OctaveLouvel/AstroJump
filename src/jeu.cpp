@@ -42,8 +42,8 @@ int Jeu::getLargeur()const{
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(125,90);
-    j.setVitesse(0,-1.2);
+    j.setPosition(75,50);
+    j.setVitesse(0,-1);
 
     tab_p.clear();
     Planete p1(50,50, 10, 10, 40);
@@ -140,10 +140,10 @@ void calculateIntersection(float lastPosX,float lastPosY,float posX,float posY, 
     double a = (posY - lastPosY)/(posX - lastPosX);
     double b = posY - a * posX;
     double A = 1 + a * a;
-    double B = 2 *planetePosX + 2 * a * (b + planetePosY);
-    double C =planetePosX *planetePosX + (b + planetePosY) * (b + planetePosY) - planeteRayon;
-
-    double discriminant = -(B * B - 4 * A * C);
+    double B = 2 * (a * (b - planetePosY) - planetePosX);
+    double C = planetePosX *planetePosX - planeteRayon*planeteRayon + (b - planetePosY) * (b - planetePosY);
+    cout << "Posplanete:" << planetePosX << ',' << planetePosY << " Rayon:" << planeteRayon << endl;
+    double discriminant = (B * B - 4 * A * C);
 
     if (discriminant < 0) {
         cout << "ERREUR " << discriminant << endl;
@@ -155,10 +155,19 @@ void calculateIntersection(float lastPosX,float lastPosY,float posX,float posY, 
 
     double y1 = a * x1 + b;
     double y2 = a * x2 + b;
-    intersection[0] = x1;
-    intersection[1] = y1;
-    cout << x1 << '|' << y1 << endl;
-    cout << x2 << '|' << y2 << endl;
+    if( (lastPosX-x1)*(lastPosX-x1) + (lastPosY-y1)*(lastPosY-y1) < (lastPosX-x2)*(lastPosX-x2) + (lastPosY-y2)*(lastPosY-y2)){
+        intersection[0] = x1;
+        intersection[1] = y1;
+    }else{
+        intersection[0] = x2;
+        intersection[1] = y2;
+    }
+    
+    cout << "Coef: " << a << ' ' << b << endl;
+    cout << "A:" << A << " B:" << B << " C:" << C << endl;
+    cout << "Discriminant: " << discriminant << endl;
+    cout << "Premiers points: " << x1 << ',' << y1 << endl;
+    cout << "Deuxiemes points: " << x2 << ',' << y2 << endl;
 }
 
 void Jeu:: positionSurPlanete(){
@@ -173,7 +182,10 @@ void Jeu:: positionSurPlanete(){
     float intersection[2];
     calculateIntersection(lastPosX, lastPosY, posX, posY, planetePosX, planetePosY, planeteRayon, intersection);
 
+        
     j.setPosition(intersection[0], intersection[1]);
+    j.setVitesse(0,0);
+    j.setAcceleration(0,0);
 }
 
 bool Jeu::update(){
@@ -181,8 +193,6 @@ bool Jeu::update(){
     vector<Planete*> pProche = updateSituation();
 
     if(j.getSituation() == SUR_PLANETE){
-        j.setVitesse(0,0);
-        j.setAcceleration(0,0);
         positionSurPlanete();
         demander = true;
     }
@@ -202,9 +212,9 @@ bool Jeu::update(){
     updatePos();
     }
 
-    cout<<"tests: "<<endl;
-    cout<<"Position du joueur : ["<<j.getPosition()[0] << " , "<<j.getPosition()[1]<<"]"<<endl;
-    cout<<"Derrnière position du joueur : ["<<j.getLastPosition()[0] << " , "<<j.getLastPosition()[1]<<"]"<<endl;
+    // cout<<"tests: "<<endl;
+    // cout<<"Position du joueur : ["<<j.getPosition()[0] << " , "<<j.getPosition()[1]<<"]"<<endl;
+    // cout<<"Derrnière position du joueur : ["<<j.getLastPosition()[0] << " , "<<j.getLastPosition()[1]<<"]"<<endl;
 
     return demander;
     // Other game loop logic
