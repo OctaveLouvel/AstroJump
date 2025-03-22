@@ -91,7 +91,7 @@ void AffichageTxt::boucleTxt(){
             getEventTxt(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
-        //this_thread::sleep_for(chrono::milliseconds(100));
+        this_thread::sleep_for(chrono::milliseconds(10));
         afficherTxt();
 
     }

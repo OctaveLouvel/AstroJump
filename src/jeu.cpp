@@ -42,13 +42,13 @@ int Jeu::getLargeur()const{
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(65,65);
-    j.setVitesse(0,-1.5);
+    j.setPosition(125,90);
+    j.setVitesse(0,-1.2);
 
     tab_p.clear();
     Planete p1(50,50, 10, 10, 40);
     tab_p.push_back(p1);
-    Planete p2(150,70, 10, 10, 30);
+    Planete p2(150,70, 10, 10, 40);
     tab_p.push_back(p2);
     nbPlanete = 2;
 }
@@ -75,21 +75,21 @@ float Jeu::cubicDistance(const Joueur& j, const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
 }
 
-void Jeu::gravite(const Planete* p){
-    double G = 6.6* pow(10,-1); // Surement à changer
+// void Jeu::gravite(const Planete* p){
+//     double G = 5* pow(10,-1); // Surement à changer
 
-    float distance = cubicDistance(j,*p);
+//     float distance = cubicDistance(j,*p);
 
-    float force = -G*(p->getMasse() * j.getMasse()) / distance;
+//     float force = -G*(p->getMasse() * j.getMasse()) / distance;
 
-    j.setAcceleration(
-        (j.getPosition()[0]-p->getPosition()[0])/sqrt(distance)*force, 
-        (j.getPosition()[1]-p->getPosition()[1])/sqrt(distance)*force
-    );
-}
+//     j.setAcceleration(
+//         (j.getPosition()[0]-p->getPosition()[0])/sqrt(distance)*force, 
+//         (j.getPosition()[1]-p->getPosition()[1])/sqrt(distance)*force
+//     );
+// }
 
 void Jeu::gravite(const vector<Planete*> p){
-    double G = 6.6* pow(10,-1); // Surement à changer
+    double G = 5* pow(10,-1);; // Surement à changer
     vector<float> distance;
     for(long unsigned int i =0;i<p.size();i++){
         distance.push_back(cubicDistance(j,*p[i]));
@@ -137,23 +137,28 @@ vector<Planete*> Jeu::updateSituation(){
 }
 
 void calculateIntersection(float lastPosX,float lastPosY,float posX,float posY, float planetePosX, float planetePosY, float planeteRayon, float  intersection[]) {
-    // Calcul de la direction du mouvement du joueur
-    cout<<"lastPosX : "<<lastPosX<<endl;
-    cout<<"lastPosY : "<<lastPosY<<endl;
-    cout<<"posX : "<<posX<<endl;
-    cout<<"posY : "<<posY<<endl;
-    float direction[2] = {lastPosX- posX, lastPosY - posY};
-    float norme = sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
-    
-    // Normalisation de la direction
-    cout<<"la norme : "<<norme<<endl;
-    assert(norme != 0);
-    direction[0] /= norme;
-    direction[1] /= norme;
-    
-    // Calcul du point d'intersection sur le rayon de la planète
-    intersection[0] = planetePosX + direction[0] * planeteRayon;
-    intersection[1] = planetePosY + direction[1] * planeteRayon;
+    double a = (posY - lastPosY)/(posX - lastPosX);
+    double b = posY - a * posX;
+    double A = 1 + a * a;
+    double B = 2 *planetePosX + 2 * a * (b + planetePosY);
+    double C =planetePosX *planetePosX + (b + planetePosY) * (b + planetePosY) - planeteRayon;
+
+    double discriminant = -(B * B - 4 * A * C);
+
+    if (discriminant < 0) {
+        cout << "ERREUR " << discriminant << endl;
+    }
+
+    double sqrtD = sqrt(discriminant);
+    double x1 = ( -B + sqrtD ) / (2 * A);
+    double x2 = ( -B - sqrtD ) / (2 * A);
+
+    double y1 = a * x1 + b;
+    double y2 = a * x2 + b;
+    intersection[0] = x1;
+    intersection[1] = y1;
+    cout << x1 << '|' << y1 << endl;
+    cout << x2 << '|' << y2 << endl;
 }
 
 void Jeu:: positionSurPlanete(){
