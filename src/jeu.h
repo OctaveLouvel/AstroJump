@@ -38,22 +38,23 @@ public:
     */
     void terminerNiveau();
     /**
-     * @brief Charge le niveau @param numNiveau
+     * @brief Charge le niveau 
+     * @param numNiveau
     */
     void chargerNiveau(int numNiveau);
-    /**
-     * @brief Manipulations relative à une frame de jeu
-    */
-    void boucleJeu();
 
+    /**
+     * @brief retourne le carré de la distance entre le joueur et une planête
+     */
     float cubicDistance(const Joueur& j, const Planete& p)const;
 
     //Par rapport au joueur
     /**
+     * @bug Ne marche pas avec plusieurs planêtes
      * @brief Applique la gravité au joueur
+     * @param p le tableau de planete dans le rayon de gravité
     */
     void gravite(const vector<Planete*> p);
-    void gravite(const Planete* p);
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
      * une certaine force
@@ -99,7 +100,13 @@ public:
     */
     const Planete& getPlanete(int indice) const;
 
+    /**
+     * @return La hauteur de la fenêtre de jeu
+    */
     int getHauteur()const;
+    /**
+     * @return La largeur de la fenêtre de jeu
+    */
     int getLargeur()const;
 
     

@@ -16,6 +16,7 @@ class Joueur{
 private:
     /**
     * @param position : position du joueur
+    * @param lastPosition : La postion juste précédente du joueur
     * @param vitesse : vitesse du joueur
     * @param acceleration : acceleration du joueur
     * @param orientation : orientation du joueur
@@ -73,6 +74,9 @@ public:
      */
     void setSituation(OuEstJoueur sit);
 
+    /**
+     * @brief Utilisée dans les calculs pour l'intersection
+     */
     void setLastPosition(float posX, float posY);
 
     /**
@@ -105,6 +109,9 @@ public:
     */
     OuEstJoueur getSituation()const;
 
+    /**
+     * @brief Permet de récuperer la postion précedente du joueur
+     */
     const float* getLastPosition()const;
 
     /**

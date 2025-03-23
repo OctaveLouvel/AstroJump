@@ -37,10 +37,17 @@ public:
     * 
     * @param angle un entier qui représente l'angle
     * @param intensite un entier qui représente l'intensité
+    * @param finDuJeu vrai si le jeu est terminé
     */
     void getEventTxt(float& angle,float& intensite, bool& finDuJeu);
 
+    /**
+     * @brief initialise le fichier de log avec la position des planetes
+     */
     void initFichierLog();
+    /**
+     * @brief rajoute tout ce qu'il faut dans le fichier de log à chaque itération (postion, vitesse et accélération du joueur)
+     */
     void boucleFichierLog();
 
     /**

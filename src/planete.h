@@ -24,7 +24,8 @@ class Planete {
     /**
     * @brief Constructeur de la classe Planete
     *
-    * @param position : position de la planete
+    * @param positionX : position en x de la planete
+    * @param positionY : position en y de la planete
     * @param masse : masse de la planete
     * @param rayon : rayon de la planete
     * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
