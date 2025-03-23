@@ -80,6 +80,8 @@ void AffichageTxt::boucleTxt(){
     while(!finDuJeu){
         float angle, intensite;
         jeu.update(demander, finDuJeu);
+        afficherTxt();
+        boucleFichierLog();
         if (demander){ 
             cout<<"Le joueur est sur une planète"<<endl;
             //test
@@ -88,8 +90,7 @@ void AffichageTxt::boucleTxt(){
             getEventTxt(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
-        boucleFichierLog();
-        afficherTxt();
+        
         this_thread::sleep_for(chrono::milliseconds(10));
     }
     //A changer apres

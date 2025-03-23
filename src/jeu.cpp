@@ -149,7 +149,7 @@ vector<Planete*> Jeu::updateSituation(){
     float distance;
     for(int i =0; i<nbPlanete;i++){
         distance = cubicDistance(j,tab_p[i]);
-        if(distance <= pow(tab_p[i].getRayon(),2)){
+        if(distance <= pow(tab_p[i].getRayon() + j.getRayon(),2)){
             j.setSituation(SUR_PLANETE);
             tab_p_a.clear();
             tab_p_a.push_back(&tab_p[i]);
@@ -176,7 +176,7 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
     float posY = j.getPosition()[1];
     float planetePosX = p[0]->getPosition()[0];
     float planetePosY = p[0]->getPosition()[1];
-    float planeteRayon = p[0]->getRayon();
+    float planeteRayon = p[0]->getRayon()+j.getRayon();
     double x;
     double y;
     double a = (posY - lastPosY)/(posX - lastPosX);
@@ -203,10 +203,12 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
     }
 
     //Petite marge d'erreur
-    double alpha = 0.01 + j.getRayon();
+    double alpha = 0.01;
     x = x*(1 + alpha) - alpha * planetePosX;
     y = y*(1 + alpha) - alpha * planetePosY;
+    cout << alpha << endl;
 
+    cout << "Nouvelle pose" << endl;
     j.setPosition(x,y);
     j.setVitesse(0,0);
     j.setAcceleration(0,0);
