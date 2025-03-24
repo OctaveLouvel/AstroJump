@@ -28,12 +28,14 @@ void AffichageSDL::boucle(){
     SDL_Event event;
 
     jeu.chargerNiveau(1);
+    
     while(!cancel){
         if(!demander){
             jeu.update(demander, cancel);
         }
         draw();
-        int mousX,mousY; 
+        
+        int mousX,mousY;
         double angle;
         //SDL_GetMouseState(&x,&y);
         //cout << "Position souris " << x << '|' << y << endl;
@@ -53,7 +55,7 @@ void AffichageSDL::boucle(){
                         int joueurX = int(jeu.getJoueur().getPosition()[0]);
                         int joueurY = int(jeu.getJoueur().getPosition()[1]);
                         angle = atan2(-mousY+joueurY,-mousX+joueurX);
-                        jeu.impulsion(angle,7);
+                        jeu.impulsion(angle,9.3);
 
                         demander = false;
                     }
@@ -97,12 +99,71 @@ void AffichageSDL::draw(){
 
     //Pour le rendu du joueur
     SDL_SetRenderDrawColor(renderer,255,0,0,SDL_ALPHA_OPAQUE);
-    int posX = int(jeu.getJoueur().getPosition()[0]);
-    int posY = int(jeu.getJoueur().getPosition()[1]);
-    SDL_Rect rectangle = {posX-20,posY-20,40,40};
-    SDL_RenderFillRect(renderer, &rectangle);
+    drawCircle(jeu.getJoueur().getRayon(),jeu.getJoueur().getPosition()[0],jeu.getJoueur().getPosition()[1], false);
 
     //Pour le rendu des planetes
+    for(int i = 0; i<jeu.getNbPlanetes();i++){
+        SDL_SetRenderDrawColor(renderer,0,0,255,SDL_ALPHA_OPAQUE);
+        drawCircle(jeu.getPlanete(i).getRayon(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
+
+        SDL_SetRenderDrawColor(renderer,0,255,0,SDL_ALPHA_OPAQUE);
+        drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
+    }
 
     SDL_RenderPresent(renderer);
+}
+
+void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein){
+    int32_t diametre = rayon * 2;
+    rayon = int(rayon);
+    int32_t x = (rayon - 1);
+    int32_t y = 0;
+    int32_t tx = 1;
+    int32_t ty = 1;
+    int32_t error = (tx - diametre);
+
+    const int arrSize = ((int(rayon) * 8 * 35 / 49) + 7) & -8;
+    SDL_FPoint points[arrSize];
+    int drawCount = 0;
+
+    while (x >= y){
+        //  Each of the following renders an octant of the circle
+        points[drawCount+0] = {posX + x, posY - y};
+        points[drawCount+1] = {posX + x, posY + y};
+        points[drawCount+2] = {posX - x, posY - y};
+        points[drawCount+3] = {posX - x, posY + y};
+        points[drawCount+4] = {posX + y, posY - x};
+        points[drawCount+5] = {posX + y, posY + x};
+        points[drawCount+6] = {posX - y, posY - x};
+        points[drawCount+7] = {posX - y, posY + x};      
+        drawCount += 8;
+
+        if (error <= 0){
+            ++y;
+            error += ty;
+            ty += 2;
+        }
+        if (error > 0){
+            --x;
+            tx += 2;
+            error += (tx - diametre);
+        }
+    }
+    vector< SDL_Vertex > verts;
+    verts.clear();
+    if(plein){
+        //Ne marche pas pour l'instant
+        // Get the current render draw color
+        Uint8 r, g, b, a;
+        SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
+        
+        verts.reserve(drawCount);
+        for (int i = 0; i < drawCount; i+= 10) {
+            verts.push_back({ points[i], SDL_Color{ r, g, b, a }, SDL_FPoint{ 0, 0 } });
+        }
+        SDL_RenderGeometry(renderer, nullptr, verts.data(), verts.size(), nullptr, 0);
+        
+    }else{
+        SDL_RenderDrawPointsF(renderer,points,drawCount);
+    }
 }

@@ -42,8 +42,8 @@ int Jeu::getHauteur()const{
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(750,500);
-    j.setVitesse(0,-4);
+    j.setPosition(1000,500);
+    j.setVitesse(-4,0);
 
     tab_p.clear();
     Planete p1(500,500, 100, 100, 400);
@@ -55,6 +55,7 @@ void Jeu::chargerNiveau(int num){
 
 void Jeu::update(bool& demander, bool& finDuJeu){
     demander = false;
+    updatePos();
     vector<Planete*> pProche = updateSituation();
 
     if(j.getSituation() == SUR_PLANETE){
@@ -66,15 +67,15 @@ void Jeu::update(bool& demander, bool& finDuJeu){
             gravite(pProche);
         }
 
-        if((j.getPosition()[0] < 0) || (j.getPosition()[0] > hauteur) ||
-        (j.getPosition()[1] < 0) || (j.getPosition()[1] > largeur)){
+        if((j.getPosition()[0] < 0) || (j.getPosition()[0] > largeur) ||
+        (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
             finDuJeu = true;
             cout << "Sur le bord du niveau" << endl;
         }
             
         j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
         
-        updatePos();
+        
     }
 
     // #ifdef DEBUG
@@ -107,19 +108,6 @@ void Jeu::impulsion(float orientation, float intensite){
 float Jeu::cubicDistance(const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
 }
-
-// void Jeu::gravite(const Planete* p){
-//     double G = 5* pow(10,-1); // Surement à changer
-
-//     float distance = cubicDistance(j,*p);
-
-//     float force = -G*(p->getMasse() * j.getMasse()) / distance;
-
-//     j.setAcceleration(
-//         (j.getPosition()[0]-p->getPosition()[0])/sqrt(distance)*force, 
-//         (j.getPosition()[1]-p->getPosition()[1])/sqrt(distance)*force
-//     );
-// }
 
 void Jeu::gravite(const vector<Planete*> p){
     double G = 6.67* pow(10,-1);; // Surement à changer

@@ -40,7 +40,7 @@ public:
      * @param mas : masse du joueur (par défaut 1)
      * @param ray : rayon du joueur (par défaut 1)
      */
-    Joueur(float mas=10, float ray=2);
+    Joueur(float mas=100, float ray=20);
     /**
      * @brief Destructeur de la classe Joueur
      */

@@ -16,6 +16,7 @@ public:
 
     void boucle();
     void draw();
+    void drawCircle(float rayon, const float posX, const float posY, bool plein);
 };
 
 
