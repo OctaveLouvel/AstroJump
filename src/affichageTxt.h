@@ -30,7 +30,7 @@ public:
     /**
     * @brief Affiche les positions des objets
     */
-    void afficherTxt();
+    void afficherConsole();
 
     /**
     * @brief Gestion des events
@@ -39,7 +39,7 @@ public:
     * @param intensite un entier qui représente l'intensité
     * @param finDuJeu vrai si le jeu est terminé
     */
-    void getEventTxt(float& angle,float& intensite, bool& finDuJeu);
+    void getEvent(float& angle,float& intensite, bool& finDuJeu);
 
     /**
      * @brief initialise le fichier de log avec la position des planetes
@@ -53,7 +53,7 @@ public:
     /**
     * @brief Boucle qui permet de faire l'affichage
     */
-    void boucleTxt();
+    void boucle();
 };
 
 #endif

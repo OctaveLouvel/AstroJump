@@ -18,7 +18,7 @@ unsigned int AffichageTxt::choixNiveau(){
     return niveau;
 }
 
-void AffichageTxt::getEventTxt(float& angle,float& intensite, bool& finDuJeu)
+void AffichageTxt::getEvent(float& angle,float& intensite, bool& finDuJeu)
 {
     // cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
     // cin>>finDuJeu;
@@ -42,7 +42,7 @@ void AffichageTxt::getEventTxt(float& angle,float& intensite, bool& finDuJeu)
     }
 }
 
-void AffichageTxt::afficherTxt()
+void AffichageTxt::afficherConsole()
 {
     cout<< "Planètes : "<<endl;
     for (int i=0; i<jeu.getNbPlanetes(); i++)
@@ -72,7 +72,7 @@ void AffichageTxt::afficherTxt()
 }
 
 
-void AffichageTxt::boucleTxt(){
+void AffichageTxt::boucle(){
     bool finDuJeu = false, demander = false;
     //int niveau = choixNiveau();
     jeu.chargerNiveau(1);
@@ -81,14 +81,14 @@ void AffichageTxt::boucleTxt(){
     while(!finDuJeu){
         float angle, intensite;
         jeu.update(demander, finDuJeu);
-        afficherTxt();
+        afficherConsole();
         boucleFichierLog();
         if (demander){ 
             cout<<"Le joueur est sur une planète"<<endl;
             //test
             cout<<"position du joueur: "<<jeu.getJoueur().getPosition()[0]<< " , "<<jeu.getJoueur().getPosition()[1]<<endl;
 
-            getEventTxt(angle, intensite, finDuJeu);
+            getEvent(angle, intensite, finDuJeu);
             jeu.impulsion(angle, intensite);
         }
         

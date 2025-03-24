@@ -1,6 +1,19 @@
 #ifndef AFFICHAGESDL_H
 #define AFFICHAGESDL_H
 
+#include <SDL2/SDL.h>
+#include "jeu.h"
+
+class AffichageSDL
+{
+private:
+    Jeu jeu;
+    SDL_Window* window;
+    SDL_Renderer* renderer;
+public:
+    AffichageSDL(unsigned int hauteur, unsigned int largeur);
+    ~AffichageSDL();
+};
 
 
 
