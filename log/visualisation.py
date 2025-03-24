@@ -57,7 +57,7 @@ for i in range(nbPlanete):
 # acc = plt.quiver(posJoueur[:,0],posJoueur[:,1],posAcc[:,0],posAcc[:,1], np.sqrt(posAcc[:,0]**2*posAcc[:,1]**2), clim = [0,0.01])
 
 #point = plt.scatter(posJoueur[0][0],posJoueur[0][1])
-circle = plt.Circle((posJoueur[0][0],posJoueur[0][1]), 2, color='g') #Changer le rayon avec la valeur du rayon du joueur
+circle = plt.Circle((posJoueur[0][0],posJoueur[0][1]), 20, color='g') #Changer le rayon avec la valeur du rayon du joueur
 joueur = plt.gca().add_patch(circle)
 vit = plt.quiver(posJoueur[0][0],posJoueur[0][1],posVit[0][0],posVit[0][1])
 acc = plt.quiver(posJoueur[0][0],posJoueur[0][1],posAcc[0][0]+0.05,posAcc[0][1])

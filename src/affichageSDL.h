@@ -13,6 +13,9 @@ private:
 public:
     AffichageSDL(unsigned int hauteur, unsigned int largeur);
     ~AffichageSDL();
+
+    void boucle();
+    void draw();
 };
 
 

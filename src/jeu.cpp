@@ -7,9 +7,9 @@ using namespace std;
 #include "joueur.h"
 
 
-Jeu::Jeu(int h, int l){
-    hauteur = h;
+Jeu::Jeu(int l, int h) : j(100,20){
     largeur = l;
+    hauteur = h;
     nbPlanete = 0;
     tab_p.clear();
 }
@@ -32,23 +32,23 @@ const Planete& Jeu::getPlanete(int indice)const{
     return tab_p[indice];
 }
 
-int Jeu::getHauteur()const{
-    return hauteur;
-}
-
 int Jeu::getLargeur()const{
     return largeur;
 }
 
+int Jeu::getHauteur()const{
+    return hauteur;
+}
+
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    j.setPosition(75,50);
-    j.setVitesse(0,-1);
+    j.setPosition(750,500);
+    j.setVitesse(0,-4);
 
     tab_p.clear();
-    Planete p1(50,50, 10, 10, 40);
+    Planete p1(500,500, 100, 100, 400);
     tab_p.push_back(p1);
-    Planete p2(150,50, 10, 10, 40);
+    Planete p2(1500,500, 100, 100, 400);
     tab_p.push_back(p2);
     nbPlanete = 2;
 }
@@ -77,11 +77,11 @@ void Jeu::update(bool& demander, bool& finDuJeu){
         updatePos();
     }
 
-    #ifdef DEBUG
-    cout<<"Tests: "<<endl;
-    cout<<"Position du joueur : ["<<j.getPosition()[0] << " , "<<j.getPosition()[1]<<"]"<<endl;
-    cout<<"Derrnière position du joueur : ["<<j.getLastPosition()[0] << " , "<<j.getLastPosition()[1]<<"]"<<endl;
-    #endif
+    // #ifdef DEBUG
+    // cout<<"Tests: "<<endl;
+    // cout<<"Position du joueur : ["<<j.getPosition()[0] << " , "<<j.getPosition()[1]<<"]"<<endl;
+    // cout<<"Derrnière position du joueur : ["<<j.getLastPosition()[0] << " , "<<j.getLastPosition()[1]<<"]"<<endl;
+    // #endif
 
     // Other game loop logic
 }
@@ -99,8 +99,8 @@ void Jeu::updatePos(){
 
 void Jeu::impulsion(float orientation, float intensite){
     j.setVitesse(
-        j.getVitesse()[0] + cos(orientation* (M_PI / 180))*intensite,
-        j.getVitesse()[1] + sin(orientation* (M_PI / 180))*intensite
+        j.getVitesse()[0] - cos(orientation)*intensite,
+        j.getVitesse()[1] - sin(orientation)*intensite
     );
 }
 
@@ -206,23 +206,21 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
     double alpha = 0.001;
     x = x*(1 + alpha) - alpha * planetePosX;
     y = y*(1 + alpha) - alpha * planetePosY;
-    cout << alpha << endl;
 
-    cout << "Nouvelle pose" << endl;
     j.setPosition(x,y);
     j.setVitesse(0,0);
     j.setAcceleration(0,0);
     
-    #ifdef DEBUG
-    if (discriminant < 0) {
-        cout << "ERREUR " << discriminant << endl;
-    }
-    cout << "Posplanete: " << planetePosX << ',' << planetePosY << " Rayon:" << planeteRayon << endl;
-    cout << "Coef: " << a << ',' << b << endl;
-    cout << "A: " << A << " B: " << B << " C: " << C << endl;
-    cout << "Discriminant: " << discriminant << endl;
-    cout << "Premiers points: " << x1 << ',' << y1 << endl;
-    cout << "Deuxiemes points: " << x2 << ',' << y2 << endl;
-    cout << "Point finaux: " << x << ',' << y << endl;
-    #endif
+    // #ifdef DEBUG
+    // if (discriminant < 0) {
+    //     cout << "ERREUR " << discriminant << endl;
+    // }
+    // cout << "Posplanete: " << planetePosX << ',' << planetePosY << " Rayon:" << planeteRayon << endl;
+    // cout << "Coef: " << a << ',' << b << endl;
+    // cout << "A: " << A << " B: " << B << " C: " << C << endl;
+    // cout << "Discriminant: " << discriminant << endl;
+    // cout << "Premiers points: " << x1 << ',' << y1 << endl;
+    // cout << "Deuxiemes points: " << x2 << ',' << y2 << endl;
+    // cout << "Point finaux: " << x << ',' << y << endl;
+    // #endif
 }

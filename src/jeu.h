@@ -57,7 +57,7 @@ public:
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
      * une certaine force
-     * @param orientation : entre 0 et 360
+     * @param orientation : entre 0 et 2pi en radian
      * @param intensite : entre 0 et 10
     */
     void impulsion(float orientation, float intensite);

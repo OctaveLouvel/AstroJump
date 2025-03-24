@@ -89,6 +89,8 @@ void AffichageTxt::boucle(){
             cout<<"position du joueur: "<<jeu.getJoueur().getPosition()[0]<< " , "<<jeu.getJoueur().getPosition()[1]<<endl;
 
             getEvent(angle, intensite, finDuJeu);
+            //inversé à cause de SDL
+            angle *= -(M_PI / 180);
             jeu.impulsion(angle, intensite);
         }
         
@@ -103,7 +105,7 @@ void AffichageTxt::initFichierLog(){
 
     if(file.is_open()){
         file.clear();
-        file<< jeu.getHauteur() << ';' << jeu.getLargeur() << endl;
+        file<< jeu.getLargeur() << ';' << jeu.getHauteur() << endl;
         file<< jeu.getNbPlanetes() << endl;
         for(int i = 0; i<jeu.getNbPlanetes(); i++){
             file<< jeu.getPlanete(i).getPosition()[0] << ',' << jeu.getPlanete(i).getPosition()[1] << ';';
