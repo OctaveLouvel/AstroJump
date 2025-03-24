@@ -48,7 +48,7 @@ void Jeu::chargerNiveau(int num){
     tab_p.clear();
     Planete p1(50,50, 10, 10, 40);
     tab_p.push_back(p1);
-    Planete p2(150,70, 10, 10, 40);
+    Planete p2(150,50, 10, 10, 40);
     tab_p.push_back(p2);
     nbPlanete = 2;
 }
@@ -122,21 +122,21 @@ float Jeu::cubicDistance(const Joueur& j, const Planete& p)const{
 // }
 
 void Jeu::gravite(const vector<Planete*> p){
-    double G = 5* pow(10,-1);; // Surement à changer
+    double G = 6.67* pow(10,-1);; // Surement à changer
     vector<float> distance;
+    vector<double> force;
     for(long unsigned int i =0;i<p.size();i++){
         distance.push_back(cubicDistance(j,*p[i]));
     }
 
-    float force = 0;
     for(long unsigned int i =0;i<p.size();i++){
-        force += -G*(p[i]->getMasse() * j.getMasse()) / distance[i];
+        force.push_back(-G*(p[i]->getMasse() * j.getMasse()) / distance[i]);
     }
     
     float accX = 0, accY = 0;
     for(long unsigned int i =0;i<p.size();i++){
-        accX += (j.getPosition()[0]-p[i]->getPosition()[0])/sqrt(distance[i])*force;
-        accY += (j.getPosition()[1]-p[i]->getPosition()[1])/sqrt(distance[i])*force;
+        accX += (j.getPosition()[0]-p[i]->getPosition()[0])/sqrt(distance[i])*force[i];
+        accY += (j.getPosition()[1]-p[i]->getPosition()[1])/sqrt(distance[i])*force[i];
     }
     
     j.setAcceleration(accX,accY);
@@ -203,7 +203,7 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
     }
 
     //Petite marge d'erreur
-    double alpha = 0.01;
+    double alpha = 0.001;
     x = x*(1 + alpha) - alpha * planetePosX;
     y = y*(1 + alpha) - alpha * planetePosY;
     cout << alpha << endl;

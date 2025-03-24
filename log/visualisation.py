@@ -38,7 +38,10 @@ posJoueur = posJoueur[(posJoueur[:, 0] >= 0) & (posJoueur[:, 0] <= float(winS[0]
                       (posJoueur[:, 1] >= 0) & (posJoueur[:, 1] <= float(winS[1]))]
 
 ###Affichage
-fig = plt.figure(figsize=(16, 9))
+pgcd = np.gcd(int(winS[0]), int(winS[1]))
+a = int(winS[0])/pgcd
+b = int(winS[1])/pgcd
+fig = plt.figure(figsize=(a,b))
 plt.plot([0,int(winS[0]),int(winS[0]),0,0],[0,0,int(winS[1]),int(winS[1]),0])
 
 for i in range(nbPlanete):
@@ -60,14 +63,14 @@ vit = plt.quiver(posJoueur[0][0],posJoueur[0][1],posVit[0][0],posVit[0][1])
 acc = plt.quiver(posJoueur[0][0],posJoueur[0][1],posAcc[0][0]+0.05,posAcc[0][1])
 
 
-x = np.linspace(0, float(winS[0]), 400)
-y = -1.29132*x + 99.601
-mask = (y >= 0) & (y <= float(winS[1]))
-plt.plot(x[mask], y[mask], label='droite des points', color='g')
+# x = np.linspace(0, float(winS[0]), 400)
+# y = -1.29132*x + 99.601
+# mask = (y >= 0) & (y <= float(winS[1]))
+# plt.plot(x[mask], y[mask], label='droite des points', color='g')
 
 # Afficher les deux points spécifiés
-plt.scatter([45.208,45.1601], [41.2229,41.1352], color='purple', label='Point de contact')
-plt.legend()
+# plt.scatter([45.208,45.1601], [41.2229,41.1352], color='purple', label='Point de contact')
+# plt.legend()
 
 
 i = 1

@@ -8,7 +8,8 @@ using namespace std;
 #include "assert.h"
 
 
-AffichageTxt:: AffichageTxt(){}
+AffichageTxt:: AffichageTxt(int hauteur, int largeur) : jeu(hauteur,largeur){
+}
 
 unsigned int AffichageTxt::choixNiveau(){
     unsigned int niveau;

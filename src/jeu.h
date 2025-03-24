@@ -28,7 +28,7 @@ public:
     /**
      * @brief Constructeur de Jeu
     */
-    Jeu(int haut=192, int larg=108);
+    Jeu(int haut, int larg);
     /**
      * @brief Destructeur de Jeu
     */
@@ -50,7 +50,6 @@ public:
 
     //Par rapport au joueur
     /**
-     * @bug Ne marche pas avec plusieurs planêtes
      * @brief Applique la gravité au joueur
      * @param p le tableau de planete dans le rayon de gravité
     */

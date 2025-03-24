@@ -19,7 +19,7 @@ public:
     /**
     * @brief Constructeur de la classe AfficheTexte
     */
-    AffichageTxt();
+    AffichageTxt(int hauteur = 192, int largeur = 108);
 
     /**
     * @brief Demande à l'utilisateur de choisir le niveau

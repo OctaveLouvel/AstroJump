@@ -7,7 +7,7 @@ int main(){
     //Joueur::testRegression();
     //Planete::testRegression();
     
-    AffichageTxt window;
+    AffichageTxt window(1920,1080);
     window.boucleTxt();
 
     return 0;
