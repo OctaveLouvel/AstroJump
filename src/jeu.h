@@ -22,7 +22,7 @@ private:
     Joueur j;
     int nbPlanete;
     vector<Planete> tab_p;
-    clock_t timer;
+    clock_t timer; // Timer pour avoir 1/2/3 étoiles 
     
 public:
     /**
@@ -46,7 +46,7 @@ public:
     /**
      * @brief retourne le carré de la distance entre le joueur et une planête
      */
-    float cubicDistance(const Joueur& j, const Planete& p)const;
+    float cubicDistance(const Planete& p)const;
 
     //Par rapport au joueur
     /**
@@ -107,6 +107,11 @@ public:
      * @return La largeur de la fenêtre de jeu
     */
     int getLargeur()const;
+
+    /**
+     * @brief Fonction de test de régression de la classe Jeu
+    */
+    static void testRegression();
 
     
 };

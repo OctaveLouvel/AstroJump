@@ -7,8 +7,10 @@ int main(){
     //Joueur::testRegression();
     //Planete::testRegression();
     
-    AffichageTxt window(1920,1080);
-    window.boucleTxt();
+    //AffichageTxt window;
+    //window.boucleTxt();
+
+    Jeu::testRegression();
 
     return 0;
 }
