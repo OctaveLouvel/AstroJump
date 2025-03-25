@@ -9,7 +9,7 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(hau
         SDL_Quit();
     }
     //crée une fenetre puis le rendu associé à cette fenetre
-    window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN);
+    window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
     renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
 }
 
@@ -26,8 +26,7 @@ void AffichageSDL::boucle(){
     bool cancel = false;
     bool demander = false;
     SDL_Event event;
-
-    jeu.chargerNiveau(1);
+    jeu.setNumNiveau(1);
     
     while(!cancel){
         if(!demander){
@@ -84,6 +83,9 @@ void AffichageSDL::boucle(){
                         demander = false;
                     }
                     break;
+                case SDL_SCANCODE_R:
+                    jeu.setNumNiveau(jeu.getNumNiveau()+1);
+                    demander = false;
                 default:
                     break;
                 }
@@ -94,7 +96,7 @@ void AffichageSDL::boucle(){
 }
 
 void AffichageSDL::draw(){
-    SDL_SetRenderDrawColor(renderer, 0,0,0,SDL_ALPHA_OPAQUE);
+    SDL_SetRenderDrawColor(renderer, 19, 41, 61,SDL_ALPHA_OPAQUE);
     SDL_RenderClear(renderer);
 
     //Pour le rendu du joueur
@@ -103,10 +105,10 @@ void AffichageSDL::draw(){
 
     //Pour le rendu des planetes
     for(int i = 0; i<jeu.getNbPlanetes();i++){
-        SDL_SetRenderDrawColor(renderer,0,0,255,SDL_ALPHA_OPAQUE);
+        SDL_SetRenderDrawColor(renderer,108, 88, 76,SDL_ALPHA_OPAQUE);
         drawCircle(jeu.getPlanete(i).getRayon(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
 
-        SDL_SetRenderDrawColor(renderer,0,255,0,SDL_ALPHA_OPAQUE);
+        SDL_SetRenderDrawColor(renderer,62, 146, 204,SDL_ALPHA_OPAQUE);
         drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
     }
 
