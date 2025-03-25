@@ -38,7 +38,7 @@ int Jeu::getNumNiveau() const{
 }
 
 void Jeu::setNumNiveau(int num){
-    numNiveau = ((num-1) % 3)+1;
+    numNiveau = ((num-1) % 4)+1;
     chargerNiveau();
 }
 
@@ -52,7 +52,7 @@ int Jeu::getHauteur()const{
 
 void Jeu::chargerNiveau(){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    ifstream file("../data/level"+ to_string(numNiveau) + ".txt");
+    ifstream file("../data/level"+ to_string(numNiveau) + ".data");
     tab_p.clear();
     file >> nbPlanete;
     float posX, posY, masse, rayon, rayonAtr;

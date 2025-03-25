@@ -75,7 +75,7 @@ void AffichageTxt::afficherConsole()
 void AffichageTxt::boucle(){
     bool finDuJeu = false, demander = false;
     //int niveau = choixNiveau();
-    jeu.chargerNiveau(1);
+    jeu.setNumNiveau(1);
     initFichierLog();
 
     while(!finDuJeu){

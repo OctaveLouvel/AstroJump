@@ -84,6 +84,10 @@ void AffichageSDL::boucle(){
                     }
                     break;
                 case SDL_SCANCODE_R:
+                    jeu.setNumNiveau(jeu.getNumNiveau());
+                    demander = false;
+                    break;
+                case SDL_SCANCODE_N:
                     jeu.setNumNiveau(jeu.getNumNiveau()+1);
                     demander = false;
                 default:
@@ -96,21 +100,31 @@ void AffichageSDL::boucle(){
 }
 
 void AffichageSDL::draw(){
-    SDL_SetRenderDrawColor(renderer, 19, 41, 61,SDL_ALPHA_OPAQUE);
+    SDL_SetRenderDrawColor(renderer, 0, 10, 20,SDL_ALPHA_OPAQUE);
     SDL_RenderClear(renderer);
 
+    float posX, posY;
+    posX = jeu.getJoueur().getPosition()[0];
+    posY = jeu.getJoueur().getPosition()[1];
     //Pour le rendu du joueur
-    SDL_SetRenderDrawColor(renderer,255,0,0,SDL_ALPHA_OPAQUE);
-    drawCircle(jeu.getJoueur().getRayon(),jeu.getJoueur().getPosition()[0],jeu.getJoueur().getPosition()[1], false);
+    SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
+    drawCircle(jeu.getJoueur().getRayon(),posX, posY, false);
+    
+    SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0]*100, posY + jeu.getJoueur().getAcceleration()[1]*100);
+
+    SDL_SetRenderDrawColor(renderer,255, 255, 0,SDL_ALPHA_OPAQUE);
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0]*10, posY + jeu.getJoueur().getVitesse()[1]*10);
 
     //Pour le rendu des planetes
     for(int i = 0; i<jeu.getNbPlanetes();i++){
-        SDL_SetRenderDrawColor(renderer,108, 88, 76,SDL_ALPHA_OPAQUE);
+        SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
         drawCircle(jeu.getPlanete(i).getRayon(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
 
-        SDL_SetRenderDrawColor(renderer,62, 146, 204,SDL_ALPHA_OPAQUE);
+        SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
         drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
     }
+
 
     SDL_RenderPresent(renderer);
 }
