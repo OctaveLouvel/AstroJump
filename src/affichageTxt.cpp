@@ -78,6 +78,9 @@ void AffichageTxt::boucle(){
     int niveau = choixNiveau();
     cout<<"test"<<endl;
     jeu.chargerNiveau(niveau);
+
+    //int niveau = choixNiveau();
+    jeu.setNumNiveau(1);
     initFichierLog();
 
     cout<< "test"<<endl;

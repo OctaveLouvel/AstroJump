@@ -8,6 +8,7 @@ using namespace std;
 
 
 Jeu::Jeu(int l, int h) : j(100,20){
+    numNiveau = 1;
     largeur = l;
     hauteur = h;
     nbPlanete = 0;
@@ -32,6 +33,15 @@ const Planete& Jeu::getPlanete(int indice)const{
     return tab_p[indice];
 }
 
+int Jeu::getNumNiveau() const{
+    return numNiveau;
+}
+
+void Jeu::setNumNiveau(int num){
+    numNiveau = ((num-1) % 4)+1;
+    chargerNiveau();
+}
+
 int Jeu::getLargeur()const{
     return largeur;
 }
@@ -40,13 +50,9 @@ int Jeu::getHauteur()const{
     return hauteur;
 }
 
-void Jeu::chargerNiveau(int num){
+void Jeu::chargerNiveau(){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
-    
-    j.setPosition(1000,500);
-    j.setVitesse(4,0);
-    
-    ifstream file("../data/level2.txt");
+    ifstream file("../data/level"+ to_string(numNiveau) + ".data");
     tab_p.clear();
     file >> nbPlanete;
     float posX, posY, masse, rayon, rayonAtr;
@@ -56,6 +62,9 @@ void Jeu::chargerNiveau(int num){
         Planete p(posX,posY, masse, rayon, rayonAtr);
         tab_p.push_back(p);
     }
+    file >> posX >> temp >> posY;
+    j.setPosition(posX,posY);
+    j.setVitesse(0,0);
 }
 
 void Jeu::update(bool& demander, bool& finDuJeu){
@@ -75,8 +84,7 @@ void Jeu::update(bool& demander, bool& finDuJeu){
 
         if((j.getPosition()[0] < 0) || (j.getPosition()[0] > largeur) ||
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
-            finDuJeu = true;
-            cout << "Sur le bord du niveau" << endl;
+            chargerNiveau();
         }
             
         j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
