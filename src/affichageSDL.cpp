@@ -54,33 +54,33 @@ void AffichageSDL::boucle(){
 
                         int joueurX = int(jeu.getJoueur().getPosition()[0]);
                         int joueurY = int(jeu.getJoueur().getPosition()[1]);
-                        angle = atan2(-mousY+joueurY,-mousX+joueurX);
-                        jeu.impulsion(angle,9.3);
+                        angle = atan2(joueurY-mousY,joueurX-mousX);
+                        jeu.impulsion(angle,9);
 
                         demander = false;
                     }
                     break;
                 case SDL_SCANCODE_RIGHT:
                     if(demander){
-                        jeu.impulsion(0,7);
+                        jeu.impulsion(M_PI,7);
                         demander = false;
                     }
                     break;
                 case SDL_SCANCODE_UP:
                     if(demander){
-                        jeu.impulsion(90,7);
+                        jeu.impulsion(M_PI_2,7);
                         demander = false;
                     }
                     break;
                 case SDL_SCANCODE_LEFT:
                     if(demander){
-                        jeu.impulsion(180,7);
+                        jeu.impulsion(0,7);
                         demander = false;
                     }
                     break;
                 case SDL_SCANCODE_DOWN:
                     if(demander){
-                        jeu.impulsion(270,7);
+                        jeu.impulsion(M_PI_2*3,7);
                         demander = false;
                     }
                     break;
@@ -89,7 +89,7 @@ void AffichageSDL::boucle(){
                 }
             }
         }
-        SDL_Delay(10);
+        SDL_Delay(10); 
     }
 }
 
@@ -158,7 +158,7 @@ void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, b
         SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
         
         verts.reserve(drawCount);
-        for (int i = 0; i < drawCount; i+= 10) {
+        for (int i = 0; i < drawCount; i++) {
             verts.push_back({ points[i], SDL_Color{ r, g, b, a }, SDL_FPoint{ 0, 0 } });
         }
         SDL_RenderGeometry(renderer, nullptr, verts.data(), verts.size(), nullptr, 0);
