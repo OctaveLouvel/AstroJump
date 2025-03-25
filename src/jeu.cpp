@@ -42,15 +42,20 @@ int Jeu::getHauteur()const{
 
 void Jeu::chargerNiveau(int num){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
+    
     j.setPosition(1000,500);
-    j.setVitesse(-4,0);
-
+    j.setVitesse(4,0);
+    
+    ifstream file("../data/level2.txt");
     tab_p.clear();
-    Planete p1(500,500, 100, 100, 400);
-    tab_p.push_back(p1);
-    Planete p2(1500,500, 100, 100, 400);
-    tab_p.push_back(p2);
-    nbPlanete = 2;
+    file >> nbPlanete;
+    float posX, posY, masse, rayon, rayonAtr;
+    char temp;
+    for(int i=0;i<nbPlanete;i++){
+        file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> rayonAtr >> temp;
+        Planete p(posX,posY, masse, rayon, rayonAtr);
+        tab_p.push_back(p);
+    }
 }
 
 void Jeu::update(bool& demander, bool& finDuJeu){
