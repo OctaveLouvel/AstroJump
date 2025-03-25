@@ -74,15 +74,21 @@ void AffichageTxt::afficherConsole()
 
 void AffichageTxt::boucle(){
     bool finDuJeu = false, demander = false;
-    //int niveau = choixNiveau();
-    jeu.chargerNiveau(1);
+    cout<<"test"<<endl;
+    int niveau = choixNiveau();
+    cout<<"test"<<endl;
+    jeu.chargerNiveau(niveau);
     initFichierLog();
+
+    cout<< "test"<<endl;
+    jeu.getJoueur().getOxygene().start();
 
     while(!finDuJeu){
         float angle, intensite;
         jeu.update(demander, finDuJeu);
         afficherConsole();
         boucleFichierLog();
+
         if (demander){ 
             cout<<"Le joueur est sur une planète"<<endl;
             //test
@@ -97,7 +103,7 @@ void AffichageTxt::boucle(){
         this_thread::sleep_for(chrono::milliseconds(10));
     }
     //A changer apres
-    cout << "Vous êtes sortis des bordures" << endl;
+    cout << "PERDU" << endl;
 }
 
 void AffichageTxt::initFichierLog(){

@@ -24,7 +24,7 @@ int Jeu::getNbPlanetes() const
     return nbPlanete;
 }
 
-const Joueur& Jeu::getJoueur() const{
+Joueur& Jeu::getJoueur(){
     return j;
 }
 
@@ -59,6 +59,7 @@ void Jeu::chargerNiveau(int num){
 }
 
 void Jeu::update(bool& demander, bool& finDuJeu){
+    finDuJeu = j.getOxygene().perdu(chrono::duration<double>(10));
     demander = false;
     updatePos();
     vector<Planete*> pProche = updateSituation();

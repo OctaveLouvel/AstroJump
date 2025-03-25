@@ -80,6 +80,10 @@ const float* Joueur:: getLastPosition()const{
     return lastPosition;
 }
 
+Oxygene& Joueur:: getOxygene(){
+    return oxygene;
+}
+
 void Joueur:: testRegression()
 {
     cout<<"creation du joueur"<<endl;

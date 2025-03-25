@@ -28,6 +28,8 @@ bool Oxygene:: perdu(std::chrono::duration<double> duree)
     EndTime = chrono::system_clock::now();
     chrono::duration<double> tempsEcoulee = EndTime - StartTime;
 
+    //cout<< endl<< tempsEcoulee.count() << endl<<endl;
+
     if (tempsEcoulee >= duree)
     {
         stop();

@@ -92,7 +92,7 @@ public:
     /**
      * @return Un pointeur sur le joueur
     */
-    const Joueur& getJoueur()const;
+    Joueur& getJoueur();
     /**
      * @param indice l'indice de la planete recupérée
      * @return Le tableau de planete

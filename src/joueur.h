@@ -1,5 +1,6 @@
 #ifndef JOUEUR_H
 #define JOUEUR_H
+#include "oxygene.h"
 
 enum OuEstJoueur{
     SUR_PLANETE,
@@ -30,6 +31,7 @@ private:
     float orientation;
     float masse;
     float rayon;
+    Oxygene oxygene;
     OuEstJoueur situation;
     //Oxygene moduleOxygene
 
@@ -113,6 +115,11 @@ public:
      * @brief Permet de récuperer la postion précedente du joueur
      */
     const float* getLastPosition()const;
+
+    /**
+     * @brief Permet de récuperer l'oxygene du joueur
+     */
+    Oxygene& getOxygene();
 
     /**
      * @brief Fonction de test de régression de la classe Joueur
