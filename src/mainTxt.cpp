@@ -20,11 +20,11 @@ int main(){
     bool test = false;
 
     oxygene.start();
-    cout << "Oxygene start" << endl;
+    cout << "start" << endl;
 
     while (!test){
-    test = oxygene.perdu(10s);
-    cout << "Oxygene perdu: " << test << endl;
+    test = oxygene.perdu(5s);
+    cout << "perdu: " << test << endl;
     }
 
 
