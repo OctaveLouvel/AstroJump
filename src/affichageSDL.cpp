@@ -9,8 +9,10 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(hau
         SDL_Quit();
     }
     //crée une fenetre puis le rendu associé à cette fenetre
-    window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
+    window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN /* | SDL_WINDOW_FULLSCREEN */);
     renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
+
+    tImpu = 0;
 }
 
 AffichageSDL::~AffichageSDL(){
@@ -54,14 +56,9 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                 break;
             case SDL_SCANCODE_SPACE:
                 if(demander){
-                    SDL_GetMouseState(&mousX,&mousY);
-
-                    int joueurX = int(jeu.getJoueur().getPosition()[0]);
-                    int joueurY = int(jeu.getJoueur().getPosition()[1]);
-                    angle = atan2(joueurY-mousY,joueurX-mousX);
-                    jeu.impulsion(angle,9);
-
-                    demander = false;
+                    if(tImpu == 0){
+                        tImpu = clock();
+                    }
                 }
                 break;
             case SDL_SCANCODE_RIGHT:
@@ -91,12 +88,32 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
             case SDL_SCANCODE_R:
                 jeu.setNumNiveau(jeu.getNumNiveau());
                 demander = false;
+                tImpu = 0;
                 break;
             case SDL_SCANCODE_N:
                 jeu.setNumNiveau(jeu.getNumNiveau()+1);
                 demander = false;
+                tImpu = 0;
             default:
                 break;
+            }
+        }else if(event.type == SDL_KEYUP){
+            if(demander){
+                if(tImpu !=0){
+                    tImpu = clock() - tImpu;
+                }
+                float fImpu = tImpu/1000;
+                if(fImpu>10){
+                    fImpu = 10;
+                }
+                SDL_GetMouseState(&mousX,&mousY);
+
+                int joueurX = int(jeu.getJoueur().getPosition()[0]);
+                int joueurY = int(jeu.getJoueur().getPosition()[1]);
+                angle = atan2(joueurY-mousY,joueurX-mousX);
+                jeu.impulsion(angle,fImpu);
+                tImpu = 0;
+                demander = false;
             }
         }
     }
@@ -128,15 +145,23 @@ void AffichageSDL::draw(const bool demander){
         drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
     }
 
+    //Voir ou on va
     if(demander){
-    int mousX, mousY;
-    SDL_GetMouseState(&mousX,&mousY);
-    float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
-    //cout << norme << " " << mousX/norme << " " << mousY/norme << endl;
-    float X = 50*(mousX-posX)/norme + posX;
-    float Y = 50*(mousY-posY)/norme + posY;
-    SDL_SetRenderDrawColor(renderer,0, 255, 255,SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawLine(renderer, posX, posY, X, Y);
+        float tempsImpu = 0;
+        if((tImpu != 0)){
+            tempsImpu = (clock() - tImpu)/100;
+            if(tempsImpu > 100){
+                tempsImpu = 100;
+            }
+        }
+        int mousX, mousY;
+        SDL_GetMouseState(&mousX,&mousY);
+        float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
+        //cout << norme << " " << mousX/norme << " " << mousY/norme << endl;
+        float X = tempsImpu*(mousX-posX)/norme + posX;
+        float Y = tempsImpu*(mousY-posY)/norme + posY;
+        SDL_SetRenderDrawColor(renderer,0, 255, 255,SDL_ALPHA_OPAQUE);
+        SDL_RenderDrawLine(renderer, posX, posY, X, Y);
     }
 
 
