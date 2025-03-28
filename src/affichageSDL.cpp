@@ -170,19 +170,25 @@ void AffichageSDL::draw(const bool demander){
     //Voir ou on va
     if(demander){
         float tempsImpu = 0;
+        int mousX, mousY, opacite;
+        SDL_GetMouseState(&mousX,&mousY);
+        float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
+
         if((tImpu != 0)){
             tempsImpu = (clock() - tImpu)/100;
             if(tempsImpu > 100){
                 tempsImpu = 100;
             }
+            opacite = 1;
+        }else{
+            opacite = 3;
+            tempsImpu = 100;
         }
-        int mousX, mousY;
-        SDL_GetMouseState(&mousX,&mousY);
-        float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
+        
         //cout << norme << " " << mousX/norme << " " << mousY/norme << endl;
         float X = tempsImpu*(mousX-posX)/norme + posX;
         float Y = tempsImpu*(mousY-posY)/norme + posY;
-        SDL_SetRenderDrawColor(renderer,0, 255, 255,SDL_ALPHA_OPAQUE);
+        SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
         SDL_RenderDrawLine(renderer, posX, posY, X, Y);
     }
 
