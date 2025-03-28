@@ -25,7 +25,7 @@ void Oxygene::start()
 {
     Running = true;
     StartTime = chrono::steady_clock::now();
-    setTempsRestant(chrono::duration<double>(5));
+    setTempsRestant(chrono::duration<double>(50));
 }
 
 void Oxygene:: stop(){

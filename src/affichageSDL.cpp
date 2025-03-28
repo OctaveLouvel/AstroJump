@@ -52,18 +52,41 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
         //Event de cliquer sur la croix de la fenetre
         if(event.type == SDL_QUIT){
             cancel = true;
-        }else if(event.type == SDL_KEYDOWN){
-            switch (event.key.keysym.scancode){
+        }//else if(event.type == SDL_KEYDOWN){
+            //switch (event.key.keysym.scancode){
+        switch (event.type){
             case SDL_SCANCODE_ESCAPE:
                 cancel = true;
                 break;
-            case SDL_SCANCODE_SPACE:
+            case SDL_MOUSEBUTTONDOWN:
                 if(demander){
                     if(tImpu == 0){
                         tImpu = clock();
                     }
                 }
                 break;
+
+            case SDL_MOUSEBUTTONUP:
+                if(demander){
+                    if(tImpu !=0){
+                        tImpu = clock() - tImpu;
+                    }
+                    float fImpu = tImpu/1000;
+                    if(fImpu>10){
+                        fImpu = 10;
+                    }
+                    SDL_GetMouseState(&mousX,&mousY);
+    
+                    int joueurX = int(jeu.getJoueur().getPosition()[0]);
+                    int joueurY = int(jeu.getJoueur().getPosition()[1]);
+                    angle = atan2(joueurY-mousY,joueurX-mousX);
+                    jeu.impulsion(angle,fImpu);
+                    tImpu = 0;
+                    demander = false;
+                }
+            
+            case SDL_KEYDOWN: 
+            switch (event.key.keysym.scancode){
             case SDL_SCANCODE_RIGHT:
                 if(demander){
                     jeu.impulsion(M_PI,7);
@@ -99,27 +122,14 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                 demander = false;
                 tImpu = 0;
                 jeu.getJoueur().getOxygene().start();
-            default:
-                break;
+            
+                 default:
+                 break;
             }
-        }else if(event.type == SDL_KEYUP){
-            if(demander){
-                if(tImpu !=0){
-                    tImpu = clock() - tImpu;
-                }
-                float fImpu = tImpu/1000;
-                if(fImpu>10){
-                    fImpu = 10;
-                }
-                SDL_GetMouseState(&mousX,&mousY);
+    
+        //}else if(event.type == SDL_KEYUP){
 
-                int joueurX = int(jeu.getJoueur().getPosition()[0]);
-                int joueurY = int(jeu.getJoueur().getPosition()[1]);
-                angle = atan2(joueurY-mousY,joueurX-mousX);
-                jeu.impulsion(angle,fImpu);
-                tImpu = 0;
-                demander = false;
-            }
+
         }
     }
 }
