@@ -57,10 +57,13 @@ void Jeu::chargerNiveau(){
     tab_p.clear();
     file >> nbPlanete;
     float posX, posY, masse, rayon, rayonAtr;
+    int t;
+    
     char temp;
     for(int i=0;i<nbPlanete;i++){
-        file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> rayonAtr >> temp;
-        Planete p(posX,posY, masse, rayon, rayonAtr);
+        file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> rayonAtr >> temp >> t >> temp;
+        enum Type type = static_cast<Type>(t);
+        Planete p(posX,posY, masse, rayon, rayonAtr, type);
         tab_p.push_back(p);
     }
     file >> posX >> temp >> posY;
@@ -78,7 +81,19 @@ void Jeu::update(bool& demander, bool& finDuJeu){
 
     if(j.getSituation() == SUR_PLANETE){
         calculateIntersection(pProche);
-        demander = true;
+        switch (pProche[0]->getType())
+        {
+        case ETOILE:
+            chargerNiveau();
+            break;
+        case FIN:
+            numNiveau++;
+            setNumNiveau(numNiveau);
+            break;
+        default:
+            demander = true;
+            break;
+        }
     }
     else{
         if(j.getSituation() == DANS_ATTRACTION){
@@ -94,14 +109,6 @@ void Jeu::update(bool& demander, bool& finDuJeu){
         
         
     }
-
-    // #ifdef DEBUG
-    // cout<<"Tests: "<<endl;
-    // cout<<"Position du joueur : ["<<j.getPosition()[0] << " , "<<j.getPosition()[1]<<"]"<<endl;
-    // cout<<"Derrnière position du joueur : ["<<j.getLastPosition()[0] << " , "<<j.getLastPosition()[1]<<"]"<<endl;
-    // #endif
-
-    // Other game loop logic
 }
 
 void Jeu::updatePos(){

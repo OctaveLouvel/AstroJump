@@ -50,83 +50,79 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
         //Event de cliquer sur la croix de la fenetre
         if(event.type == SDL_QUIT){
             cancel = true;
-        }//else if(event.type == SDL_KEYDOWN){
-            //switch (event.key.keysym.scancode){
-        switch (event.type){
-            case SDL_SCANCODE_ESCAPE:
-                cancel = true;
-                break;
-            case SDL_MOUSEBUTTONDOWN:
-                if(demander){
-                    if(tImpu == 0){
-                        tImpu = clock();
+        }else{
+            switch (event.type){
+                case SDL_MOUSEBUTTONDOWN:
+                    if(demander){
+                        if(tImpu == 0){
+                            tImpu = clock();
+                        }
                     }
-                }
-                break;
+                    break;
 
-            case SDL_MOUSEBUTTONUP:
-                if(demander){
-                    if(tImpu !=0){
-                        tImpu = clock() - tImpu;
+                case SDL_MOUSEBUTTONUP:
+                    if(demander){
+                        if(tImpu !=0){
+                            tImpu = clock() - tImpu;
+                        }
+                        float fImpu = tImpu/1000;
+                        if(fImpu>10){
+                            fImpu = 10;
+                        }
+                        SDL_GetMouseState(&mousX,&mousY);
+        
+                        int joueurX = int(jeu.getJoueur().getPosition()[0]);
+                        int joueurY = int(jeu.getJoueur().getPosition()[1]);
+                        angle = atan2(joueurY-mousY,joueurX-mousX);
+                        jeu.impulsion(angle,fImpu);
+                        tImpu = 0;
+                        demander = false;
                     }
-                    float fImpu = tImpu/1000;
-                    if(fImpu>10){
-                        fImpu = 10;
+                
+                case SDL_KEYDOWN: 
+                switch (event.key.keysym.scancode){
+                case SDL_SCANCODE_RIGHT:
+                    if(demander){
+                        jeu.impulsion(M_PI,7);
+                        demander = false;
                     }
-                    SDL_GetMouseState(&mousX,&mousY);
-    
-                    int joueurX = int(jeu.getJoueur().getPosition()[0]);
-                    int joueurY = int(jeu.getJoueur().getPosition()[1]);
-                    angle = atan2(joueurY-mousY,joueurX-mousX);
-                    jeu.impulsion(angle,fImpu);
+                    break;
+                case SDL_SCANCODE_UP:
+                    if(demander){
+                        jeu.impulsion(M_PI_2,7);
+                        demander = false;
+                    }
+                    break;
+                case SDL_SCANCODE_LEFT:
+                    if(demander){
+                        jeu.impulsion(0,7);
+                        demander = false;
+                    }
+                    break;
+                case SDL_SCANCODE_DOWN:
+                    if(demander){
+                        jeu.impulsion(M_PI_2*3,7);
+                        demander = false;
+                    }
+                    break;
+                case SDL_SCANCODE_R:
+                    jeu.setNumNiveau(jeu.getNumNiveau());
+                    demander = false;
                     tImpu = 0;
+                    break;
+                case SDL_SCANCODE_N:
+                    jeu.setNumNiveau(jeu.getNumNiveau()+1);
                     demander = false;
-                }
-            
-            case SDL_KEYDOWN: 
-            switch (event.key.keysym.scancode){
-            case SDL_SCANCODE_RIGHT:
-                if(demander){
-                    jeu.impulsion(M_PI,7);
-                    demander = false;
-                }
-                break;
-            case SDL_SCANCODE_UP:
-                if(demander){
-                    jeu.impulsion(M_PI_2,7);
-                    demander = false;
-                }
-                break;
-            case SDL_SCANCODE_LEFT:
-                if(demander){
-                    jeu.impulsion(0,7);
-                    demander = false;
-                }
-                break;
-            case SDL_SCANCODE_DOWN:
-                if(demander){
-                    jeu.impulsion(M_PI_2*3,7);
-                    demander = false;
-                }
-                break;
-            case SDL_SCANCODE_R:
-                jeu.setNumNiveau(jeu.getNumNiveau());
-                demander = false;
-                tImpu = 0;
-                break;
-            case SDL_SCANCODE_N:
-                jeu.setNumNiveau(jeu.getNumNiveau()+1);
-                demander = false;
-                tImpu = 0;
-            
-            default:
-                 break;
+                    tImpu = 0;
+                    break;
+                case SDL_SCANCODE_ESCAPE:
+                    cancel = true;
+                    break;
+                default:
+                    break;
 
+                }
             }
-    
-        //}else if(event.type == SDL_KEYUP){
-
-
         }
     }
 }
@@ -150,7 +146,21 @@ void AffichageSDL::draw(const bool demander){
 
     //Pour le rendu des planetes
     for(int i = 0; i<jeu.getNbPlanetes();i++){
-        SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
+
+        //Differente couleur selon le type
+        switch (jeu.getPlanete(i).getType())
+        {
+        case ETOILE:
+            SDL_SetRenderDrawColor(renderer,255, 0, 0,SDL_ALPHA_OPAQUE);
+            break;
+        case FIN:
+            SDL_SetRenderDrawColor(renderer,0, 255, 0,SDL_ALPHA_OPAQUE);
+            break;
+        default:
+            SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
+            break;
+        }
+        
         drawCircle(jeu.getPlanete(i).getRayon(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
 
         SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);

@@ -3,7 +3,8 @@
 #include <assert.h>
 using namespace std;
 
-Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt) {
+Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, Type t) {
+    type = t;
     position[0] = posX;
     position[1] = posY;
     masse = mas;
@@ -27,6 +28,10 @@ float Planete::getRayon() const{
 
 float Planete::getRayonAttraction() const{
     return rayonAttraction;
+}
+
+Type Planete::getType()const{
+    return type;
 }
 
 void Planete:: testRegression()
