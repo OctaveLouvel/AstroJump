@@ -38,7 +38,7 @@ int Jeu::getNumNiveau() const{
 }
 
 void Jeu::setNumNiveau(int num){
-    numNiveau = ((num-1) % 4)+1;
+    numNiveau = ((num-1) % 5)+1;
     chargerNiveau();
 }
 
