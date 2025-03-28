@@ -68,7 +68,7 @@ void Jeu::chargerNiveau(){
 }
 
 void Jeu::update(bool& demander, bool& finDuJeu){
-    finDuJeu = j.getOxygene().perdu(chrono::duration<double>(10));
+    finDuJeu = j.getOxygene().perdu();
     demander = false;
     updatePos();
     vector<Planete*> pProche = updateSituation();

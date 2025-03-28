@@ -11,29 +11,44 @@ Oxygene::Oxygene()
 
 Oxygene::~Oxygene(){}
 
+chrono::duration<double> Oxygene::getTempsRestant()
+{
+    return TempsRestant;
+}
+
+void Oxygene::setTempsRestant(chrono::duration<double> duree)
+{
+    TempsRestant = duree;
+}
+
 void Oxygene::start()
 {
     Running = true;
-    StartTime = chrono::system_clock::now();
+    StartTime = chrono::steady_clock::now();
+    setTempsRestant(chrono::duration<double>(5));
 }
 
 void Oxygene:: stop(){
     Running = false;
-    EndTime = chrono::system_clock::now();
-    chrono::duration<double> duree = EndTime - StartTime;
+    EndTime = chrono::steady_clock::now();
+    TempsRestant = TempsRestant - (EndTime - StartTime);
 }
 
-bool Oxygene:: perdu(std::chrono::duration<double> duree)
+bool Oxygene:: perdu()
 {
-    EndTime = chrono::system_clock::now();
-    chrono::duration<double> tempsEcoulee = EndTime - StartTime;
+    if (Running) {
+        EndTime = chrono::steady_clock::now();
+        chrono::duration<double> tempsEcoulee = EndTime - StartTime;
+        StartTime = EndTime;
+        TempsRestant= TempsRestant - tempsEcoulee;
 
-    //cout<< endl<< tempsEcoulee.count() << endl<<endl;
+        //cout<<"Temps restant: "<<Duree.count()<<endl;
 
-    if (tempsEcoulee >= duree)
-    {
-        stop();
-        return true;
+        if (TempsRestant.count() <= 0)
+        {
+            stop();
+            return true;
+        }
     }
     return false;
 }
