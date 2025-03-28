@@ -9,7 +9,7 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(hau
         SDL_Quit();
     }
     //crée une fenetre puis le rendu associé à cette fenetre
-    window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN /* | SDL_WINDOW_FULLSCREEN */);
+    window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
     renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
 
     tImpu = 0;
@@ -65,7 +65,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                         if(tImpu !=0){
                             tImpu = clock() - tImpu;
                         }
-                        float fImpu = tImpu/1000;
+                        float fImpu = tImpu/(1000 * 5);
                         if(fImpu>10){
                             fImpu = 10;
                         }
@@ -174,8 +174,9 @@ void AffichageSDL::draw(const bool demander){
         SDL_GetMouseState(&mousX,&mousY);
         float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
 
+        //Probleme là c'est bizzare
         if((tImpu != 0)){
-            tempsImpu = (clock() - tImpu)/100;
+            tempsImpu = (clock() - tImpu)/(100 * 5);
             if(tempsImpu > 100){
                 tempsImpu = 100;
             }
