@@ -76,6 +76,7 @@ public:
      */
     void setSituation(OuEstJoueur sit);
 
+    
     /**
      * @brief Utilisée dans les calculs pour l'intersection
      */

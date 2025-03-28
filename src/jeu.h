@@ -21,6 +21,7 @@ private:
     int largeur;
     Joueur j;
     int nbPlanete;
+    int numNiveau;
     vector<Planete> tab_p;
     clock_t timer; // Timer pour avoir 1/2/3 étoiles 
     
@@ -39,9 +40,12 @@ public:
     void terminerNiveau();
     /**
      * @brief Charge le niveau 
-     * @param numNiveau
     */
-    void chargerNiveau(int numNiveau);
+    void chargerNiveau();
+
+    int getNumNiveau() const;
+    
+    void setNumNiveau(int num);
 
     /**
      * @brief retourne le carré de la distance entre le joueur et une planête
