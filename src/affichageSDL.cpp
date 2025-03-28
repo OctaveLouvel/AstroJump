@@ -118,9 +118,8 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                 jeu.setNumNiveau(jeu.getNumNiveau()+1);
                 demander = false;
                 tImpu = 0;
-                jeu.getJoueur().getOxygene().start();
             
-                 default:
+            default:
                  break;
 
             }
