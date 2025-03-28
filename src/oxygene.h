@@ -43,7 +43,7 @@ class Oxygene{
         /**
          * @brief Permet de démarrer le timer
          */
-        void start();
+        void start(int temps);
 
         /**
          * @brief Permet d'arrêter le timer

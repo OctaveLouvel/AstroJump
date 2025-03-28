@@ -30,8 +30,6 @@ void AffichageSDL::boucle(){
    
     jeu.setNumNiveau(1);
 
-    jeu.getJoueur().getOxygene().start();
-
     while(!cancel){
         if(!demander){
             jeu.update(demander, cancel);
@@ -115,7 +113,6 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                 jeu.setNumNiveau(jeu.getNumNiveau());
                 demander = false;
                 tImpu = 0;
-                jeu.getJoueur().getOxygene().start();
                 break;
             case SDL_SCANCODE_N:
                 jeu.setNumNiveau(jeu.getNumNiveau()+1);
@@ -125,6 +122,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
             
                  default:
                  break;
+
             }
     
         //}else if(event.type == SDL_KEYUP){
