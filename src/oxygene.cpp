@@ -21,11 +21,11 @@ void Oxygene::setTempsRestant(chrono::duration<double> duree)
     TempsRestant = duree;
 }
 
-void Oxygene::start()
+void Oxygene::start(int temps)
 {
     Running = true;
     StartTime = chrono::steady_clock::now();
-    setTempsRestant(chrono::duration<double>(5));
+    setTempsRestant(chrono::duration<double>(temps));
 }
 
 void Oxygene:: stop(){
