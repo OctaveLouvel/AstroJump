@@ -1,6 +1,13 @@
 #ifndef PLANETE_H
 #define PLANETE_H
 
+enum Type{
+    NORMALE,
+    ETOILE,
+    RADIOACTIVE,
+    FIN
+};
+
 /**
     * @class Planete
     *
@@ -19,6 +26,7 @@ class Planete {
     float masse;
     float rayon;
     float rayonAttraction;
+    Type type;
 
     public:
     /**
@@ -30,7 +38,7 @@ class Planete {
     * @param rayon : rayon de la planete
     * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
     */
-    Planete (float positionX,float positionY , float masse, float rayon, float rayonAttraction);
+    Planete (float positionX,float positionY , float masse, float rayon, float rayonAttraction, Type type = NORMALE);
 
     /**
      * @brief Destructeur de la classe Planete
@@ -61,6 +69,8 @@ class Planete {
      * @return Un réel qui représente le rayon d'attraction de la planète
      */
     float getRayonAttraction() const;
+
+    Type getType()const;
 
     /**
      * @brief Fonction de test de régression de la classe Planète
