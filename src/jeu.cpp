@@ -53,7 +53,7 @@ int Jeu::getHauteur()const{
 void Jeu::chargerNiveau(){
     //Pour l'instant même niveau mais plus tard utilisation de fichiers
     ifstream file("../data/level"+ to_string(numNiveau) + ".data");
-    j.getOxygene().start(10);
+    j.getOxygene().start(100);
     tab_p.clear();
     file >> nbPlanete;
     float posX, posY, masse, rayon, rayonAtr;
