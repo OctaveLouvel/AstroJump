@@ -77,14 +77,14 @@ void AffichageTxt::boucle(){
     cout<<"test"<<endl;
     int niveau = choixNiveau();
     cout<<"test"<<endl;
-    jeu.chargerNiveau(niveau);
+    //jeu.chargerNiveau(niveau);
 
     //int niveau = choixNiveau();
     jeu.setNumNiveau(1);
     initFichierLog();
 
     cout<< "test"<<endl;
-    jeu.getJoueur().getOxygene().start();
+    //jeu.getJoueur().getOxygene().start();
 
     while(!finDuJeu){
         float angle, intensite;
