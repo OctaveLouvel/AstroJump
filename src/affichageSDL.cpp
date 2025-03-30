@@ -174,8 +174,8 @@ void AffichageSDL::draw(const bool demander){
         // SDL_SetRenderDrawColor(renderer, 0, 0, 255, 0);
         // SDL_RenderFillRect(renderer, &monRectangle);
 
-        rectangle = SDL_CreateRGBSurface(SDL_HWSURFACE, 432, 432, 32, 0, 0, 0, 0); /* Creation d'un rectangle */
-        SDL_FillRect(rectangle, NULL, SDL_MapRGB(rectangle->format, 0, 0, 0));
+        // rectangle = SDL_CreateRGBSurface(SDL_HWSURFACE, 432, 432, 32, 0, 0, 0, 0); /* Creation d'un rectangle */
+        // SDL_FillRect(rectangle, NULL, SDL_MapRGB(rectangle->format, 0, 0, 0));
     }
 
     //Oxygene 
