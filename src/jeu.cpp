@@ -51,12 +51,11 @@ int Jeu::getHauteur()const{
 }
 
 void Jeu::chargerNiveau(){
-    //Pour l'instant même niveau mais plus tard utilisation de fichiers
     ifstream file("../data/level"+ to_string(numNiveau) + ".data");
-    j.getOxygene().start(10);
+    
     tab_p.clear();
     file >> nbPlanete;
-    float posX, posY, masse, rayon, rayonAtr;
+    float posX, posY, masse, rayon, rayonAtr, nOxy;
     int t;
     
     char temp;
@@ -66,15 +65,19 @@ void Jeu::chargerNiveau(){
         Planete p(posX,posY, masse, rayon, rayonAtr, type);
         tab_p.push_back(p);
     }
-    file >> posX >> temp >> posY;
+    file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> nOxy;
     j.setPosition(posX,posY);
+    j.getOxygene().start(nOxy);
     j.setVitesse(0,0);
 }
 
 void Jeu::update(bool& demander, bool& finDuJeu){
     if(j.getOxygene().perdu()){
+        setNumNiveau(1);
         chargerNiveau();
+        demander = false;
     }
+    if(demander == true)return;
     demander = false;
     updatePos();
     vector<Planete*> pProche = updateSituation();
@@ -84,6 +87,7 @@ void Jeu::update(bool& demander, bool& finDuJeu){
         switch (pProche[0]->getType())
         {
         case ETOILE:
+            setNumNiveau(1);
             chargerNiveau();
             break;
         case FIN:
@@ -102,12 +106,11 @@ void Jeu::update(bool& demander, bool& finDuJeu){
 
         if((j.getPosition()[0] < 0) || (j.getPosition()[0] > largeur) ||
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
+            setNumNiveau(1);
             chargerNiveau();
         }
             
         j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
-        
-        
     }
 }
 

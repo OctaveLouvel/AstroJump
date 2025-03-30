@@ -13,6 +13,7 @@ class Oxygene{
     private: 
     std::chrono::time_point<std::chrono::steady_clock> StartTime;
     std::chrono::time_point<std::chrono::steady_clock> EndTime;
+    std::chrono::duration<double> TempsTotal;
     std::chrono::duration<double> TempsRestant;
     bool Running = false;
 
@@ -39,6 +40,8 @@ class Oxygene{
          * @param duree : nouvelle durée de l'oxygène
          */
         void setTempsRestant(std::chrono::duration<double> duree);
+
+        std::chrono::duration<double> getTempsTotal();
 
         /**
          * @brief Permet de démarrer le timer

@@ -31,9 +31,7 @@ void AffichageSDL::boucle(){
     jeu.setNumNiveau(1);
 
     while(!cancel){
-        if(!demander){
-            jeu.update(demander, cancel);
-        }
+        jeu.update(demander, cancel);
         draw(demander);
         getEvent(demander, cancel);
         SDL_Delay(10); 
@@ -65,7 +63,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                         if(tImpu !=0){
                             tImpu = clock() - tImpu;
                         }
-                        float fImpu = tImpu/(1000 * 5);
+                    float fImpu = tImpu/(1000 * 3);
                         if(fImpu>10){
                             fImpu = 10;
                         }
@@ -158,6 +156,7 @@ void AffichageSDL::draw(const bool demander){
             break;
         default:
             SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
+            SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
             break;
         }
         
@@ -166,6 +165,20 @@ void AffichageSDL::draw(const bool demander){
         SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
         drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
     }
+
+    //Oxygene 
+    float poseOxyX = 20;
+    float poseOxyY = 20;
+    float tBarreX = 500;
+    float tBarreY = 10;
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
+    SDL_FRect oxygen = {poseOxyX-3, poseOxyY-3, poseOxyX + tBarreX+2, poseOxyY + tBarreY+6};
+    SDL_RenderFillRectF(renderer, &oxygen);
+    SDL_SetRenderDrawColor(renderer, 23, 104, 200, SDL_ALPHA_OPAQUE);
+    float niOxy = jeu.getJoueur().getOxygene().getTempsRestant().count();
+    float lerp = niOxy * tBarreX / (jeu.getJoueur().getOxygene().getTempsTotal().count());
+    oxygen = {poseOxyX, poseOxyY, poseOxyX + lerp, poseOxyY + tBarreY};
+    SDL_RenderFillRectF(renderer, &oxygen);
 
     //Voir ou on va
     if(demander){
@@ -176,7 +189,7 @@ void AffichageSDL::draw(const bool demander){
 
         //Probleme là c'est bizzare
         if((tImpu != 0)){
-            tempsImpu = (clock() - tImpu)/(100 * 5);
+            tempsImpu = (clock() - tImpu)/(100 * 3);
             if(tempsImpu > 100){
                 tempsImpu = 100;
             }
@@ -186,7 +199,7 @@ void AffichageSDL::draw(const bool demander){
             tempsImpu = 100;
         }
         
-        //cout << norme << " " << mousX/norme << " " << mousY/norme << endl;
+        
         float X = tempsImpu*(mousX-posX)/norme + posX;
         float Y = tempsImpu*(mousY-posY)/norme + posY;
         SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
