@@ -17,7 +17,18 @@ private:
     chrono::time_point<chrono::steady_clock> debutImpu;
     float tempImpu;
 public:
+
+    /**
+     * @brief Constructeur de la classe AffichageSDL
+     *
+     * @param hauteur : hauteur de la fenêtre
+     * @param largeur : largeur de la fenêtre
+     */
     AffichageSDL(unsigned int hauteur, unsigned int largeur);
+
+    /**
+     * @brief Destructeur de la classe AffichageSDL
+     */
     ~AffichageSDL();
 
     void boucle();

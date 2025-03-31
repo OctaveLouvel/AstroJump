@@ -50,7 +50,6 @@ class Planete {
      * @return Un tableau de deux réels qui représente la position X de la planète
      */
     const float* getPosition() const;
-
    
     /**
      * @brief Getter de la masse de la planete
@@ -70,6 +69,10 @@ class Planete {
      */
     float getRayonAttraction() const;
 
+    /**
+     * @brief Getter du type de la planete
+     * @return Un entier qui représente le type de la planète
+     */
     Type getType()const;
 
     /**

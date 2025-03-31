@@ -30,21 +30,31 @@ public:
      * @brief Constructeur de Jeu
     */
     Jeu(int haut, int larg);
+
     /**
      * @brief Destructeur de Jeu
     */
     ~Jeu();
+
     /**
      * @brief Arrete le niveau en cours
     */
     void terminerNiveau();
+
     /**
      * @brief Charge le niveau 
     */
     void chargerNiveau();
 
+    /**
+     * @return un entier qui correspond au niveau
+     */
     int getNumNiveau() const;
     
+    /**
+     * @brief Set le numéro du niveau
+     * @param num : le numéro du niveau
+    */
     void setNumNiveau(int num);
 
     /**
@@ -58,6 +68,7 @@ public:
      * @param p le tableau de planete dans le rayon de gravité
     */
     void gravite(const vector<Planete*> p);
+
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
      * une certaine force
@@ -65,6 +76,7 @@ public:
      * @param intensite : entre 0 et 10
     */
     void impulsion(float orientation, float intensite);
+
     /**
      * @brief appelé chaque frame pour le déplacement du joueur
     */
@@ -93,10 +105,12 @@ public:
      * @return entier, le nombre de planetes 
     */
     int getNbPlanetes()const;
+
     /**
      * @return Un pointeur sur le joueur
     */
     Joueur& getJoueur();
+
     /**
      * @param indice l'indice de la planete recupérée
      * @return Le tableau de planete
@@ -107,6 +121,7 @@ public:
      * @return La hauteur de la fenêtre de jeu
     */
     int getHauteur()const;
+    
     /**
      * @return La largeur de la fenêtre de jeu
     */
