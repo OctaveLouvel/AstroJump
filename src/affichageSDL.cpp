@@ -3,23 +3,37 @@
 
 AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(hauteur, largeur)
 {
-    if (SDL_Init(SDL_INIT_VIDEO) < 0)
-    {
+    if (SDL_Init(SDL_INIT_VIDEO) < 0){
         cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
         SDL_Quit();
     }
+
+    if (TTF_Init() != 0){
+        cout << "Erreur lors de l'initialisation de la SDL_ttf : " <<
+        TTF_GetError() << endl;
+        SDL_Quit();
+    }   
+
+    font = TTF_OpenFont("../data/ARIAL.TTF", 72);
+	if (!font) {
+		cout << "Error loading font: " << TTF_GetError() << endl;
+        SDL_Quit();
+	}
+
     //crée une fenetre puis le rendu associé à cette fenetre
     window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
     renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
-
-    tImpu = 0;
 }
 
 AffichageSDL::~AffichageSDL(){
     //Detruit tout
+    TTF_CloseFont(font);
+	SDL_DestroyTexture(text);
+	text = NULL;
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     //Ferme sdl
+    TTF_Quit();
     SDL_Quit();
 }
 
@@ -27,6 +41,7 @@ AffichageSDL::~AffichageSDL(){
 void AffichageSDL::boucle(){
     bool cancel = false;
     bool demander = false;
+    tempImpu = 0;
    
     jeu.setNumNiveau(1);
 
@@ -52,18 +67,19 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
             switch (event.type){
                 case SDL_MOUSEBUTTONDOWN:
                     if(demander){
-                        if(tImpu == 0){
-                            tImpu = clock();
+                        if(tempImpu == 0){
+                            debutImpu = chrono::steady_clock::now();
+                            tempImpu = 1;
                         }
                     }
                     break;
 
                 case SDL_MOUSEBUTTONUP:
                     if(demander){
-                        if(tImpu !=0){
-                            tImpu = clock() - tImpu;
+                        if(tempImpu !=0){
+                            tempImpu = chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
                         }
-                    float fImpu = tImpu/(1000 * 3);
+                        float fImpu = tempImpu*10;
                         if(fImpu>10){
                             fImpu = 10;
                         }
@@ -73,7 +89,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                         int joueurY = int(jeu.getJoueur().getPosition()[1]);
                         angle = atan2(joueurY-mousY,joueurX-mousX);
                         jeu.impulsion(angle,fImpu);
-                        tImpu = 0;
+                        tempImpu = 0;
                         demander = false;
                     }
                 
@@ -106,12 +122,12 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                 case SDL_SCANCODE_R:
                     jeu.setNumNiveau(jeu.getNumNiveau());
                     demander = false;
-                    tImpu = 0;
+                    tempImpu = 0;
                     break;
                 case SDL_SCANCODE_N:
                     jeu.setNumNiveau(jeu.getNumNiveau()+1);
                     demander = false;
-                    tImpu = 0;
+                    tempImpu = 0;
                     break;
                 case SDL_SCANCODE_ESCAPE:
                     cancel = true;
@@ -178,18 +194,18 @@ void AffichageSDL::draw(const bool demander){
         // SDL_FillRect(rectangle, NULL, SDL_MapRGB(rectangle->format, 0, 0, 0));
     }
 
-    //Oxygene 
-    float poseOxyX = 20;
-    float poseOxyY = 20;
+    //Oxygene
     float tBarreX = 500;
-    float tBarreY = 10;
+    float tBarreY = 20;
+    float poseOxyX = (jeu.getLargeur()-500)/2;
+    float poseOxyY = jeu.getHauteur()-tBarreY*2;
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
-    SDL_FRect oxygen = {poseOxyX-3, poseOxyY-3, poseOxyX + tBarreX+2, poseOxyY + tBarreY+6};
+    SDL_FRect oxygen = {poseOxyX-3, poseOxyY-3,tBarreX+2,tBarreY+6};
     SDL_RenderFillRectF(renderer, &oxygen);
     SDL_SetRenderDrawColor(renderer, 23, 104, 200, SDL_ALPHA_OPAQUE);
     float niOxy = jeu.getJoueur().getOxygene().getTempsRestant().count();
     float lerp = niOxy * tBarreX / (jeu.getJoueur().getOxygene().getTempsTotal().count());
-    oxygen = {poseOxyX, poseOxyY, poseOxyX + lerp, poseOxyY + tBarreY};
+    oxygen = {poseOxyX, poseOxyY,lerp,tBarreY};
     SDL_RenderFillRectF(renderer, &oxygen);
 
     //Voir ou on va
@@ -200,24 +216,42 @@ void AffichageSDL::draw(const bool demander){
         float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
 
         //Probleme là c'est bizzare
-        if((tImpu != 0)){
-            tempsImpu = (clock() - tImpu)/(100 * 3);
-            if(tempsImpu > 100){
-                tempsImpu = 100;
+        if((tempImpu != 0)){
+            tempsImpu = 10*chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
+            if(tempsImpu > 10){
+                tempsImpu = 10;
             }
             opacite = 1;
         }else{
             opacite = 3;
-            tempsImpu = 100;
+            tempsImpu = 10;
         }
         
         
-        float X = tempsImpu*(mousX-posX)/norme + posX;
-        float Y = tempsImpu*(mousY-posY)/norme + posY;
+        float X = 10*tempsImpu*(mousX-posX)/norme + posX;
+        float Y = 10*tempsImpu*(mousY-posY)/norme + posY;
         SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
         SDL_RenderDrawLine(renderer, posX, posY, X, Y);
     }
 
+    //Debug panel
+    #ifdef DEBUG
+    SDL_Color color = {255,255,255};
+    
+    SDL_Rect dest;
+    string accelerationText = 
+        "AccelerationX: " + to_string(jeu.getJoueur().getAcceleration()[0]) +
+        "\t AccelerationY: " + to_string(jeu.getJoueur().getAcceleration()[1])
+    ;
+    SDL_Surface* surface = TTF_RenderText_Solid(font, accelerationText.c_str(), color);
+    dest.x = 0;
+	dest.y = 0;
+	dest.w = surface->w/4;
+	dest.h = surface->h/4;
+
+    text = SDL_CreateTextureFromSurface(renderer, surface);
+    SDL_RenderCopy(renderer, text, NULL,&dest);
+    #endif
 
     SDL_RenderPresent(renderer);
 }

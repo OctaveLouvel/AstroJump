@@ -2,6 +2,7 @@
 #define AFFICHAGESDL_H
 
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include <time.h>
 #include "jeu.h"
 
@@ -11,7 +12,10 @@ private:
     Jeu jeu;
     SDL_Window* window;
     SDL_Renderer* renderer;
-    clock_t tImpu;
+    TTF_Font* font;
+    SDL_Texture* text;
+    chrono::time_point<chrono::steady_clock> debutImpu;
+    float tempImpu;
 public:
     AffichageSDL(unsigned int hauteur, unsigned int largeur);
     ~AffichageSDL();

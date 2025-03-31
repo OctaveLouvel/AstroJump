@@ -2,7 +2,9 @@ cmake_minimum_required(VERSION 3.25)
 project(Project-S)
 
 find_package(SDL2 REQUIRED)
-include_directories(${SDL_INCLUDE_DIRS})
+find_package(SDL2_ttf REQUIRED)
+
+include_directories(${SDL_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS})
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../bin)
 set(SRCS_TXT ./src/affichageTxt.cpp ./src/mainTxt.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp)
@@ -12,7 +14,7 @@ set(SRCS_SDL ./src/affichageSDL.cpp ./src/mainSdl.cpp ./src/jeu.cpp ./src/joueur
 add_executable(debug_txt ${SRCS_TXT})
 add_executable(debug_sdl ${SRCS_SDL})
 
-target_link_libraries(debug_sdl SDL2::SDL2)
+target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_definitions(-DDEBUG)
