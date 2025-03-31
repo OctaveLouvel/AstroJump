@@ -75,7 +75,6 @@ public:
      * @param sit : nouvelle situation du joueur
      */
     void setSituation(OuEstJoueur sit);
-
     
     /**
      * @brief Utilisée dans les calculs pour l'intersection

@@ -41,6 +41,9 @@ class Oxygene{
          */
         void setTempsRestant(std::chrono::duration<double> duree);
 
+        /**
+         * @return Le temps total de l'oxygène
+         */
         std::chrono::duration<double> getTempsTotal();
 
         /**
@@ -60,6 +63,11 @@ class Oxygene{
          */
         bool perdu();
 
+        /**
+         * @bref Diminue le temps restant de l'oxygène quand le joueur utilise le jetpack
+         * 
+         * @param intensite : l'intensité de l'impulsion du jetpack
+         */
         void jetPack(int intensite);
 
         /**
