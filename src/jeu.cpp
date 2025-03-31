@@ -52,6 +52,10 @@ int Jeu::getHauteur()const{
 
 void Jeu::chargerNiveau(){
     ifstream file("../levels/level"+ to_string(numNiveau) + ".data");
+    if(!file.is_open()){
+        cerr << "Unable to open level file: " <<  "../levels/level" + to_string(numNiveau) + ".data" << endl;
+        return;
+    }
     
     tab_p.clear();
     file >> nbPlanete;

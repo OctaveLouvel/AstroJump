@@ -46,6 +46,7 @@ void AffichageSDL::boucle(){
     jeu.setNumNiveau(1);
 
     while(!cancel){
+        const Uint64 start = SDL_GetPerformanceCounter();
         jeu.update(demander, cancel);
         draw(demander);
         getEvent(demander, cancel);
@@ -239,18 +240,27 @@ void AffichageSDL::draw(const bool demander){
     SDL_Color color = {255,255,255};
     
     SDL_Rect dest;
-    string accelerationText = 
-        "AccelerationX: " + to_string(jeu.getJoueur().getAcceleration()[0]) +
-        "\t AccelerationY: " + to_string(jeu.getJoueur().getAcceleration()[1])
+    Joueur* j = &jeu.getJoueur();
+    string accelerationText =
+        "Position: " + to_string(int(j->getPosition()[0])) + " | " + to_string(int(j->getPosition()[1])) +
+        "\nVitesse: " + to_string(int(10*j->getVitesse()[0])) + " | " + to_string(int(10*j->getVitesse()[1])) +
+        "\nAcceleration: " + to_string(int(100*j->getAcceleration()[0])) + " | " + to_string(int(100*j->getAcceleration()[1]))
     ;
-    SDL_Surface* surface = TTF_RenderText_Solid(font, accelerationText.c_str(), color);
-    dest.x = 0;
-	dest.y = 0;
-	dest.w = surface->w/4;
-	dest.h = surface->h/4;
+    j = nullptr;
+    SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, accelerationText.c_str(), color,0);
+    if (surface) {
+        dest.x = 0;
+        dest.y = 0;
+        dest.w = surface->w / 4;
+        dest.h = surface->h / 4;
 
-    text = SDL_CreateTextureFromSurface(renderer, surface);
-    SDL_RenderCopy(renderer, text, NULL,&dest);
+        if (text) {
+            SDL_DestroyTexture(text); // Destroy the previous texture to prevent memory leaks
+        }
+        text = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface); // Free the surface to prevent memory leaks
+        SDL_RenderCopy(renderer, text, NULL, &dest);
+    }
     #endif
 
     SDL_RenderPresent(renderer);
