@@ -39,6 +39,8 @@ AffichageSDL::~AffichageSDL(){
 
 
 void AffichageSDL::boucle(){
+    //Uint64 fpscounter;
+
     bool cancel = false;
     bool demander = false;
     tempImpu = 0;
@@ -46,11 +48,13 @@ void AffichageSDL::boucle(){
     jeu.setNumNiveau(1);
 
     while(!cancel){
-        const Uint64 start = SDL_GetPerformanceCounter();
+        //fpscounter = SDL_GetPerformanceCounter();
         jeu.update(demander, cancel);
         draw(demander);
         getEvent(demander, cancel);
-        SDL_Delay(10); 
+        //fpscounter = (SDL_GetPerformanceCounter() - fpscounter)/ (float)SDL_GetPerformanceFrequency();
+        //if(floor(1/60 - fpscounter * 1000.f)>0) 
+        SDL_Delay(1000/120);
     }
 }
 
