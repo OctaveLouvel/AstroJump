@@ -1,6 +1,11 @@
 #include <iostream>
 #include "planete.h"
 
+/**
+ * @class Planete dynamique
+ *  
+ * @brief Classe fille de Planete qui leur permet de bouger récursivement 
+ * */
 class PlaneteDynamique : public Planete {
     private:
         float positionDepart[2];
