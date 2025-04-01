@@ -11,7 +11,7 @@ PlaneteDynamique::PlaneteDynamique(float posDepX, float posDepY, float posArrX, 
     positionArrivee[0] = posArrX;
     positionArrivee[1] = posArrY;
     vitesse=vit;
-    tmp=0;
+    tmp=0.f;
 
     type = t;
     position[0] = posX;
@@ -45,11 +45,15 @@ void PlaneteDynamique::setPositionArrivee(float posX, float posY){
     positionArrivee[1]=posY;
 }
 
-float PlaneteDynamique::AvancerTemps(){
-    if(tmp == 1){ tmp =0; }
-    tmp += 0.1;
-
+float PlaneteDynamique::getTemps() const{
     return tmp;
+}
+
+void PlaneteDynamique::AvancerTemps(){
+    if(tmp == 1){ 
+        tmp =0; 
+    }
+    tmp += 0.01 * vitesse;
 }
 
 void PlaneteDynamique::setPosition(float posX, float posY)

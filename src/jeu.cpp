@@ -11,7 +11,6 @@ const double G = 10e2;
 
 
 Jeu::Jeu(int l = 1920, int h = 1080) : j(100,20){
-    cerr << "Constructeur jeu" << endl;
     numNiveau = 1;
     largeur = l;
     hauteur = h;
@@ -167,32 +166,30 @@ void Jeu::impulsion(float orientation, float intensite){
     );
 }
 
-
 void Jeu::updatePosPlaneteDynamique(){
     for (int i=0; i< nbPlaneteDynamique; i++){
-        float posX = getPlaneteDynamique(i).getPosition()[0];
-        float posY = getPlaneteDynamique(i).getPosition()[1];
+        float posDepartX = getPlaneteDynamique(i).getPositionDepart()[0];
+        float posDepartY = getPlaneteDynamique(i).getPositionDepart()[1];
         float posArriveeX = getPlaneteDynamique(i).getPositionArrivee()[0];
         float posArriveeY = getPlaneteDynamique(i).getPositionArrivee()[1];
-        float vitesse = getPlaneteDynamique(i).getVitesse();
+        float t = getPlaneteDynamique(i).getTemps();
 
-        float t=getPlaneteDynamique(i).AvancerTemps();
-
-        if (posX==posArriveeX && posY==posArriveeY){
-            float posDepartX = getPlaneteDynamique(i).getPositionDepart()[0];
-            float posDepartY = getPlaneteDynamique(i).getPositionDepart()[1];
+        if (t == 1 || t == 0){
+            posDepartX = getPlaneteDynamique(i).getPositionDepart()[0];
+            posDepartY = getPlaneteDynamique(i).getPositionDepart()[1];
 
             getPlaneteDynamique(i).setPositionArrivee(posDepartX, posDepartY);
             getPlaneteDynamique(i).setPositionDepart(posArriveeX, posArriveeY);
         }
+        getPlaneteDynamique(i).AvancerTemps();
+       
 
         getPlaneteDynamique(i).setPosition(
-            (posX + t*(posArriveeX - posX))* vitesse,
-            (posY + t*(posArriveeY - posY))* vitesse
+            (posDepartX + t*(posArriveeX - posDepartX)),
+            (posDepartY + t*(posArriveeY - posDepartY))
         );
     }
 }
-
 
 float Jeu::cubicDistance(const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);

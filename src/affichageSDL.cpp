@@ -62,6 +62,7 @@ void AffichageSDL::boucle(){
         }
         deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter)/ (float)SDL_GetPerformanceFrequency();
         deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter)/ (float)SDL_GetPerformanceFrequency();
+        SDL_Delay(10);
     }
 }
 
@@ -285,7 +286,8 @@ void AffichageSDL::draw(const bool demander){
     string accelerationText =
         "Position: " + to_string(int(j->getPosition()[0])) + " | " + to_string(int(j->getPosition()[1])) +
         "\nVitesse: " + to_string(int(j->getVitesse()[0])) + " | " + to_string(int(j->getVitesse()[1])) +
-        "\nAcceleration: " + to_string(int(j->getAcceleration()[0])) + " | " + to_string(int(j->getAcceleration()[1]))
+        "\nAcceleration: " + to_string(int(j->getAcceleration()[0])) + " | " + to_string(int(j->getAcceleration()[1])) +
+        "\nPosition Planete dynamique: " + to_string(jeu.getPlaneteDynamique(0).getPosition()[0])+ " | " + to_string(jeu.getPlaneteDynamique(0).getPosition()[1])
     ;
     j = nullptr;
     SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, accelerationText.c_str(), color,0);

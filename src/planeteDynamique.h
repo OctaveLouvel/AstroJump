@@ -6,7 +6,7 @@ class PlaneteDynamique : public Planete {
         float positionDepart[2];
         float positionArrivee[2];
         float vitesse;
-        int tmp;
+        double tmp;
 
     public:
         PlaneteDynamique(float posDepartX, float posDepartY, float posArriveeX, float posArriveeY, float vitesse, float posX, float posY, float mas, float ray, float rayAtt, Type t);
@@ -19,6 +19,7 @@ class PlaneteDynamique : public Planete {
         void setPositionArrivee(float posX, float posY);
 
         void setPosition(float posX, float posY);
-        float AvancerTemps();
+        float getTemps() const;
+        void AvancerTemps();
 };
         
