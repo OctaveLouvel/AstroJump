@@ -294,9 +294,10 @@ void AffichageSDL::draw(const bool demander){
         "\nVitesse: " + to_string(int(j->getVitesse()[0])) + " | " + to_string(int(j->getVitesse()[1])) +
         "\nAcceleration: " + to_string(int(j->getAcceleration()[0])) + " | " + to_string(int(j->getAcceleration()[1]));
         ;
-        
+
+    string planeteDynText;
     for(int i=0; i<jeu.getNbPlanetesDynamique(); i++){
-        string planeteDynText =
+        planeteDynText =
         "\nPosition Planete dynamique: " + to_string(jeu.getPlaneteDynamique(0).getPosition()[0])+ " | " + to_string(jeu.getPlaneteDynamique(0).getPosition()[1]) +
         "\nPosition depart: " + to_string(jeu.getPlaneteDynamique(0).getPositionDepart()[0]) + " | " + to_string(jeu.getPlaneteDynamique(0).getPositionDepart()[1]) +
         "\nPosition arrive: " + to_string(jeu.getPlaneteDynamique(0).getPositionArrivee()[0]) + " | " + to_string(jeu.getPlaneteDynamique(0).getPositionArrivee()[1]) +
@@ -307,7 +308,7 @@ void AffichageSDL::draw(const bool demander){
         
         
     j = nullptr;
-    SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, accelerationText.c_str(), color,0);
+    SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + planeteDynText).c_str() ,color,0);
     if (surface != nullptr) {
         dest.x = 0;
         dest.y = 0;
