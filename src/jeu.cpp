@@ -1,5 +1,6 @@
 #include <iostream>
 #include <assert.h>
+#include <assert.h>
 using namespace std;
 
 // Gravitational constant
@@ -41,10 +42,12 @@ Joueur& Jeu::getJoueur(){
 }
 
 const Planete& Jeu::getPlanete(int indice)const{
+    assert(indice>=0 && indice<nbPlanete);
     return tab_p[indice];
 }
 
 PlaneteDynamique& Jeu::getPlaneteDynamique(int indice) {
+    assert(indice>=0 && indice<nbPlaneteDynamique);
     return tab_p_dynamique[indice];
 }
 

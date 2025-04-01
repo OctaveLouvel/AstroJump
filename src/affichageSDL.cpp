@@ -171,18 +171,25 @@ void AffichageSDL::draw(const bool demander){
     }
     //Pour le rendu du joueur
     SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
-    drawCircle(rJ,posX, posY, false);
-    
+    //drawCircle(rJ,posX, posY, false);
+    drawCircle(rJ,jeu.getLargeur()/2, jeu.getHauteur()/2, false);
+
     SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0], posY + jeu.getJoueur().getAcceleration()[1]);
+    //SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0], posY + jeu.getJoueur().getAcceleration()[1]);
+    SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, jeu.getLargeur()/2 + jeu.getJoueur().getAcceleration()[0], jeu.getHauteur()/2 + jeu.getJoueur().getAcceleration()[1]);
 
     SDL_SetRenderDrawColor(renderer,255, 255, 0,SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0], posY + jeu.getJoueur().getVitesse()[1]);
+    //SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0], posY + jeu.getJoueur().getVitesse()[1]);
+    SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, jeu.getLargeur()/2 + jeu.getJoueur().getVitesse()[0], jeu.getHauteur()/2 + jeu.getJoueur().getVitesse()[1]);
 
     //Pour le rendu des planetes
+
+    float decalX = jeu.getLargeur()/2 - posX;
+    float decalY = jeu.getHauteur()/2 - posY;
+
     for(int i = 0; i<jeu.getNbPlanetes();i++){
-        float posPX = jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w;
-        float posPY = jeu.getPlanete(i).getPosition()[1]/jeu.getHauteur() * h;
+        float posPX = (jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w )+ decalX;
+        float posPY = (jeu.getPlanete(i).getPosition()[1]/jeu.getHauteur() * h )+ decalY;
         float rP = jeu.getPlanete(i).getRayon() /jeu.getHauteur() *h;
         float rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getHauteur() *h;
         if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
@@ -210,7 +217,7 @@ void AffichageSDL::draw(const bool demander){
         SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
         drawCircle(rAP,posPX,posPY, false);
 
-        drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
+        drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0]+decalX,jeu.getPlanete(i).getPosition()[1]+decalY, false);
     }
 
      //Pour le rendu des planetes dynamiques
@@ -231,10 +238,10 @@ void AffichageSDL::draw(const bool demander){
             break;
         }
         
-        drawCircle(jeu.getPlaneteDynamique(i).getRayon(),jeu.getPlaneteDynamique(i).getPosition()[0],jeu.getPlaneteDynamique(i).getPosition()[1], false);
+        drawCircle(jeu.getPlaneteDynamique(i).getRayon(),jeu.getPlaneteDynamique(i).getPosition()[0]+decalX,jeu.getPlaneteDynamique(i).getPosition()[1] + decalY, false);
 
         SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
-        drawCircle(jeu.getPlaneteDynamique(i).getRayonAttraction(),jeu.getPlaneteDynamique(i).getPosition()[0],jeu.getPlaneteDynamique(i).getPosition()[1], false);
+        drawCircle(jeu.getPlaneteDynamique(i).getRayonAttraction(),jeu.getPlaneteDynamique(i).getPosition()[0]+decalX,jeu.getPlaneteDynamique(i).getPosition()[1]+decalY, false);
     }
 
     //Oxygene
@@ -270,11 +277,10 @@ void AffichageSDL::draw(const bool demander){
             tempsImpu = 10;
         }
         
-        
-        float X = 10*tempsImpu*(mousX-posX)/norme + posX;
-        float Y = 10*tempsImpu*(mousY-posY)/norme + posY;
+        float X = 10*tempsImpu*(mousX- jeu.getLargeur()/2)/norme + posX + decalX;
+        float Y = 10*tempsImpu*(mousY- jeu.getHauteur()/2)/norme + posY + decalY;
         SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
-        SDL_RenderDrawLine(renderer, posX, posY, X, Y);
+        SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, X, Y);
     }
 
     //Debug panel
@@ -286,13 +292,20 @@ void AffichageSDL::draw(const bool demander){
     string accelerationText =
         "Position: " + to_string(int(j->getPosition()[0])) + " | " + to_string(int(j->getPosition()[1])) +
         "\nVitesse: " + to_string(int(j->getVitesse()[0])) + " | " + to_string(int(j->getVitesse()[1])) +
-        "\nAcceleration: " + to_string(int(j->getAcceleration()[0])) + " | " + to_string(int(j->getAcceleration()[1])) +
+        "\nAcceleration: " + to_string(int(j->getAcceleration()[0])) + " | " + to_string(int(j->getAcceleration()[1]));
+        ;
+        
+    for(int i=0; i<jeu.getNbPlanetesDynamique(); i++){
+        string planeteDynText =
         "\nPosition Planete dynamique: " + to_string(jeu.getPlaneteDynamique(0).getPosition()[0])+ " | " + to_string(jeu.getPlaneteDynamique(0).getPosition()[1]) +
         "\nPosition depart: " + to_string(jeu.getPlaneteDynamique(0).getPositionDepart()[0]) + " | " + to_string(jeu.getPlaneteDynamique(0).getPositionDepart()[1]) +
         "\nPosition arrive: " + to_string(jeu.getPlaneteDynamique(0).getPositionArrivee()[0]) + " | " + to_string(jeu.getPlaneteDynamique(0).getPositionArrivee()[1]) +
-        "\nt: " + to_string(jeu.getPlaneteDynamique(0).getTemps())
-        
+        "\nt: " + to_string(jeu.getPlaneteDynamique(0).getTemps())+
+        "\n"
         ;
+    }
+        
+        
     j = nullptr;
     SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, accelerationText.c_str(), color,0);
     if (surface != nullptr) {
