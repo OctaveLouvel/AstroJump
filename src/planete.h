@@ -15,7 +15,7 @@ enum Type{
     */
 class Planete {
 
-    private:
+    protected:
     /**
      * @param position : position de la planete
      * @param masse : masse de la planete
@@ -37,6 +37,8 @@ class Planete {
     * @param masse : masse de la planete
     * @param rayon : rayon de la planete
     * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
+    * @param type : type de la planete (NORMALE, ETOILE, RADIOACTIVE)
+    * @param dynamique : si la planete est dynamique ou non
     */
     Planete (float positionX,float positionY , float masse, float rayon, float rayonAttraction, Type type = NORMALE);
 
@@ -76,9 +78,24 @@ class Planete {
     Type getType()const;
 
     /**
+     * @brief Getter de la dynamique de la planete
+     * @return Un booléen qui représente si la planète est dynamique ou non
+     */
+    bool getDynamique() const;
+
+    /**
+     * @brief Setter de la position de la planete
+     * @param posX : position en x de la planete
+     * @param posY : position en y de la planete
+     */
+    void setPosition(float posX, float posY);
+
+    /**
      * @brief Fonction de test de régression de la classe Planète
      */
     static void testRegression();
+
+
 };
 
 
