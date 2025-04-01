@@ -23,8 +23,9 @@ private:
     int nbPlanete;
     int numNiveau;
     vector<Planete> tab_p;
-    clock_t timer; // Timer pour avoir 1/2/3 étoiles 
-    
+    clock_t timer; // Timer pour avoir 1/2/3 étoiles
+    int test;
+
 public:
     /**
      * @brief Constructeur de Jeu
@@ -80,7 +81,7 @@ public:
     /**
      * @brief appelé chaque frame pour le déplacement du joueur
     */
-    void updatePos();
+    void updatePos(float deltatime);
 
     /**
      * @brief Permet de repositionner le joueur sur la surface d'une planète
@@ -98,7 +99,7 @@ public:
      * @param demander donne à l'affiche le moment auquel il doit prendre en compte les action
      * @param finDuJeu si vrai alors le jeu est fini
     */
-    void update(bool& demander, bool& finDuJeu);
+    void update(bool& demander, bool& finDuJeu, float deltatim);
 
     //asseceurs
     /**

@@ -1,16 +1,14 @@
 #include "affichageSDL.h"
 #include <iostream>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(hauteur, largeur)
-{
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080){
     if (SDL_Init(SDL_INIT_VIDEO) < 0){
         cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
         SDL_Quit();
     }
 
     if (TTF_Init() != 0){
-        cout << "Erreur lors de l'initialisation de la SDL_ttf : " <<
-        TTF_GetError() << endl;
+        cout << "Erreur lors de l'initialisation de la SDL_ttf : " << TTF_GetError() << endl;
         SDL_Quit();
     }   
 
@@ -21,7 +19,8 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(hau
 	}
 
     //crée une fenetre puis le rendu associé à cette fenetre
-    window = SDL_CreateWindow( "AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
+    
+    window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
     renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
 }
 
@@ -39,7 +38,10 @@ AffichageSDL::~AffichageSDL(){
 
 
 void AffichageSDL::boucle(){
-    //Uint64 fpscounter;
+    float fps = 60;
+    float tick = 120;
+    Uint64 fpscounter, tickcounter;
+    float deltatimeFps = 1/fps, deltatimeTick = 1/tick;
 
     bool cancel = false;
     bool demander = false;
@@ -47,14 +49,19 @@ void AffichageSDL::boucle(){
    
     jeu.setNumNiveau(1);
 
+
     while(!cancel){
-        //fpscounter = SDL_GetPerformanceCounter();
-        jeu.update(demander, cancel);
-        draw(demander);
         getEvent(demander, cancel);
-        //fpscounter = (SDL_GetPerformanceCounter() - fpscounter)/ (float)SDL_GetPerformanceFrequency();
-        //if(floor(1/60 - fpscounter * 1000.f)>0) 
-        SDL_Delay(1000/120);
+        if(deltatimeFps>= 1/fps){
+            fpscounter = SDL_GetPerformanceCounter();
+            draw(demander);
+        }
+        if(deltatimeTick>= 1/tick){
+            tickcounter = SDL_GetPerformanceCounter();
+            jeu.update(demander, cancel, deltatimeTick);
+        }
+        deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter)/ (float)SDL_GetPerformanceFrequency();
+        deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter)/ (float)SDL_GetPerformanceFrequency();
     }
 }
 
@@ -84,9 +91,9 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                         if(tempImpu !=0){
                             tempImpu = chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
                         }
-                        float fImpu = tempImpu*10;
-                        if(fImpu>10){
-                            fImpu = 10;
+                        float fImpu = tempImpu;
+                        if(fImpu>1){
+                            fImpu = 1;
                         }
                         SDL_GetMouseState(&mousX,&mousY);
         
@@ -149,23 +156,39 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 void AffichageSDL::draw(const bool demander){
     SDL_SetRenderDrawColor(renderer, 0, 10, 20,SDL_ALPHA_OPAQUE);
     SDL_RenderClear(renderer);
+    int w;
+    int h;
+    SDL_GetWindowSize(window, &w, &h);
 
     float posX, posY;
-    posX = jeu.getJoueur().getPosition()[0];
-    posY = jeu.getJoueur().getPosition()[1];
+    posX = jeu.getJoueur().getPosition()[0]/jeu.getLargeur() * w;
+    posY = jeu.getJoueur().getPosition()[1]/jeu.getHauteur() * h;
+
+    float rJ = jeu.getJoueur().getRayon() /jeu.getHauteur() *h;
+    if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
+        rJ = jeu.getJoueur().getRayon() /jeu.getLargeur() *w;
+    }
     //Pour le rendu du joueur
     SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
-    drawCircle(jeu.getJoueur().getRayon(),posX, posY, false);
+    drawCircle(rJ,posX, posY, false);
     
     SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0]*100, posY + jeu.getJoueur().getAcceleration()[1]*100);
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0], posY + jeu.getJoueur().getAcceleration()[1]);
 
     SDL_SetRenderDrawColor(renderer,255, 255, 0,SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0]*10, posY + jeu.getJoueur().getVitesse()[1]*10);
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0], posY + jeu.getJoueur().getVitesse()[1]);
 
     //Pour le rendu des planetes
     for(int i = 0; i<jeu.getNbPlanetes();i++){
-
+        float posPX = jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w;
+        float posPY = jeu.getPlanete(i).getPosition()[1]/jeu.getHauteur() * h;
+        float rP = jeu.getPlanete(i).getRayon() /jeu.getHauteur() *h;
+        float rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getHauteur() *h;
+        if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
+            rP = jeu.getPlanete(i).getRayon() /jeu.getLargeur() *w;
+            rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getLargeur() *w;
+        }
+       
         //Differente couleur selon le type
         switch (jeu.getPlanete(i).getType())
         {
@@ -181,22 +204,11 @@ void AffichageSDL::draw(const bool demander){
             break;
         }
         
-        drawCircle(jeu.getPlanete(i).getRayon(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
+        drawCircle(rP,posPX,posPY, false);
 
         SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
-        drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
+        drawCircle(rAP,posPX,posPY, false);
 
-    //Pour le rendu de l'oxygene
-        // SDL_Rect monRectangle;
-        // monRectangle.x = 100;
-        // monRectangle.y = 20;
-        // monRectangle.w = 30;
-        // monRectangle.h = 30;
-        // SDL_SetRenderDrawColor(renderer, 0, 0, 255, 0);
-        // SDL_RenderFillRect(renderer, &monRectangle);
-
-        // rectangle = SDL_CreateRGBSurface(SDL_HWSURFACE, 432, 432, 32, 0, 0, 0, 0); /* Creation d'un rectangle */
-        // SDL_FillRect(rectangle, NULL, SDL_MapRGB(rectangle->format, 0, 0, 0));
     }
 
     //Oxygene
@@ -247,18 +259,18 @@ void AffichageSDL::draw(const bool demander){
     Joueur* j = &jeu.getJoueur();
     string accelerationText =
         "Position: " + to_string(int(j->getPosition()[0])) + " | " + to_string(int(j->getPosition()[1])) +
-        "\nVitesse: " + to_string(int(10*j->getVitesse()[0])) + " | " + to_string(int(10*j->getVitesse()[1])) +
-        "\nAcceleration: " + to_string(int(100*j->getAcceleration()[0])) + " | " + to_string(int(100*j->getAcceleration()[1]))
+        "\nVitesse: " + to_string(int(j->getVitesse()[0])) + " | " + to_string(int(j->getVitesse()[1])) +
+        "\nAcceleration: " + to_string(int(j->getAcceleration()[0])) + " | " + to_string(int(j->getAcceleration()[1]))
     ;
     j = nullptr;
     SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, accelerationText.c_str(), color,0);
-    if (surface) {
+    if (surface != nullptr) {
         dest.x = 0;
         dest.y = 0;
         dest.w = surface->w / 4;
         dest.h = surface->h / 4;
 
-        if (text) {
+        if (text == nullptr) {
             SDL_DestroyTexture(text); // Destroy the previous texture to prevent memory leaks
         }
         text = SDL_CreateTextureFromSurface(renderer, surface);

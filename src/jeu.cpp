@@ -2,12 +2,16 @@
 #include <assert.h>
 using namespace std;
 
+// Gravitational constant
+const double G = 10e2;
+
 #include "jeu.h"
 #include "affichageTxt.h"
 #include "joueur.h"
 
 
-Jeu::Jeu(int l, int h) : j(100,20){
+Jeu::Jeu(int l = 1920, int h = 1080) : j(100,20){
+    cerr << "Constructeur jeu" << endl;
     numNiveau = 1;
     largeur = l;
     hauteur = h;
@@ -18,7 +22,6 @@ Jeu::Jeu(int l, int h) : j(100,20){
 Jeu::~Jeu(){
     tab_p.clear();
 }
-
 
 int Jeu::getNbPlanetes() const
 {
@@ -50,6 +53,7 @@ int Jeu::getHauteur()const{
     return hauteur;
 }
 
+
 void Jeu::chargerNiveau(){
     ifstream file("../levels/level"+ to_string(numNiveau) + ".data");
     if(!file.is_open()){
@@ -73,17 +77,18 @@ void Jeu::chargerNiveau(){
     j.setPosition(posX,posY);
     j.getOxygene().start(nOxy);
     j.setVitesse(0,0);
+    j.setAcceleration(0,0);
 }
 
-void Jeu::update(bool& demander, bool& finDuJeu){
+void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
     if(j.getOxygene().perdu()){
-        setNumNiveau(1);
+        //setNumNiveau(1);
         chargerNiveau();
         demander = false;
     }
     if(demander == true)return;
     demander = false;
-    updatePos();
+    updatePos(deltatime);
     vector<Planete*> pProche = updateSituation();
 
     if(j.getSituation() == SUR_PLANETE){
@@ -91,7 +96,7 @@ void Jeu::update(bool& demander, bool& finDuJeu){
         switch (pProche[0]->getType())
         {
         case ETOILE:
-            setNumNiveau(1);
+            //setNumNiveau(1);
             chargerNiveau();
             break;
         case FIN:
@@ -110,7 +115,7 @@ void Jeu::update(bool& demander, bool& finDuJeu){
 
         if((j.getPosition()[0] < 0) || (j.getPosition()[0] > largeur) ||
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
-            setNumNiveau(1);
+            //setNumNiveau(1);
             chargerNiveau();
         }
             
@@ -118,21 +123,21 @@ void Jeu::update(bool& demander, bool& finDuJeu){
     }
 }
 
-void Jeu::updatePos(){
+void Jeu::updatePos(float deltatime){
     j.setVitesse(
-        j.getVitesse()[0] + j.getAcceleration()[0], // ajouter la gravité 
-        j.getVitesse()[1] + j.getAcceleration()[1] // ajouter gravité
+        j.getVitesse()[0] + j.getAcceleration()[0] * deltatime,
+        j.getVitesse()[1] + j.getAcceleration()[1] * deltatime
     );
     j.setPosition(
-        j.getPosition()[0] + j.getVitesse()[0],
-        j.getPosition()[1] + j.getVitesse()[1]
+        j.getPosition()[0] + j.getVitesse()[0]* deltatime,
+        j.getPosition()[1] + j.getVitesse()[1]* deltatime
     );
 }
 
 void Jeu::impulsion(float orientation, float intensite){
     j.setVitesse(
-        j.getVitesse()[0] - cos(orientation)*intensite,
-        j.getVitesse()[1] - sin(orientation)*intensite
+        j.getVitesse()[0] - cos(orientation)*intensite* G/2,
+        j.getVitesse()[1] - sin(orientation)*intensite* G/2
     );
 }
 
@@ -141,7 +146,7 @@ float Jeu::cubicDistance(const Planete& p)const{
 }
 
 void Jeu::gravite(const vector<Planete*> p){
-    double G = 6.67* pow(10,-1);; // Surement à changer
+    //double G = 6.67* pow(10,3); // Surement à changer
     vector<float> distance;
     vector<double> force;
     for(long unsigned int i =0;i<p.size();i++){
@@ -305,7 +310,7 @@ void Jeu:: testRegression()
     jeu.j.setPosition(1,2);
     jeu.j.setVitesse(3,4);
     jeu.j.setAcceleration(5,6);
-    jeu.updatePos();
+    jeu.updatePos(1/60);
     assert(jeu.getJoueur().getPosition()[0]==9);
     assert(jeu.getJoueur().getPosition()[1]==12);
     assert(jeu.getJoueur().getVitesse()[0]==8);
