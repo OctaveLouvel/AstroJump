@@ -83,7 +83,7 @@ public:
     /**
      * @brief met a jour la position des planètes dynamiques
      */
-    void updatePosPlaneteDynamique();
+    void updatePosPlaneteDynamique(float deltatime);
 
     /**
      * @brief appelé chaque frame pour le déplacement du joueur

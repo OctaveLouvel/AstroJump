@@ -49,11 +49,12 @@ float PlaneteDynamique::getTemps() const{
     return tmp;
 }
 
-void PlaneteDynamique::AvancerTemps(){
-    if(tmp == 1){ 
-        tmp =0; 
-    }
-    tmp += 0.01 * vitesse;
+void PlaneteDynamique::setTemps(float t){
+    tmp = t;
+}
+
+void PlaneteDynamique::AvancerTemps(float deltatime){
+    tmp += 0.01 * vitesse * deltatime;
 }
 
 void PlaneteDynamique::setPosition(float posX, float posY)

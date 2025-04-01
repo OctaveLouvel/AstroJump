@@ -19,7 +19,8 @@ class PlaneteDynamique : public Planete {
         void setPositionArrivee(float posX, float posY);
 
         void setPosition(float posX, float posY);
+        void setTemps(float t);
         float getTemps() const;
-        void AvancerTemps();
+        void AvancerTemps(float deltatime);
 };
         
