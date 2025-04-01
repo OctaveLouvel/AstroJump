@@ -16,6 +16,7 @@ Jeu::Jeu(int l = 1920, int h = 1080) : j(100,20){
     largeur = l;
     hauteur = h;
     nbPlanete = 0;
+    nbPlaneteDynamique = 0;
     tab_p.clear();
 }
 
@@ -28,12 +29,22 @@ int Jeu::getNbPlanetes() const
     return nbPlanete;
 }
 
+int Jeu::getNbPlanetesDynamique()const
+{
+    return nbPlaneteDynamique;
+}
+
+
 Joueur& Jeu::getJoueur(){
     return j;
 }
 
 const Planete& Jeu::getPlanete(int indice)const{
     return tab_p[indice];
+}
+
+PlaneteDynamique& Jeu::getPlaneteDynamique(int indice) {
+    return tab_p_dynamique[indice];
 }
 
 int Jeu::getNumNiveau() const{
@@ -61,18 +72,33 @@ void Jeu::chargerNiveau(){
         return;
     }
     
+    //planetes
     tab_p.clear();
-    file >> nbPlanete;
-    float posX, posY, masse, rayon, rayonAtr, nOxy;
-    int t;
-    
+    tab_p_dynamique.clear();
+
     char temp;
+
+    file >> nbPlanete >> temp >> nbPlaneteDynamique;
+    float posX, posY, masse, rayon, rayonAtr, posDepX, posDepY, posArrX, posArrY, vitesse, nOxy;
+    int t;
+
     for(int i=0;i<nbPlanete;i++){
         file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> rayonAtr >> temp >> t >> temp;
         enum Type type = static_cast<Type>(t);
         Planete p(posX,posY, masse, rayon, rayonAtr, type);
         tab_p.push_back(p);
     }
+
+    for(int i=0;i<nbPlaneteDynamique;i++){
+        file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> rayonAtr >> temp >> t >> temp;
+        enum Type type = static_cast<Type>(t);
+        file >> posDepX >> temp >> posDepY >> temp >> posArrX >> temp >> posArrY >> temp >> vitesse;
+        PlaneteDynamique pDyn(posDepX,posDepY, posArrX, posArrY, vitesse, posX, posY, masse, rayon, rayonAtr, type);
+
+        tab_p_dynamique.push_back(pDyn);
+    }
+
+    //joueur
     file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> nOxy;
     j.setPosition(posX,posY);
     j.getOxygene().start(nOxy);
@@ -87,7 +113,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
         demander = false;
     }
     if(demander == true)return;
-    demander = false;
+    updatePosPlaneteDynamique();
     updatePos(deltatime);
     vector<Planete*> pProche = updateSituation();
 
@@ -140,6 +166,33 @@ void Jeu::impulsion(float orientation, float intensite){
         j.getVitesse()[1] - sin(orientation)*intensite* G/2
     );
 }
+
+
+void Jeu::updatePosPlaneteDynamique(){
+    for (int i=0; i< nbPlaneteDynamique; i++){
+        float posX = getPlaneteDynamique(i).getPosition()[0];
+        float posY = getPlaneteDynamique(i).getPosition()[1];
+        float posArriveeX = getPlaneteDynamique(i).getPositionArrivee()[0];
+        float posArriveeY = getPlaneteDynamique(i).getPositionArrivee()[1];
+        float vitesse = getPlaneteDynamique(i).getVitesse();
+
+        float t=getPlaneteDynamique(i).AvancerTemps();
+
+        if (posX==posArriveeX && posY==posArriveeY){
+            float posDepartX = getPlaneteDynamique(i).getPositionDepart()[0];
+            float posDepartY = getPlaneteDynamique(i).getPositionDepart()[1];
+
+            getPlaneteDynamique(i).setPositionArrivee(posDepartX, posDepartY);
+            getPlaneteDynamique(i).setPositionDepart(posArriveeX, posArriveeY);
+        }
+
+        getPlaneteDynamique(i).setPosition(
+            (posX + t*(posArriveeX - posX))* vitesse,
+            (posY + t*(posArriveeY - posY))* vitesse
+        );
+    }
+}
+
 
 float Jeu::cubicDistance(const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);

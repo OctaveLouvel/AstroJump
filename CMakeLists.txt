@@ -8,7 +8,7 @@ include_directories(${SDL_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS})
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../bin)
 set(SRCS_TXT ./src/affichageTxt.cpp ./src/mainTxt.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp)
-set(SRCS_SDL ./src/affichageSDL.cpp ./src/mainSdl.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp)
+set(SRCS_SDL ./src/affichageSDL.cpp ./src/mainSdl.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp ./src/planeteDynamique.cpp)
 
 
 add_executable(debug_txt ${SRCS_TXT})
