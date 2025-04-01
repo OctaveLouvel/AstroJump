@@ -1,14 +1,17 @@
 #ifndef PLANETEDYNAMIQUE_H
 #define PLANETEDYNAMIQUE_H
 #include "planeteDynamique.h"
+#include "planete.h"
 #include <iostream>
 
-PlaneteDynamique::PlaneteDynamique(float posDep[], float posArr[], float posX, float posY, float mas, float ray, float rayAtt, Type t) 
+PlaneteDynamique::PlaneteDynamique(float posDepX, float posDepY, float posArrX, float posArrY, float vit, float posX, float posY, float mas, float ray, float rayAtt, Type t) 
 {
-    positionDepart[0] = posDep[0];
-    positionDepart[1] = posDep[1];
-    positionArrivee[0] = posArr[0];
-    positionArrivee[1] = posArr[1];
+    positionDepart[0] = posDepX;
+    positionDepart[1] = posDepY;
+    positionArrivee[0] = posArrX;
+    positionArrivee[1] = posArrY;
+    vitesse=vit;
+    tmp=0;
 
     type = t;
     position[0] = posX;
@@ -18,12 +21,41 @@ PlaneteDynamique::PlaneteDynamique(float posDep[], float posArr[], float posX, f
     rayonAttraction = rayAtt;
 }
 
+PlaneteDynamique::~PlaneteDynamique(){}
+
 const float* PlaneteDynamique::getPositionDepart() const{
     return positionDepart;
 }
 
 const float* PlaneteDynamique::getPositionArrivee() const{
     return positionArrivee;
+}
+
+const float PlaneteDynamique::getVitesse() const{
+    return vitesse;
+}
+
+void PlaneteDynamique::setPositionDepart(float posX, float posY){
+    positionDepart[0]=posX;
+    positionDepart[1]=posY;
+}
+
+void PlaneteDynamique::setPositionArrivee(float posX, float posY){
+    positionArrivee[0]=posX;
+    positionArrivee[1]=posY;
+}
+
+float PlaneteDynamique::AvancerTemps(){
+    if(tmp == 1){ tmp =0; }
+    tmp += 0.1;
+
+    return tmp;
+}
+
+void PlaneteDynamique::setPosition(float posX, float posY)
+{
+    position[0]=posX;
+    position[1]=posY; 
 }
 
 #endif

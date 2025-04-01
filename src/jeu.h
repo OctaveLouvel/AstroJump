@@ -9,6 +9,7 @@ using namespace std;
 
 #include "joueur.h"
 #include "planete.h"
+#include "planeteDynamique.h"
 
 /**
 * @class Jeu
@@ -21,8 +22,10 @@ private:
     int largeur;
     Joueur j;
     int nbPlanete;
+    int nbPlaneteDynamique;
     int numNiveau;
     vector<Planete> tab_p;
+    vector<PlaneteDynamique> tab_p_dynamique;
     clock_t timer; // Timer pour avoir 1/2/3 étoiles 
     
 public:
@@ -58,7 +61,7 @@ public:
     void setNumNiveau(int num);
 
     /**
-     * @brief retourne le carré de la distance entre le joueur et une planête
+     * @return retourne le carré de la distance entre le joueur et une planête
      */
     float cubicDistance(const Planete& p)const;
 
@@ -76,6 +79,11 @@ public:
      * @param intensite : entre 0 et 10
     */
     void impulsion(float orientation, float intensite);
+
+    /**
+     * @brief met a jour la position des planètes dynamiques
+     */
+    void updatePosPlaneteDynamique();
 
     /**
      * @brief appelé chaque frame pour le déplacement du joueur
@@ -106,6 +114,8 @@ public:
     */
     int getNbPlanetes()const;
 
+    int getNbPlanetesDynamique()const;
+
     /**
      * @return Un pointeur sur le joueur
     */
@@ -116,6 +126,12 @@ public:
      * @return Le tableau de planete
     */
     const Planete& getPlanete(int indice) const;
+
+    /**
+     * @param indice l'indice de la planete recupérée
+     * @return Le tableau de planete dynamique
+    */
+    PlaneteDynamique& getPlaneteDynamique(int indice);
 
     /**
      * @return La hauteur de la fenêtre de jeu

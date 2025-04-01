@@ -185,18 +185,30 @@ void AffichageSDL::draw(const bool demander){
 
         SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
         drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0],jeu.getPlanete(i).getPosition()[1], false);
+    }
 
-    //Pour le rendu de l'oxygene
-        // SDL_Rect monRectangle;
-        // monRectangle.x = 100;
-        // monRectangle.y = 20;
-        // monRectangle.w = 30;
-        // monRectangle.h = 30;
-        // SDL_SetRenderDrawColor(renderer, 0, 0, 255, 0);
-        // SDL_RenderFillRect(renderer, &monRectangle);
+     //Pour le rendu des planetes dynamiques
+     for(int i = 0; i<jeu.getNbPlanetesDynamique();i++){
 
-        // rectangle = SDL_CreateRGBSurface(SDL_HWSURFACE, 432, 432, 32, 0, 0, 0, 0); /* Creation d'un rectangle */
-        // SDL_FillRect(rectangle, NULL, SDL_MapRGB(rectangle->format, 0, 0, 0));
+        //Differente couleur selon le type
+        switch (jeu.getPlaneteDynamique(i).getType())
+        {
+        case ETOILE:
+            SDL_SetRenderDrawColor(renderer,255, 0, 0,SDL_ALPHA_OPAQUE);
+            break;
+        case FIN:
+            SDL_SetRenderDrawColor(renderer,0, 255, 0,SDL_ALPHA_OPAQUE);
+            break;
+        default:
+            SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
+            SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
+            break;
+        }
+        
+        drawCircle(jeu.getPlaneteDynamique(i).getRayon(),jeu.getPlaneteDynamique(i).getPosition()[0],jeu.getPlaneteDynamique(i).getPosition()[1], false);
+
+        SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
+        drawCircle(jeu.getPlaneteDynamique(i).getRayonAttraction(),jeu.getPlaneteDynamique(i).getPosition()[0],jeu.getPlaneteDynamique(i).getPosition()[1], false);
     }
 
     //Oxygene

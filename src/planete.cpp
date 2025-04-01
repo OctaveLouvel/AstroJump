@@ -3,6 +3,8 @@
 #include <assert.h>
 using namespace std;
 
+Planete::Planete(){}
+
 Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, Type t) {
     type = t;
     position[0] = posX;

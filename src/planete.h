@@ -29,6 +29,12 @@ class Planete {
     Type type;
 
     public:
+
+    /**
+     * @brief Constructeur sans paramètre de la classe Planète
+     */
+    Planete ();
+
     /**
     * @brief Constructeur de la classe Planete
     *
