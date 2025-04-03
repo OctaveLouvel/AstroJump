@@ -98,11 +98,12 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                         }
                         SDL_GetMouseState(&mousX,&mousY);
         
-                        // int joueurX = int(jeu.getJoueur().getPosition()[0]);
-                        // int joueurY = int(jeu.getJoueur().getPosition()[1]);
-                        int joueurX = int(jeu.getLargeur()/2);
-                        int joueurY = int(jeu.getHauteur()/2);
-                        angle = atan2(joueurY-mousY,joueurX-mousX);
+                        int posX = int(jeu.getJoueur().getPosition()[0]);
+                        int posY = int(jeu.getJoueur().getPosition()[1]);
+                        if(posX>jeu.getLargeur()/2){
+                            posX = int(jeu.getLargeur()/2);
+                        }
+                        angle = atan2(posY-mousY,posX-mousX);
                         jeu.impulsion(angle,fImpu);
                         tempImpu = 0;
                         demander = false;
@@ -163,9 +164,21 @@ void AffichageSDL::draw(const bool demander){
     int h;
     SDL_GetWindowSize(window, &w, &h);
 
+    //Position relative
     float posX, posY;
     posX = jeu.getJoueur().getPosition()[0]/jeu.getLargeur() * w;
     posY = jeu.getJoueur().getPosition()[1]/jeu.getHauteur() * h;
+    float decalX = 0;
+    float decalY = 0;
+    
+    if(posX>jeu.getLargeur()/2){
+        posX = jeu.getLargeur()/2;
+        //posY = jeu.getHauteur()/2;
+        decalX = jeu.getLargeur()/2 - jeu.getJoueur().getPosition()[0]/jeu.getLargeur() * w;
+        //decalY = jeu.getHauteur()/2 - jeu.getJoueur().getPosition()[1]/jeu.getHauteur() * h;
+    }
+    
+    
 
     float rJ = jeu.getJoueur().getRayon() /jeu.getHauteur() *h;
     if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
@@ -174,21 +187,15 @@ void AffichageSDL::draw(const bool demander){
     
     //Pour le rendu du joueur
     SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
-    //drawCircle(rJ,posX, posY, false);
-    drawCircle(rJ,jeu.getLargeur()/2, jeu.getHauteur()/2, false);
-
+    drawCircle(rJ,posX, posY, false);
+    
     SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-    //SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0], posY + jeu.getJoueur().getAcceleration()[1]);
-    SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, jeu.getLargeur()/2 + jeu.getJoueur().getAcceleration()[0], jeu.getHauteur()/2 + jeu.getJoueur().getAcceleration()[1]);
-
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0], posY + jeu.getJoueur().getAcceleration()[1]);
+    
     SDL_SetRenderDrawColor(renderer,255, 255, 0,SDL_ALPHA_OPAQUE);
-    //SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0], posY + jeu.getJoueur().getVitesse()[1]);
-    SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, jeu.getLargeur()/2 + jeu.getJoueur().getVitesse()[0], jeu.getHauteur()/2 + jeu.getJoueur().getVitesse()[1]);
-
-    //Pour le rendu des planetes
-
-    float decalX = jeu.getLargeur()/2 - posX;
-    float decalY = jeu.getHauteur()/2 - posY;
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0], posY + jeu.getJoueur().getVitesse()[1]);
+    
+    //Pour le rendu des planetes    
 
     for(int i = 0; i<jeu.getNbPlanetes();i++){
         float posPX = (jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w ) + decalX;
@@ -266,8 +273,6 @@ void AffichageSDL::draw(const bool demander){
         float tempsImpu = 0;
         int mousX, mousY, opacite;
         SDL_GetMouseState(&mousX,&mousY);
-        posX = jeu.getLargeur()/2;
-        posY = jeu.getHauteur()/2;
         float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
 
         //Probleme là c'est bizzare
@@ -283,11 +288,6 @@ void AffichageSDL::draw(const bool demander){
         }
         
         SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
-        
-        // float X = 10*tempsImpu*(mousX- posX)/norme +jeu.getLargeur()/2;//+ posX + decalX;
-        // float Y = 10*tempsImpu*(mousY- posY)/norme +jeu.getHauteur()/2;//+ posY + decalY;
-        // SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, X, Y);
-
         float X = 10*tempsImpu*(mousX-posX)/norme + posX;
         float Y = 10*tempsImpu*(mousY-posY)/norme + posY;
         SDL_RenderDrawLine(renderer, posX, posY, X, Y);
@@ -300,11 +300,11 @@ void AffichageSDL::draw(const bool demander){
     SDL_Color color = {255,255,255};
     
     SDL_Rect dest;
-    Joueur* j = &jeu.getJoueur();
+    Joueur& j = jeu.getJoueur();
     string accelerationText =
-        "Position: " + to_string(int(j->getPosition()[0])) + " | " + to_string(int(j->getPosition()[1])) +
-        "\nVitesse: " + to_string(int(j->getVitesse()[0])) + " | " + to_string(int(j->getVitesse()[1])) +
-        "\nAcceleration: " + to_string(int(j->getAcceleration()[0])) + " | " + to_string(int(j->getAcceleration()[1]));
+        "Position: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
+        "\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
+        "\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]));
         ;
 
     string planeteDynText;
@@ -317,9 +317,7 @@ void AffichageSDL::draw(const bool demander){
         "\n"
         ;
     }
-        
-        
-    j = nullptr;
+
     SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + planeteDynText).c_str() ,color,0);
     if (surface != nullptr) {
         dest.x = 0;
@@ -327,7 +325,7 @@ void AffichageSDL::draw(const bool demander){
         dest.w = surface->w / 4;
         dest.h = surface->h / 4;
 
-        if (text == nullptr) {
+        if (text != nullptr) {
             SDL_DestroyTexture(text); // Destroy the previous texture to prevent memory leaks
         }
         text = SDL_CreateTextureFromSurface(renderer, surface);
