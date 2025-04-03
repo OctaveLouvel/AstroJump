@@ -39,7 +39,7 @@ AffichageSDL::~AffichageSDL(){
 
 void AffichageSDL::boucle(){
     float fps = 60;
-    float tick = 120;
+    float tick = 240;
     Uint64 fpscounter = 0, tickcounter = 0;
     float deltatimeFps = 1/fps, deltatimeTick = 1/tick;
 
@@ -98,8 +98,10 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
                         }
                         SDL_GetMouseState(&mousX,&mousY);
         
-                        int joueurX = int(jeu.getJoueur().getPosition()[0]);
-                        int joueurY = int(jeu.getJoueur().getPosition()[1]);
+                        // int joueurX = int(jeu.getJoueur().getPosition()[0]);
+                        // int joueurY = int(jeu.getJoueur().getPosition()[1]);
+                        int joueurX = int(jeu.getLargeur()/2);
+                        int joueurY = int(jeu.getHauteur()/2);
                         angle = atan2(joueurY-mousY,joueurX-mousX);
                         jeu.impulsion(angle,fImpu);
                         tempImpu = 0;
@@ -169,6 +171,7 @@ void AffichageSDL::draw(const bool demander){
     if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
         rJ = jeu.getJoueur().getRayon() /jeu.getLargeur() *w;
     }
+    
     //Pour le rendu du joueur
     SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
     //drawCircle(rJ,posX, posY, false);
@@ -188,8 +191,8 @@ void AffichageSDL::draw(const bool demander){
     float decalY = jeu.getHauteur()/2 - posY;
 
     for(int i = 0; i<jeu.getNbPlanetes();i++){
-        float posPX = (jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w )+ decalX;
-        float posPY = (jeu.getPlanete(i).getPosition()[1]/jeu.getHauteur() * h )+ decalY;
+        float posPX = (jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w ) + decalX;
+        float posPY = (jeu.getPlanete(i).getPosition()[1]/jeu.getHauteur() * h ) + decalY;
         float rP = jeu.getPlanete(i).getRayon() /jeu.getHauteur() *h;
         float rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getHauteur() *h;
         if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
@@ -220,8 +223,8 @@ void AffichageSDL::draw(const bool demander){
         drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0]+decalX,jeu.getPlanete(i).getPosition()[1]+decalY, false);
     }
 
-     //Pour le rendu des planetes dynamiques
-     for(int i = 0; i<jeu.getNbPlanetesDynamique();i++){
+    //Pour le rendu des planetes dynamiques
+    for(int i = 0; i<jeu.getNbPlanetesDynamique();i++){
 
         //Differente couleur selon le type
         switch (jeu.getPlaneteDynamique(i).getType())
@@ -263,6 +266,8 @@ void AffichageSDL::draw(const bool demander){
         float tempsImpu = 0;
         int mousX, mousY, opacite;
         SDL_GetMouseState(&mousX,&mousY);
+        posX = jeu.getLargeur()/2;
+        posY = jeu.getHauteur()/2;
         float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
 
         //Probleme là c'est bizzare
@@ -277,10 +282,17 @@ void AffichageSDL::draw(const bool demander){
             tempsImpu = 10;
         }
         
-        float X = 10*tempsImpu*(mousX- jeu.getLargeur()/2)/norme + posX + decalX;
-        float Y = 10*tempsImpu*(mousY- jeu.getHauteur()/2)/norme + posY + decalY;
         SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
-        SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, X, Y);
+        
+        // float X = 10*tempsImpu*(mousX- posX)/norme +jeu.getLargeur()/2;//+ posX + decalX;
+        // float Y = 10*tempsImpu*(mousY- posY)/norme +jeu.getHauteur()/2;//+ posY + decalY;
+        // SDL_RenderDrawLine(renderer, jeu.getLargeur()/2, jeu.getHauteur()/2, X, Y);
+
+        float X = 10*tempsImpu*(mousX-posX)/norme + posX;
+        float Y = 10*tempsImpu*(mousY-posY)/norme + posY;
+        SDL_RenderDrawLine(renderer, posX, posY, X, Y);
+
+        
     }
 
     //Debug panel
