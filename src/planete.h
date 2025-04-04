@@ -51,7 +51,7 @@ class Planete {
     /**
      * @brief Destructeur de la classe Planete
      */
-    ~Planete();
+    virtual ~Planete();
 
     //virtual ~Planete();
 

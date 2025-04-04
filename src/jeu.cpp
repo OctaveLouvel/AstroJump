@@ -111,13 +111,13 @@ void Jeu::chargerNiveau(){
 }
 
 void Jeu::playerPosDyn(float deltatime, PlaneteDynamique* p){
-    if((j.getPosDyn()[0] == j.getPosDyn()[1])){
-        j.setPosDyn(j.getPosition()[0],j.getPosition()[1]);
+    if((j.getPosDyn()[0] == 0 && j.getPosDyn()[1]) == 0){
+        j.setPosDyn((j.getPosition()[0]-p->getPosition()[0]),(j.getPosition()[1]-p->getPosition()[1]));
     }
     
     j.setPosition(
-        j.getPosition()[0], //+ p->getTemps(),
-        j.getPosition()[1]
+        j.getPosDyn()[0] + (p->getPositionDepart()[0] + p->getTemps()*(p->getPositionArrivee()[0] - p->getPositionDepart()[0])),
+        j.getPosDyn()[1] + (p->getPositionDepart()[1] + p->getTemps()*(p->getPositionArrivee()[1] - p->getPositionDepart()[1]))
     );
 }
 
@@ -128,18 +128,19 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
         demander = false;
     }
     updatePosPlaneteDynamique(deltatime);
-    if (demander) return;
+    vector<Planete*> pProche = updateSituation();
+    if (demander == true) {
+        PlaneteDynamique* pDyn = nullptr;
+        if(!pProche.empty())
+            pDyn = dynamic_cast<PlaneteDynamique*>(pProche[0]);
+        if (pDyn) { //Teste si la planete est une planete dynamique
+            playerPosDyn(deltatime, pDyn);
+        }
+        return;
+    }
     
     updatePos(deltatime);
-    vector<Planete*> pProche = updateSituation();
-
-    //PlaneteDynamique* pDyn = dynamic_cast<PlaneteDynamique*>(pProche[0]);
-    // if (!demander) {
-    //     if (pDyn) { //Teste si la planete est une planete dynamique
-    //     //playerPosDyn(deltatime, pDyn);
-    //     return;
-    //     }
-    // }
+    pProche = updateSituation();
 
     if(j.getSituation() == SUR_PLANETE){
         calculateIntersection(pProche);
@@ -174,6 +175,8 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
 }
 
 void Jeu::updatePos(float deltatime){
+    j.setPosDyn(0,0);
+
     j.setVitesse(
         j.getVitesse()[0] + j.getAcceleration()[0] * deltatime,
         j.getVitesse()[1] + j.getAcceleration()[1] * deltatime
