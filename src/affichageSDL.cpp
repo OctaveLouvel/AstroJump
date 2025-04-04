@@ -189,11 +189,13 @@ void AffichageSDL::draw(const bool demander){
     SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
     drawCircle(rJ,posX, posY, false);
     
+    //Direction fleche acceleration
     SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0], posY + jeu.getJoueur().getAcceleration()[1]);
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0]/5.f, posY + jeu.getJoueur().getAcceleration()[1]/5.f);
     
+    //Direction fleche vitesse
     SDL_SetRenderDrawColor(renderer,255, 255, 0,SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0], posY + jeu.getJoueur().getVitesse()[1]);
+    SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0]/5.f, posY + jeu.getJoueur().getVitesse()[1]/5.f);
     
     //Pour le rendu des planetes    
 
@@ -302,7 +304,8 @@ void AffichageSDL::draw(const bool demander){
     SDL_Rect dest;
     Joueur& j = jeu.getJoueur();
     string accelerationText =
-        "Position: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
+        "Niveau: " + to_string(jeu.getNumNiveau()) +
+        "\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
         "\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
         "\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]));
         ;

@@ -144,7 +144,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
             gravite(pProche);
         }
 
-        if((j.getPosition()[0] < 0) || (j.getPosition()[0] > largeur) ||
+        if((j.getPosition()[0] < 0) /* || (j.getPosition()[0] > largeur) */ ||
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
             //setNumNiveau(1);
             chargerNiveau();
