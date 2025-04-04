@@ -26,6 +26,7 @@ private:
     */
     float position[2];
     float lastPosition[2];
+    float posDyn[2];
     float vitesse[2];
     float acceleration[2];
     float orientation;
@@ -81,6 +82,8 @@ public:
      */
     void setLastPosition(float posX, float posY);
 
+    void setPosDyn(float posX, float posY);
+
     /**
      * @return Un tableau de deux réels qui représente la position du joueur
      */
@@ -115,6 +118,8 @@ public:
      * @brief Permet de récuperer la postion précedente du joueur
      */
     const float* getLastPosition()const;
+
+    const float* getPosDyn()const;
 
     /**
      * @brief Permet de récuperer l'oxygene du joueur

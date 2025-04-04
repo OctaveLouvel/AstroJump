@@ -1,7 +1,7 @@
 #include "affichageSDL.h"
 #include <iostream>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080){
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL) {
     if (SDL_Init(SDL_INIT_VIDEO) < 0){
         cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
         SDL_Quit();
@@ -20,15 +20,17 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920
 
     //crée une fenetre puis le rendu associé à cette fenetre
     
-    window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
+    window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP);
     renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
 }
 
 AffichageSDL::~AffichageSDL(){
     //Detruit tout
     TTF_CloseFont(font);
-	SDL_DestroyTexture(text);
-	text = NULL;
+    if(text) {
+        SDL_DestroyTexture(text);
+    }
+    text = NULL;
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     //Ferme sdl
@@ -277,7 +279,6 @@ void AffichageSDL::draw(const bool demander){
         SDL_GetMouseState(&mousX,&mousY);
         float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
 
-        //Probleme là c'est bizzare
         if((tempImpu != 0)){
             tempsImpu = 10*chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
             if(tempsImpu > 10){
@@ -310,15 +311,23 @@ void AffichageSDL::draw(const bool demander){
         "\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]));
         ;
 
-    string planeteDynText;
-    for(int i=0; i<jeu.getNbPlanetesDynamique(); i++){
-        planeteDynText =
-        "\nPosition Planete dynamique: " + to_string(jeu.getPlaneteDynamique(0).getPosition()[0])+ " | " + to_string(jeu.getPlaneteDynamique(0).getPosition()[1]) +
-        "\nPosition depart: " + to_string(jeu.getPlaneteDynamique(0).getPositionDepart()[0]) + " | " + to_string(jeu.getPlaneteDynamique(0).getPositionDepart()[1]) +
-        "\nPosition arrive: " + to_string(jeu.getPlaneteDynamique(0).getPositionArrivee()[0]) + " | " + to_string(jeu.getPlaneteDynamique(0).getPositionArrivee()[1]) +
-        "\nt: " + to_string(jeu.getPlaneteDynamique(0).getTemps())+
-        "\n"
-        ;
+    string planeteDynText = "";
+    if (jeu.getNbPlanetesDynamique() > 0) {
+        for (int i = 0; i < jeu.getNbPlanetesDynamique(); i++) {
+            planeteDynText +=
+            "\nPosition Planete dynamique: " + to_string(jeu.getPlaneteDynamique(i).getPosition()[0]) + " | " + to_string(jeu.getPlaneteDynamique(i).getPosition()[1]) +
+            "\nPosition depart: " + to_string(jeu.getPlaneteDynamique(i).getPositionDepart()[0]) + " | " + to_string(jeu.getPlaneteDynamique(i).getPositionDepart()[1]) +
+            "\nPosition arrive: " + to_string(jeu.getPlaneteDynamique(i).getPositionArrivee()[0]) + " | " + to_string(jeu.getPlaneteDynamique(i).getPositionArrivee()[1]) +
+            "\nt: " + to_string(jeu.getPlaneteDynamique(i).getTemps()) +
+            "\n";
+        }
+    }
+
+    static string lastDebugText;
+    string currentDebugText = accelerationText + planeteDynText;
+    if (lastDebugText != currentDebugText) {
+        lastDebugText = currentDebugText;
+        // Create new texture here
     }
 
     SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + planeteDynText).c_str() ,color,0);
@@ -333,7 +342,9 @@ void AffichageSDL::draw(const bool demander){
         }
         text = SDL_CreateTextureFromSurface(renderer, surface);
         SDL_FreeSurface(surface); // Free the surface to prevent memory leaks
-        SDL_RenderCopy(renderer, text, NULL, &dest);
+        if (text != nullptr) {
+            SDL_RenderCopy(renderer, text, NULL, &dest);
+        }
     }
     #endif
 

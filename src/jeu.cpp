@@ -110,6 +110,17 @@ void Jeu::chargerNiveau(){
     j.setAcceleration(0,0);
 }
 
+void Jeu::playerPosDyn(float deltatime, PlaneteDynamique* p){
+    if((j.getPosDyn()[0] == j.getPosDyn()[1])){
+        j.setPosDyn(j.getPosition()[0],j.getPosition()[1]);
+    }
+    
+    j.setPosition(
+        j.getPosition()[0], //+ p->getTemps(),
+        j.getPosition()[1]
+    );
+}
+
 void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
     if(j.getOxygene().perdu()){
         //setNumNiveau(1);
@@ -117,10 +128,18 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
         demander = false;
     }
     updatePosPlaneteDynamique(deltatime);
-    if(demander == true)return;
+    if (demander) return;
     
     updatePos(deltatime);
     vector<Planete*> pProche = updateSituation();
+
+    //PlaneteDynamique* pDyn = dynamic_cast<PlaneteDynamique*>(pProche[0]);
+    // if (!demander) {
+    //     if (pDyn) { //Teste si la planete est une planete dynamique
+    //     //playerPosDyn(deltatime, pDyn);
+    //     return;
+    //     }
+    // }
 
     if(j.getSituation() == SUR_PLANETE){
         calculateIntersection(pProche);

@@ -10,6 +10,8 @@ Joueur:: Joueur(float mas, float ray){
     vitesse[1]=0;
     position[0]=0;
     position[1]=0;
+    posDyn[0]=0;
+    posDyn[1]=0;
     lastPosition[0]=0;
     lastPosition[1]=0;
     orientation=0;
@@ -52,6 +54,11 @@ void Joueur:: setLastPosition(float posX, float posY){
     lastPosition[1]=posY;
 }
 
+void Joueur:: setPosDyn(float posX, float posY){
+    posDyn[0]=posX;
+    posDyn[1]=posY;
+}
+
 const float* Joueur:: getPosition()const{
     return position;
 }
@@ -78,6 +85,10 @@ OuEstJoueur Joueur:: getSituation()const {
 
 const float* Joueur:: getLastPosition()const{
     return lastPosition;
+}
+
+const float* Joueur:: getPosDyn()const{
+    return posDyn;
 }
 
 Oxygene& Joueur:: getOxygene(){

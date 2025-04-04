@@ -53,6 +53,8 @@ class Planete {
      */
     ~Planete();
 
+    //virtual ~Planete();
+
     /**
      * @brief Getter de la position de la planete
      * @return Un tableau de deux réels qui représente la position X de la planète

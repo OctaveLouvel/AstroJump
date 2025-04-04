@@ -72,6 +72,8 @@ public:
     */
     void gravite(const vector<Planete*> p);
 
+    void playerPosDyn(float deltatime, PlaneteDynamique* p);
+
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
      * une certaine force
