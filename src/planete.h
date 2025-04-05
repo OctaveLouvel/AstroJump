@@ -23,6 +23,8 @@ class Planete {
      * @param rayonAttraction : rayon d'attraction de la planete
      */
     float position[2];
+    float vitesse[2];
+    float acceleration[2];
     float masse;
     float rayon;
     float rayonAttraction;
@@ -46,7 +48,8 @@ class Planete {
     * @param type : type de la planete (NORMALE, ETOILE, RADIOACTIVE)
     * @param dynamique : si la planete est dynamique ou non
     */
-    Planete (float positionX,float positionY , float masse, float rayon, float rayonAttraction, Type type = NORMALE);
+    Planete (float positionX,float positionY, float masse, float rayon, float rayonAttraction, 
+        Type type = NORMALE,float vitesseX = 0.f, float vitesseY = 0.f, float accelerationX = 0.f, float accelerationY = 0.f );
 
     /**
      * @brief Destructeur de la classe Planete
@@ -90,6 +93,8 @@ class Planete {
      * @return Un booléen qui représente si la planète est dynamique ou non
      */
     bool getDynamique() const;
+
+    void updatePos(float deltatime);
 
     /**
      * @brief Setter de la position de la planete

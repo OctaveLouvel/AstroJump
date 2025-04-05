@@ -26,6 +26,7 @@ private:
     int numNiveau;
     vector<Planete> tab_p;
     vector<PlaneteDynamique> tab_p_dynamique;
+    vector<Planete*> pProche;
     clock_t timer; // Timer pour avoir 1/2/3 étoiles 
     
 public:
@@ -70,7 +71,7 @@ public:
      * @brief Applique la gravité au joueur
      * @param p le tableau de planete dans le rayon de gravité
     */
-    void gravite(const vector<Planete*> p);
+    void gravite();
 
     void playerPosDyn(float deltatime, PlaneteDynamique* p);
 
@@ -100,7 +101,7 @@ public:
     /**
      * @brief change la situation du joueur
     */
-    vector<Planete*> updateSituation();
+    void updateSituation();
 
     /**
      * @brief appelé chaque frame pour toute les opérations relatives
@@ -134,6 +135,8 @@ public:
      * @return Le tableau de planete dynamique
     */
     PlaneteDynamique& getPlaneteDynamique(int indice);
+
+    vector<Planete*> getPlaneteProche()const;
 
     /**
      * @return La hauteur de la fenêtre de jeu

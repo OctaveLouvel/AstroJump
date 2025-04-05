@@ -89,6 +89,8 @@ public:
      */
     const float* getPosition() const;
 
+    void updatePos(float deltatime);
+
     /**
      * @return Un tableau de deux réels qui représente la vitesse du joueur
      */

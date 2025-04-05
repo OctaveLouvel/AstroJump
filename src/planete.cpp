@@ -5,10 +5,14 @@ using namespace std;
 
 Planete::Planete(){}
 
-Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, Type t) {
+Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, Type t, float vitX, float vitY, float accX, float accY) {
     type = t;
     position[0] = posX;
     position[1] = posY;
+    vitesse[0] = vitX;
+    vitesse[1] = vitY;
+    acceleration[0] = accX;
+    acceleration[1] = accY;
     masse = mas;
     rayon = ray;
     rayonAttraction = rayAtt;
@@ -35,6 +39,16 @@ float Planete::getRayonAttraction() const{
 Type Planete::getType()const{
     return type;
 }
+
+void Planete::updatePos(float deltatime){
+
+    vitesse[0] = vitesse[0] + acceleration[0] * deltatime;
+    vitesse[1] = vitesse[1] + acceleration[1] * deltatime;
+
+    position[0] = position[0] + vitesse[0] * deltatime;
+    position[1] = position[1] + vitesse[1] * deltatime;
+}
+
 
 void Planete:: testRegression()
 {

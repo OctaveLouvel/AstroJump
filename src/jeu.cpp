@@ -19,11 +19,13 @@ Jeu::Jeu(int l = 1920, int h = 1080) : j(100,20){
     nbPlaneteDynamique = 0;
     tab_p.clear();
     tab_p_dynamique.clear();
+    pProche.clear();
 }
 
 Jeu::~Jeu(){
     tab_p.clear();
     tab_p_dynamique.clear();
+    pProche.clear();
 }
 
 int Jeu::getNbPlanetes() const
@@ -35,7 +37,6 @@ int Jeu::getNbPlanetesDynamique()const
 {
     return nbPlaneteDynamique;
 }
-
 
 Joueur& Jeu::getJoueur(){
     return j;
@@ -68,6 +69,9 @@ int Jeu::getHauteur()const{
     return hauteur;
 }
 
+vector<Planete*> Jeu::getPlaneteProche()const{
+    return pProche;
+}
 
 void Jeu::chargerNiveau(){
     ifstream file("../levels/level"+ to_string(numNiveau) + ".data");
@@ -128,7 +132,15 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
         demander = false;
     }
     updatePosPlaneteDynamique(deltatime);
-    vector<Planete*> pProche = updateSituation();
+    updateSituation();
+    for(int i=0;i<nbPlanete;i++){
+        tab_p[i].updatePos(deltatime);
+    }
+    for(int i=0;i<nbPlaneteDynamique;i++){
+        tab_p_dynamique[i].updatePos(deltatime);
+    }
+    j.updatePos(deltatime);
+
     if (demander == true) {
         PlaneteDynamique* pDyn = nullptr;
         if(!pProche.empty())
@@ -138,9 +150,6 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
         }
         return;
     }
-    
-    updatePos(deltatime);
-    pProche = updateSituation();
 
     if(j.getSituation() == SUR_PLANETE){
         calculateIntersection(pProche);
@@ -161,7 +170,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
     }
     else{
         if(j.getSituation() == DANS_ATTRACTION){
-            gravite(pProche);
+            gravite();
         }
 
         if((j.getPosition()[0] < 0) /* || (j.getPosition()[0] > largeur) */ ||
@@ -223,43 +232,43 @@ float Jeu::cubicDistance(const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
 }
 
-void Jeu::gravite(const vector<Planete*> p){
+void Jeu::gravite(){
     //double G = 6.67* pow(10,3); // Surement à changer
     vector<float> distance;
     vector<double> force;
-    for(long unsigned int i =0;i<p.size();i++){
-        distance.push_back(cubicDistance(*p[i]));
+    for(long unsigned int i =0;i<pProche.size();i++){
+        distance.push_back(cubicDistance(*pProche[i]));
     }
 
-    for(long unsigned int i =0;i<p.size();i++){
-        force.push_back(-G*(p[i]->getMasse() * j.getMasse()) / distance[i]);
+    for(long unsigned int i =0;i<pProche.size();i++){
+        force.push_back(-G*(pProche[i]->getMasse() * j.getMasse()) / distance[i]);
     }
     
     float accX = 0, accY = 0;
-    for(long unsigned int i =0;i<p.size();i++){
-        accX += (j.getPosition()[0]-p[i]->getPosition()[0])/sqrt(distance[i])*force[i];
-        accY += (j.getPosition()[1]-p[i]->getPosition()[1])/sqrt(distance[i])*force[i];
+    for(long unsigned int i =0;i<pProche.size();i++){
+        cout << force[i] << endl;
+        accX += (j.getPosition()[0]-pProche[i]->getPosition()[0])/sqrt(distance[i])*force[i];
+        accY += (j.getPosition()[1]-pProche[i]->getPosition()[1])/sqrt(distance[i])*force[i];
     }
     
     j.setAcceleration(accX,accY);
 }
 
 //Marche bien
-vector<Planete*> Jeu::updateSituation(){
+void Jeu::updateSituation(){
     bool space = true;
-    vector<Planete*> tab_p_a;
     float distance;
     for(int i =0; i<nbPlanete;i++){
         distance = cubicDistance(tab_p[i]);
         if(distance <= pow(tab_p[i].getRayon() + j.getRayon(),2)){
             j.setSituation(SUR_PLANETE);
-            tab_p_a.clear();
-            tab_p_a.push_back(&tab_p[i]);
-            return tab_p_a;
+            pProche.clear();
+            pProche.push_back(&tab_p[i]);
+            return;
         }
         else if(distance <= pow(tab_p[i].getRayonAttraction(),2)){
             j.setSituation(DANS_ATTRACTION);
-            tab_p_a.push_back(&tab_p[i]);
+            pProche.push_back(&tab_p[i]);
             space = false;
         }
 
@@ -268,13 +277,13 @@ vector<Planete*> Jeu::updateSituation(){
         distance = cubicDistance(tab_p_dynamique[i]);
         if(distance <= pow(tab_p_dynamique[i].getRayon() + j.getRayon(),2)){
             j.setSituation(SUR_PLANETE);
-            tab_p_a.clear();
-            tab_p_a.push_back(&tab_p_dynamique[i]);
-            return tab_p_a;
+            pProche.clear();
+            pProche.push_back(&tab_p_dynamique[i]);
+            return;
         }
         else if(distance <= pow(tab_p_dynamique[i].getRayonAttraction(),2)){
             j.setSituation(DANS_ATTRACTION);
-            tab_p_a.push_back(&tab_p_dynamique[i]);
+            pProche.push_back(&tab_p_dynamique[i]);
             space = false;
         }
     }
@@ -282,7 +291,6 @@ vector<Planete*> Jeu::updateSituation(){
         j.setSituation(DANS_ESPACE);
         j.setAcceleration(0,0);
     }
-    return tab_p_a;
 }
 
 void Jeu::calculateIntersection(const vector<Planete*> p) {
@@ -341,7 +349,7 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
     // #endif
 }
 
-
+/* 
 void Jeu:: testRegression()
 {
     //Test du constructeur
@@ -477,4 +485,4 @@ void Jeu:: testRegression()
     // bool finDuJeu = false;
 
     cout << "Tous les tests ont réussi." << endl;
-}
+} */

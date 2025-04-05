@@ -258,7 +258,7 @@ void AffichageSDL::draw(const bool demander){
 	float poseOxyX = (jeu.getLargeur()-500)/2;
 	float poseOxyY = jeu.getHauteur()-tBarreY*2;
 	SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
-	SDL_FRect oxygen = {poseOxyX-3, poseOxyY-3,tBarreX+2,tBarreY+6};
+	SDL_FRect oxygen = {poseOxyX-3, poseOxyY-3,tBarreX+6,tBarreY+6};
 	SDL_RenderFillRectF(renderer, &oxygen);
 	SDL_SetRenderDrawColor(renderer, 23, 104, 200, SDL_ALPHA_OPAQUE);
 	float niOxy = jeu.getJoueur().getOxygene().getTempsRestant().count();
@@ -286,19 +286,26 @@ void AffichageSDL::draw(const bool demander){
 			opacite = 3;
 			tempsImpu = 10;
 		}
-		anglePlanete = atan2(posY - jeu.getPlanete(0).getPosition()[1],posX - jeu.getPlanete(0).getPosition()[1]);
-		angleMouse = atan2(posY-mousY,posX-mousX);
-		angle = angleMouse - anglePlanete;
-		// if(angle>=M_PI){
-		// 	angle = M_PI;
-		// }else if(angle<=0){
-		// 	angle = 0;
-		// }
+		float posPX = jeu.getPlaneteProche()[0]->getPosition()[0];
+		float posPY = jeu.getPlaneteProche()[0]->getPosition()[1];
+		anglePlanete = atan2(posY-posPY, posX-posPX);
+		angleMouse = atan2(mousY-posY, mousX-posX);
 		
-		float norme = sqrt((mousX-posX)*(mousX-posX) + (mousY-posY)*(mousY-posY));
+		angle = angleMouse - anglePlanete;
+		
+		//Normaliser l'angle
+		if (angle > M_PI) angle -= 2 * M_PI;
+		if (angle < -M_PI) angle += 2 * M_PI;
+
+		if(angle>=M_PI_2){
+			angleMouse = M_PI_2 + anglePlanete;
+		}else if(angle<=-M_PI_2){
+			angleMouse = -M_PI_2 + anglePlanete;
+		}
+
 		SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
-		float X = 10*tempsImpu*(mousX-posX)/norme + posX;
-		float Y = 10*tempsImpu*(mousY-posY)/norme + posY;
+		float X = 10*tempsImpu*cos(angleMouse) + posX;
+		float Y = 10*tempsImpu*sin(angleMouse) + posY;
 		SDL_RenderDrawLine(renderer, posX, posY, X, Y);
 	}
 	
@@ -313,9 +320,9 @@ void AffichageSDL::draw(const bool demander){
 	"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
 	"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
 	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
-	"\nAnglePlanete: " + to_string(float(anglePlanete*M_1_PI)) + " PI" +
-	"\nAngleMouse: " + to_string(float(angleMouse*M_1_PI)) + " PI" +
-	"\nAngle: " + to_string(float(angle*M_1_PI)) + " PI" 
+	"\nAnglePlanete: " + to_string(int(anglePlanete*M_1_PI*180)).substr(0, 4) +
+	"\nAngleMouse: " + to_string(int(angleMouse*M_1_PI*180)).substr(0, 4) +
+	"\nAngle: " + to_string(int(angle*M_1_PI*180))
 	;
 	
 	string planeteDynText = "";

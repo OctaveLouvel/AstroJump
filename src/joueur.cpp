@@ -95,6 +95,19 @@ Oxygene& Joueur:: getOxygene(){
     return oxygene;
 }
 
+
+void Joueur::updatePos(float deltatime){
+    posDyn[0] = 0;
+    posDyn[1] = 0;
+
+    vitesse[0] = vitesse[0] + acceleration[0] * deltatime;
+    vitesse[1] = vitesse[1] + acceleration[1] * deltatime;
+
+    position[0] = position[0] + vitesse[0] * deltatime;
+    position[1] = position[1] + vitesse[1] * deltatime;
+}
+
+
 void Joueur:: testRegression()
 {
     cout<<"creation du joueur"<<endl;
