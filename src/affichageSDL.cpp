@@ -319,11 +319,18 @@ void AffichageSDL::draw(const bool demander){
 	"Niveau: " + to_string(jeu.getNumNiveau()) +
 	"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
 	"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
-	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
-	"\nAnglePlanete: " + to_string(int(anglePlanete*M_1_PI*180)).substr(0, 4) +
-	"\nAngleMouse: " + to_string(int(angleMouse*M_1_PI*180)).substr(0, 4) +
-	"\nAngle: " + to_string(int(angle*M_1_PI*180))
+	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]))
 	;
+	
+	string angleText = "";
+	if(demander){
+		angleText = 
+		"\nAnglePlanete: " + to_string(int(anglePlanete*M_1_PI*180)).substr(0, 4) +
+		"\nAngleMouse: " + to_string(int(angleMouse*M_1_PI*180)).substr(0, 4) +
+		"\nAngle: " + to_string(int(angle*M_1_PI*180))
+		;
+	}
+	
 	
 	string planeteDynText = "";
 	if (jeu.getNbPlanetesDynamique() > 0) {
@@ -344,7 +351,7 @@ void AffichageSDL::draw(const bool demander){
 	//     // Create new texture here
 	// }
 	
-	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + planeteDynText).c_str() ,color,0);
+	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + angleText + planeteDynText).c_str() ,color,0);
 	if (surface != nullptr) {
 		dest.x = 0;
 		dest.y = 0;

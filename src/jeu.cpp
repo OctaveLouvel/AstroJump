@@ -132,7 +132,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
         demander = false;
     }
     updatePosPlaneteDynamique(deltatime);
-    updateSituation();
+    
     for(int i=0;i<nbPlanete;i++){
         tab_p[i].updatePos(deltatime);
     }
@@ -140,6 +140,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
         tab_p_dynamique[i].updatePos(deltatime);
     }
     j.updatePos(deltatime);
+    updateSituation();
 
     if (demander == true) {
         PlaneteDynamique* pDyn = nullptr;
@@ -246,7 +247,6 @@ void Jeu::gravite(){
     
     float accX = 0, accY = 0;
     for(long unsigned int i =0;i<pProche.size();i++){
-        cout << force[i] << endl;
         accX += (j.getPosition()[0]-pProche[i]->getPosition()[0])/sqrt(distance[i])*force[i];
         accY += (j.getPosition()[1]-pProche[i]->getPosition()[1])/sqrt(distance[i])*force[i];
     }
@@ -258,6 +258,7 @@ void Jeu::gravite(){
 void Jeu::updateSituation(){
     bool space = true;
     float distance;
+    pProche.clear();
     for(int i =0; i<nbPlanete;i++){
         distance = cubicDistance(tab_p[i]);
         if(distance <= pow(tab_p[i].getRayon() + j.getRayon(),2)){
