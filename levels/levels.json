@@ -1,7 +1,7 @@
 {
   "Niveaux": [
     {
-      "ID": 1,
+      "ID": 0,
       "planetes": [
         {"x":500,"y":500,"masse":100,"rayon":100,"rayonAttraction":400,"type":0},
         {"x":1500,"y":500,"masse":100,"rayon":100,"rayonAttraction":400,"type":3}
@@ -10,7 +10,7 @@
     },
 
     {
-      "ID": 2,
+      "ID": 1,
       "planetes": [
         { "x": 250, "y": 504, "masse": 50, "rayon": 50, "rayonAttraction": 300, "type": 0 },
         { "x": 1750, "y": 504, "masse": 100, "rayon": 100, "rayonAttraction": 300, "type": 3 },
@@ -20,7 +20,7 @@
     },
 
     {
-      "ID": 3,
+      "ID": 2,
       "planetes": [
         { "x": 1600, "y": 540, "masse": 50, "rayon": 50, "rayonAttraction": 200, "type": 3 },
         { "x": 600, "y": 540, "masse": 400, "rayon": 400, "rayonAttraction": 2000, "type": 0 }
@@ -29,19 +29,19 @@
     },
 
     {
-      "ID": 4,
+      "ID": 3,
       "planetes": [
         {"x":250,"y":504,"masse":50,"rayon":50,"rayonAttraction":300,"type":0},
         {"x":1750,"y":504,"masse":100,"rayon":100,"rayonAttraction":300,"type":3}
       ],
       "planetesDynamiques": [
-        {"x":950,"y":504,"masse":150,"rayon":150,"rayonAttraction":500,"type":1,"depX":950,"depY":700,"arrX":800,"arrY":200,"vitesse":20}
+        {"x":950,"y":504,"masse":150,"rayon":150,"rayonAttraction":500,"type":0,"depX":950,"depY":700,"arrX":800,"arrY":200,"vitesse":20}
       ],
       "joueur": {"x":400,"y":504,"masse":20,"rayon":10,"oxygene":100}
     },
 
     {
-      "ID": 5,
+      "ID": 4,
       "planetes": [
         { "x": 300, "y": 540, "masse": 50, "rayon": 50, "rayonAttraction": 300, "type": 0 },
         { "x": 960, "y": 270, "masse": 200, "rayon": 50, "rayonAttraction": 400, "type": 1 },
@@ -52,7 +52,7 @@
     },
 
     {
-      "ID": 6,
+      "ID": 5,
       "planetes": [
         { "x": 250, "y": 250, "masse": 50, "rayon": 50, "rayonAttraction": 300, "type": 0 },
         { "x": 1750, "y": 250, "masse": 50, "rayon": 50, "rayonAttraction": 300, "type": 0 },
@@ -69,7 +69,7 @@
     },
 
     {
-      "ID": 7,
+      "ID": 6,
       "planetes": [
         { "x": 500, "y": 500, "masse": 100, "rayon": 100, "rayonAttraction": 400, "type": 0 },
         { "x": 800, "y": 30, "masse": 200, "rayon": 150, "rayonAttraction": 500, "type": 1 },
