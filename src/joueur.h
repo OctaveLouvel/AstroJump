@@ -1,6 +1,8 @@
 #ifndef JOUEUR_H
 #define JOUEUR_H
 #include "oxygene.h"
+#include <vector>
+#include "planete.h"
 
 enum OuEstJoueur{
     SUR_PLANETE,
@@ -34,6 +36,8 @@ private:
     float rayon;
     Oxygene oxygene;
     OuEstJoueur situation;
+    vector<Planete*> pProche;
+
     //Oxygene moduleOxygene
 
 public:
@@ -85,6 +89,14 @@ public:
     void setPosDyn(float posX, float posY);
 
     /**
+     * @brief Rempli le tableau de planete proche
+     * @param p : tableau de planete proche
+     */
+    void setPlaneteProche(Planete& p);
+
+    void clearPlaneteProche();
+
+    /**
      * @return Un tableau de deux réels qui représente la position du joueur
      */
     const float* getPosition() const;
@@ -127,6 +139,8 @@ public:
      * @brief Permet de récuperer l'oxygene du joueur
      */
     Oxygene& getOxygene();
+
+    vector<Planete*> getPlaneteProche()const;
 
     /**
      * @brief Fonction de test de régression de la classe Joueur

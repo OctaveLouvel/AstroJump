@@ -26,7 +26,7 @@ private:
     int numNiveau;
     vector<Planete> tab_p;
     vector<PlaneteDynamique> tab_p_dynamique;
-    vector<Planete*> pProche;
+    //vector<Planete*> pProche;
     clock_t timer; // Timer pour avoir 1/2/3 étoiles 
     
 public:
@@ -136,7 +136,7 @@ public:
     */
     PlaneteDynamique& getPlaneteDynamique(int indice);
 
-    vector<Planete*> getPlaneteProche()const;
+    //vector<Planete*> getPlaneteProche()const;
 
     /**
      * @return La hauteur de la fenêtre de jeu

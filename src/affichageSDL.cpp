@@ -286,8 +286,8 @@ void AffichageSDL::draw(const bool demander){
 			opacite = 3;
 			tempsImpu = 10;
 		}
-		float posPX = jeu.getPlaneteProche()[0]->getPosition()[0];
-		float posPY = jeu.getPlaneteProche()[0]->getPosition()[1];
+		float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0];
+		float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1];
 		anglePlanete = atan2(posY-posPY, posX-posPX);
 		angleMouse = atan2(mousY-posY, mousX-posX);
 		

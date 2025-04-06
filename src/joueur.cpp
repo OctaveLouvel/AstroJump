@@ -15,6 +15,7 @@ Joueur:: Joueur(float mas, float ray){
     lastPosition[0]=0;
     lastPosition[1]=0;
     orientation=0;
+    pProche.clear();
 
     assert(mas>0);
     masse=mas;
@@ -22,7 +23,9 @@ Joueur:: Joueur(float mas, float ray){
     rayon=ray;
 }
 
-Joueur::~Joueur(){}
+Joueur::~Joueur(){
+    pProche.clear();
+}
 
 
 void Joueur:: setPosition(float posX, float posY){
@@ -59,6 +62,11 @@ void Joueur:: setPosDyn(float posX, float posY){
     posDyn[1]=posY;
 }
 
+void Joueur::setPlaneteProche(Planete& p){
+    pProche.push_back(&p);
+}
+
+
 const float* Joueur:: getPosition()const{
     return position;
 }
@@ -93,6 +101,14 @@ const float* Joueur:: getPosDyn()const{
 
 Oxygene& Joueur:: getOxygene(){
     return oxygene;
+}
+
+vector<Planete*> Joueur::getPlaneteProche()const{
+    return pProche;
+}
+
+void Joueur::clearPlaneteProche(){
+    pProche.clear();
 }
 
 
