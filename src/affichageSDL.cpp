@@ -49,7 +49,7 @@ void AffichageSDL::boucle(){
 	bool demander = false;
 	tempImpu = 0;
 	
-	jeu.setNumNiveau(1);
+	jeu.setNumNiveau(0);
 	
 	
 	while(!cancel){
@@ -64,7 +64,6 @@ void AffichageSDL::boucle(){
 		}
 		deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter)/ (float)SDL_GetPerformanceFrequency();
 		deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter)/ (float)SDL_GetPerformanceFrequency();
-		//SDL_Delay(10);
 	}
 }
 
@@ -311,6 +310,13 @@ void AffichageSDL::draw(const bool demander){
 	
 	//Debug panel
 	#ifdef DEBUG
+	drawDebugPanel(demander,angle,angleMouse,anglePlanete);
+	#endif
+	
+	SDL_RenderPresent(renderer);
+}
+
+void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const float angleMouse,const float anglePlanete){
 	SDL_Color color = {255,255,255};
 	
 	SDL_Rect dest;
@@ -367,9 +373,6 @@ void AffichageSDL::draw(const bool demander){
 			SDL_RenderCopy(renderer, text, NULL, &dest);
 		}
 	}
-	#endif
-	
-	SDL_RenderPresent(renderer);
 }
 
 void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein){

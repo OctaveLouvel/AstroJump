@@ -80,7 +80,7 @@ void AffichageTxt::boucle(){
     //jeu.chargerNiveau(niveau);
 
     //int niveau = choixNiveau();
-    jeu.setNumNiveau(1);
+    jeu.setNumNiveau(0);
     initFichierLog();
 
     cout<< "test"<<endl;
@@ -88,7 +88,7 @@ void AffichageTxt::boucle(){
 
     while(!finDuJeu){
         float angle, intensite;
-        jeu.update(demander, finDuJeu);
+        jeu.update(demander, finDuJeu, 10.f);
         afficherConsole();
         boucleFichierLog();
 

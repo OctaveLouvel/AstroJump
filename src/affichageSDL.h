@@ -34,6 +34,7 @@ public:
     void boucle();
     void draw(const bool demander);
     void getEvent(bool& demander,bool& cancel);
+    void drawDebugPanel(const bool demander,const float angle,const float angleMouse,const float anglePlanete);
     void drawCircle(float rayon, const float posX, const float posY, bool plein);
 };
 

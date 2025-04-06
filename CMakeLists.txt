@@ -1,8 +1,18 @@
-cmake_minimum_required(VERSION 3.25)
+cmake_minimum_required(VERSION 3.5)
 project(Project-S)
 
 find_package(SDL2 REQUIRED)
 find_package(SDL2_ttf REQUIRED)
+
+include(FetchContent)
+
+FetchContent_Declare(
+  json
+  GIT_REPOSITORY https://github.com/nlohmann/json.git
+  GIT_TAG v3.11.2 # ou la version que tu veux
+)
+
+FetchContent_MakeAvailable(json)
 
 include_directories(${SDL_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS})
 
@@ -14,7 +24,9 @@ set(SRCS_SDL ./src/affichageSDL.cpp ./src/mainSdl.cpp ./src/jeu.cpp ./src/joueur
 add_executable(debug_txt ${SRCS_TXT})
 add_executable(debug_sdl ${SRCS_SDL})
 
-target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf)
+target_link_libraries(debug_txt nlohmann_json::nlohmann_json)
+
+target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf nlohmann_json::nlohmann_json)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_definitions(-DDEBUG)
