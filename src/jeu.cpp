@@ -1,6 +1,7 @@
 #include <iostream>
 #include <assert.h>
-#include <assert.h>
+#include <nlohmann/json.hpp>
+using json = nlohmann::json;
 using namespace std;
 
 // Gravitational constant
@@ -12,7 +13,7 @@ const double G = 10e2;
 
 
 Jeu::Jeu(int l = 1920, int h = 1080) : j(100,20){
-    numNiveau = 1;
+    numNiveau = 0;
     largeur = l;
     hauteur = h;
     nbPlanete = 0;
@@ -57,7 +58,7 @@ int Jeu::getNumNiveau() const{
 }
 
 void Jeu::setNumNiveau(int num){
-    numNiveau = ((num-1) % 6)+1;
+    numNiveau = num % 6;
     chargerNiveau();
 }
 
@@ -74,13 +75,55 @@ int Jeu::getHauteur()const{
 // }
 
 void Jeu::chargerNiveau(){
+    string path = "../levels/levels.json";
+    ifstream file(path);
+    if(!file.is_open()){
+        cerr << "Unable to open level file: " << path << endl;
+        return;
+    }
+    
+    json data;
+    file >> data;
+    const auto& leveldata = data["Niveaux"][numNiveau];
+
+    //planetes
+    tab_p.clear();
+    tab_p_dynamique.clear();
+
+    for(const auto& p : leveldata["planetes"]){
+        Planete plan(p["x"],p["y"],p["masse"],p["rayon"],p["rayonAttraction"],p["type"]);
+        
+        tab_p.push_back(plan);
+    }
+    nbPlanete= tab_p.size();
+    
+    if(leveldata.contains("planetesDynamiques")){
+        for (const auto& p : leveldata["planetesDynamiques"]) {
+            PlaneteDynamique pdyn(
+                p["depX"], p["depY"], p["arrX"], p["arrY"], p["vitesse"],
+                p["x"], p["y"], p["masse"], p["rayon"], p["rayonAttraction"], p["type"]
+            );
+            tab_p_dynamique.push_back(pdyn);
+        }
+    }
+    nbPlaneteDynamique = tab_p_dynamique.size();
+
+
+    auto jdata = leveldata["joueur"];
+    j.setPosition(jdata["x"],jdata["y"]);
+    j.getOxygene().start(jdata["oxygene"]); 
+
+    j.setVitesse(0,0);
+    j.setAcceleration(0,0);
+
+
+    /* 
     ifstream file("../levels/level"+ to_string(numNiveau) + ".data");
     if(!file.is_open()){
         cerr << "Unable to open level file: " <<  "../levels/level" + to_string(numNiveau) + ".data" << endl;
         return;
     }
-    
-    //planetes
+
     tab_p.clear();
     tab_p_dynamique.clear();
 
@@ -111,7 +154,7 @@ void Jeu::chargerNiveau(){
     j.setPosition(posX,posY);
     j.getOxygene().start(nOxy);
     j.setVitesse(0,0);
-    j.setAcceleration(0,0);
+    j.setAcceleration(0,0); */
 }
 
 void Jeu::playerPosDyn(float deltatime, PlaneteDynamique* p){

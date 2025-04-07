@@ -5,8 +5,8 @@ using namespace std;
 
 Planete::Planete(){}
 
-Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, Type t, float vitX, float vitY, float accX, float accY) {
-    type = t;
+Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, int t, float vitX, float vitY, float accX, float accY) {
+    type = static_cast<Type>(t);
     position[0] = posX;
     position[1] = posY;
     vitesse[0] = vitX;

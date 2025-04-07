@@ -49,7 +49,7 @@ class Planete {
     * @param dynamique : si la planete est dynamique ou non
     */
     Planete (float positionX,float positionY, float masse, float rayon, float rayonAttraction, 
-        Type type = NORMALE,float vitesseX = 0.f, float vitesseY = 0.f, float accelerationX = 0.f, float accelerationY = 0.f );
+        int type = 0,float vitesseX = 0.f, float vitesseY = 0.f, float accelerationX = 0.f, float accelerationY = 0.f );
 
     /**
      * @brief Destructeur de la classe Planete
