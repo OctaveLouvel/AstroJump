@@ -140,7 +140,13 @@ public:
      */
     Oxygene& getOxygene();
 
+    /**
+     * @brief Permet de récuperer le tableau de planete proche du joueur
+     * @return Un tableau de planete
+     */
     vector<Planete*> getPlaneteProche()const;
+
+    void JetPack(float intensite);
 
     /**
      * @brief Fonction de test de régression de la classe Joueur

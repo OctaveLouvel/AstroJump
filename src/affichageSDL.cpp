@@ -80,7 +80,8 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			cancel = true;
 			break;
 			case SDL_MOUSEBUTTONDOWN:
-			if(demander){
+			// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
+			if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
 				if(tempImpu == 0){
 					debutImpu = chrono::steady_clock::now();
 					tempImpu = 1;
@@ -88,7 +89,8 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			}
 			break;
 			case SDL_MOUSEBUTTONUP:
-			if(demander){
+			// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
+			if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
 				if(tempImpu !=0){
 					tempImpu = chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
 				}
@@ -105,6 +107,10 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				}
 				angle = atan2(posY-mousY,posX-mousX);
 				jeu.impulsion(angle,fImpu);
+				// Si le joueur est dans l'espace, son impulsion lui fait perdre de l'oxygene
+				if (jeu.getJoueur().getSituation() == DANS_ESPACE){
+					jeu.getJoueur().JetPack(fImpu);
+				}
 				tempImpu = 0;
 				demander = false;
 			}
@@ -162,7 +168,7 @@ void AffichageSDL::draw(const bool demander){
 	int h;
 	SDL_GetWindowSize(window, &w, &h);
 	
-	//Position relative
+	//Position relative du joueur
 	float posX, posY;
 	posX = jeu.getJoueur().getPosition()[0]/jeu.getLargeur() * w;
 	posY = jeu.getJoueur().getPosition()[1]/jeu.getHauteur() * h;
@@ -270,7 +276,7 @@ void AffichageSDL::draw(const bool demander){
 	float anglePlanete = 0;
 	float angleMouse = 0;
 	float angle = 0;
-	if(demander){
+	if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
 		float tempsImpu = 0;
 		int mousX, mousY, opacite;
 		SDL_GetMouseState(&mousX,&mousY);
@@ -286,11 +292,17 @@ void AffichageSDL::draw(const bool demander){
 			opacite = 3;
 			tempsImpu = 10;
 		}
+		//Si le joueur est sur une planete, on prend en compte l'angle de la planete
+		if(demander){
 		float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0];
 		float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1];
 		anglePlanete = atan2(posY-posPY, posX-posPX);
+		//Si le joueur est dans l'espace, on prend juste en compte l'angle entre le joueur et la souris
+		}else{
+			anglePlanete = 0;
+		}
+
 		angleMouse = atan2(mousY-posY, mousX-posX);
-		
 		angle = angleMouse - anglePlanete;
 		
 		//Normaliser l'angle
@@ -302,6 +314,7 @@ void AffichageSDL::draw(const bool demander){
 		}else if(angle<=-M_PI_2){
 			angleMouse = -M_PI_2 + anglePlanete;
 		}
+	
 
 		SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
 		float X = 10*tempsImpu*cos(angleMouse) + posX;

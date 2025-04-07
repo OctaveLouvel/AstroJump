@@ -169,10 +169,13 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
             break;
         }
     }
-    else{
-        if(j.getSituation() == DANS_ATTRACTION){
+    else if(j.getSituation() == DANS_ATTRACTION){
             gravite();
-        }
+    }
+    else if(j.getSituation() == DANS_ESPACE){
+            
+    }
+    
 
         if((j.getPosition()[0] < 0) /* || (j.getPosition()[0] > largeur) */ ||
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
@@ -182,7 +185,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
             
         j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
     }
-}
+
 
 void Jeu::updatePos(float deltatime){
     j.setPosDyn(0,0);
