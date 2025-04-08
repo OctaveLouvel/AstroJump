@@ -3,6 +3,7 @@ project(Project-S)
 
 find_package(SDL2 REQUIRED)
 find_package(SDL2_ttf REQUIRED)
+find_package(SDL2_image REQUIRED)
 
 include(FetchContent)
 
@@ -14,7 +15,7 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(json)
 
-include_directories(${SDL_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS})
+include_directories(${SDL_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_IMG_INCLUDE_DIRS})
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../bin)
 set(SRCS_TXT ./src/affichageTxt.cpp ./src/mainTxt.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp)
@@ -26,7 +27,7 @@ add_executable(debug_sdl ${SRCS_SDL})
 
 target_link_libraries(debug_txt nlohmann_json::nlohmann_json)
 
-target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf nlohmann_json::nlohmann_json)
+target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image nlohmann_json::nlohmann_json)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_definitions(-DDEBUG)

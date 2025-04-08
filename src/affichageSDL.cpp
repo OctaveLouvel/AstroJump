@@ -1,7 +1,9 @@
 #include "affichageSDL.h"
 #include <iostream>
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL) {
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), texPlanete(NULL) {
 	if (SDL_Init(SDL_INIT_VIDEO) < 0){
 		cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
 		SDL_Quit();
@@ -30,7 +32,11 @@ AffichageSDL::~AffichageSDL(){
 	if(text) {
 		SDL_DestroyTexture(text);
 	}
+	if(texPlanete){
+		SDL_DestroyTexture(texPlanete);
+	}
 	text = NULL;
+	texPlanete = NULL;
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 	//Ferme sdl
@@ -38,6 +44,43 @@ AffichageSDL::~AffichageSDL(){
 	SDL_Quit();
 }
 
+SDL_Texture* AffichageSDL:: LoadTexture(const char* file, SDL_Renderer* ren) {
+    SDL_Surface* temp = IMG_Load(file);
+    if (!temp) {
+        SDL_Log("Erreur de chargement image: %s", IMG_GetError());
+        return nullptr;
+    }
+    SDL_Texture* tex = SDL_CreateTextureFromSurface(ren, temp);
+    SDL_FreeSurface(temp);
+    return tex;
+}
+
+void AffichageSDL::loadSprites() {
+
+	//chargement des planètes "normales"
+	texPlanete = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	if (!texPlanete) {
+		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
+	}
+
+	//chargement des planètes "fin"
+	texPlaneteFin = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	if (!texPlaneteFin) {
+		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
+	}
+
+	//chargement des étoiles
+	texPlaneteEtoile = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	if (!texPlaneteEtoile) {
+		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
+	}
+
+	//chargement du joueur
+	texJoueur = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	if (!texJoueur) {
+		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
+	}
+}
 
 void AffichageSDL::boucle(){
 	float fps = 75;
@@ -50,7 +93,7 @@ void AffichageSDL::boucle(){
 	tempImpu = 0;
 	
 	jeu.setNumNiveau(0);
-	
+	loadSprites();
 	
 	while(!cancel){
 		getEvent(demander, cancel);
@@ -115,30 +158,6 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			}
 			case SDL_KEYDOWN: 
 			switch (event.key.keysym.scancode){
-				case SDL_SCANCODE_RIGHT:
-				if(demander){
-					jeu.getJoueur().impulsion(M_PI,1);
-					demander = false;
-				}
-				break;
-				case SDL_SCANCODE_UP:
-				if(demander){
-					jeu.getJoueur().impulsion(M_PI_2,1);
-					demander = false;
-				}
-				break;
-				case SDL_SCANCODE_LEFT:
-				if(demander){
-					jeu.getJoueur().impulsion(0,1);
-					demander = false;
-				}
-				break;
-				case SDL_SCANCODE_DOWN:
-				if(demander){
-					jeu.getJoueur().impulsion(M_PI_2*3,1);
-					demander = false;
-				}
-				break;
 				case SDL_SCANCODE_R:
 				jeu.setNumNiveau(jeu.getNumNiveau());
 				demander = false;
@@ -156,7 +175,6 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				break;
 			}
 		}
-		
 	}
 }
 
@@ -188,8 +206,13 @@ void AffichageSDL::draw(const bool demander){
 	}
 	
 	//Pour le rendu du joueur
-	SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
-	drawCircle(rJ,posX, posY, false);
+	SDL_Texture* currentTex = texJoueur;
+	if (currentTex) {
+		SDL_Rect dst = { int(posX - rJ), int(posY - rJ), int(rJ * 2), int(rJ * 2) };
+    	SDL_RenderCopy(renderer, texJoueur, NULL, &dst);
+	}
+	// SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
+	// drawCircle(rJ,posX, posY, false);
 	
 	//Direction fleche acceleration
 	SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
@@ -200,7 +223,9 @@ void AffichageSDL::draw(const bool demander){
 	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0]/5.f, posY + jeu.getJoueur().getVitesse()[1]/5.f);
 	
 	//Pour le rendu des planetes    
-	for(int i = 0; i<jeu.getNbPlanetes();i++){
+	for(int i = 0; i<jeu.getNbPlanetes();i++)
+	{
+		//Pour redimensionner les planetes selon la taille de la fenetre
 		float posPX = (jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w ) + decalX;
 		float posPY = (jeu.getPlanete(i).getPosition()[1]/jeu.getHauteur() * h ) + decalY;
 		float rP = jeu.getPlanete(i).getRayon() /jeu.getHauteur() *h;
@@ -209,33 +234,49 @@ void AffichageSDL::draw(const bool demander){
 			rP = jeu.getPlanete(i).getRayon() /jeu.getLargeur() *w;
 			rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getLargeur() *w;
 		}
-		
-		//Differente couleur selon le type
-		switch (jeu.getPlanete(i).getType())
-		{
+
+		//Affichage avec texture
+		switch (jeu.getPlanete(i).getType()) {
 			case ETOILE:
-			SDL_SetRenderDrawColor(renderer,255, 0, 0,SDL_ALPHA_OPAQUE);
-			break;
+				currentTex = texPlaneteEtoile;
+				break;
 			case FIN:
-			SDL_SetRenderDrawColor(renderer,0, 255, 0,SDL_ALPHA_OPAQUE);
-			break;
+				currentTex = texPlaneteFin;
+				break;
 			default:
-			SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
-			SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-			break;
+				currentTex = texPlanete;
+				break;
 		}
-		
-		drawCircle(rP,posPX,posPY, false);
-		
-		SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
-		drawCircle(rAP,posPX,posPY, false);
-		
-		drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0]+decalX,jeu.getPlanete(i).getPosition()[1]+decalY, false);
+
+		if (currentTex) {
+			SDL_Rect dst = { int(posPX - rP), int(posPY - rP), int(rP * 2), int(rP * 2) };
+			SDL_RenderCopy(renderer, currentTex, NULL, &dst);
+		}
 	}
-	
-	//Pour le rendu des planetes dynamiques
-	for(int i = 0; i<jeu.getNbPlanetesDynamique();i++){
+	//Affichage avec SDL sans texture
+		// switch (jeu.getPlanete(i).getType())
+		// {
+		// 	case ETOILE:
+		// 	SDL_SetRenderDrawColor(renderer,255, 0, 0,SDL_ALPHA_OPAQUE);
+		// 	break;
+		// 	case FIN:
+		// 	SDL_SetRenderDrawColor(renderer,0, 255, 0,SDL_ALPHA_OPAQUE);
+		// 	break;
+		// 	default:
+		// 	SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
+		// 	SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
+		// 	break;
+		// }
 		
+	// 	drawCircle(rP,posPX,posPY, false);
+	// 	SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
+	// 	drawCircle(rAP,posPX,posPY, false);	
+	// 	drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0]+decalX,jeu.getPlanete(i).getPosition()[1]+decalY, false);
+
+
+	//Pour le rendu des planetes dynamiques
+	for(int i = 0; i<jeu.getNbPlanetesDynamique();i++)
+	{
 		//Differente couleur selon le type
 		switch (jeu.getPlaneteDynamique(i).getType())
 		{
