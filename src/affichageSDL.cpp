@@ -29,12 +29,12 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920
 AffichageSDL::~AffichageSDL(){
 	//Detruit tout
 	TTF_CloseFont(font);
-	if(text) {
-		SDL_DestroyTexture(text);
-	}
-	if(texPlanete){
-		SDL_DestroyTexture(texPlanete);
-	}
+	if(text) {SDL_DestroyTexture(text);}
+	if(texPlanete) SDL_DestroyTexture(texPlanete);
+	if(texJoueur) SDL_DestroyTexture(texPlanete);
+	if(texPlaneteEtoile) SDL_DestroyTexture(texPlanete);
+	if(texPlaneteFin) SDL_DestroyTexture(texPlanete);
+	
 	text = NULL;
 	texPlanete = NULL;
 	SDL_DestroyRenderer(renderer);
@@ -58,25 +58,30 @@ SDL_Texture* AffichageSDL:: LoadTexture(const char* file, SDL_Renderer* ren) {
 void AffichageSDL::loadSprites() {
 
 	//chargement des planètes "normales"
-	texPlanete = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texPlanete = LoadTexture("../sprites/Bleu.png", renderer);
+	if (!texPlanete) {
+		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
+	}
+
+	texAtrPanete = LoadTexture("../sprites/Attraction.png", renderer);
 	if (!texPlanete) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 
 	//chargement des planètes "fin"
-	texPlaneteFin = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texPlaneteFin = LoadTexture("../sprites/Vert.png", renderer);
 	if (!texPlaneteFin) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 
 	//chargement des étoiles
-	texPlaneteEtoile = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texPlaneteEtoile = LoadTexture("../sprites/Rouge.png", renderer);
 	if (!texPlaneteEtoile) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 
 	//chargement du joueur
-	texJoueur = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texJoueur = LoadTexture("../sprites/Bleu.png", renderer);
 	if (!texJoueur) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
@@ -246,6 +251,12 @@ void AffichageSDL::draw(const bool demander){
 			rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getLargeur() *w;
 		}
 
+		currentTex = texAtrPanete;
+		if (currentTex) {
+			SDL_Rect dst = { int(posPX - rAP), int(posPY - rAP), int(rAP * 2), int(rAP * 2) };
+			SDL_RenderCopy(renderer, currentTex, NULL, &dst);
+		}
+
 		//Affichage avec texture
 		switch (jeu.getPlanete(i).getType()) {
 			case ETOILE:
@@ -258,11 +269,11 @@ void AffichageSDL::draw(const bool demander){
 				currentTex = texPlanete;
 				break;
 		}
-
 		if (currentTex) {
 			SDL_Rect dst = { int(posPX - rP), int(posPY - rP), int(rP * 2), int(rP * 2) };
 			SDL_RenderCopy(renderer, currentTex, NULL, &dst);
 		}
+		
 	}
 	//Affichage avec SDL sans texture
 		// switch (jeu.getPlanete(i).getType())

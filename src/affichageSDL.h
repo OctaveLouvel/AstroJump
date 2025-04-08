@@ -20,6 +20,7 @@ private:
     SDL_Texture* texPlaneteEtoile;
     SDL_Texture* texPlaneteFin;
     SDL_Texture* texJoueur;
+    SDL_Texture* texAtrPanete;
 
 public:
 
