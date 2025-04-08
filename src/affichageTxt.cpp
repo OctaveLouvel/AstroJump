@@ -13,7 +13,7 @@ AffichageTxt:: AffichageTxt(int hauteur, int largeur) : jeu(hauteur,largeur){
 
 unsigned int AffichageTxt::choixNiveau(){
     unsigned int niveau;
-    cout<<"Choisir niveau : (1 <-> 1)"<<endl;
+    cout<<"Choisir niveau : (1 <-> 6)"<<endl;
     cin>>niveau;
     return niveau;
 }
@@ -80,7 +80,7 @@ void AffichageTxt::boucle(){
     //jeu.chargerNiveau(niveau);
 
     //int niveau = choixNiveau();
-    jeu.setNumNiveau(0);
+    jeu.setNumNiveau(niveau);
     initFichierLog();
 
     cout<< "test"<<endl;
@@ -100,7 +100,7 @@ void AffichageTxt::boucle(){
             getEvent(angle, intensite, finDuJeu);
             //inversé à cause de SDL
             angle *= -(M_PI / 180);
-            jeu.impulsion(angle, intensite);
+            jeu.getJoueur().impulsion(angle, intensite);
         }
         
         this_thread::sleep_for(chrono::milliseconds(10));
