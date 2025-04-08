@@ -16,6 +16,11 @@ private:
     SDL_Texture* text;
     chrono::time_point<chrono::steady_clock> debutImpu;
     float tempImpu;
+    SDL_Texture* texPlanete;
+    SDL_Texture* texPlaneteEtoile;
+    SDL_Texture* texPlaneteFin;
+    SDL_Texture* texJoueur;
+
 public:
 
     /**
@@ -30,6 +35,9 @@ public:
      * @brief Destructeur de la classe AffichageSDL
      */
     ~AffichageSDL();
+
+    SDL_Texture* LoadTexture(const char* file, SDL_Renderer* ren);
+    void loadSprites();
 
     void boucle();
     void draw(const bool demander);
