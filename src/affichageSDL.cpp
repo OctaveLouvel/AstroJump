@@ -3,7 +3,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), texPlanete(NULL) {
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), texPlanetes(NULL), texJoueur(NULL) {
 	if (SDL_Init(SDL_INIT_VIDEO) < 0){
 		cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
 		SDL_Quit();
@@ -30,13 +30,12 @@ AffichageSDL::~AffichageSDL(){
 	//Detruit tout
 	TTF_CloseFont(font);
 	if(text) {SDL_DestroyTexture(text);}
-	if(texPlanete) SDL_DestroyTexture(texPlanete);
-	if(texJoueur) SDL_DestroyTexture(texPlanete);
-	if(texPlaneteEtoile) SDL_DestroyTexture(texPlanete);
-	if(texPlaneteFin) SDL_DestroyTexture(texPlanete);
+	if(texJoueur) SDL_DestroyTexture(texJoueur);
+	if(texPlanetes) SDL_DestroyTexture(texPlanetes);
 	
 	text = NULL;
-	texPlanete = NULL;
+	texPlanetes = NULL;
+	texJoueur = NULL;
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 	//Ferme sdl
@@ -58,33 +57,20 @@ SDL_Texture* AffichageSDL:: LoadTexture(const char* file, SDL_Renderer* ren) {
 void AffichageSDL::loadSprites() {
 
 	//chargement des planètes "normales"
-	texPlanete = LoadTexture("../sprites/Bleu.png", renderer);
-	if (!texPlanete) {
+	texPlanetes = LoadTexture("../sprites/Planetes.png", renderer);
+	if (!texPlanetes) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
-
-	texAtrPanete = LoadTexture("../sprites/Attraction.png", renderer);
-	if (!texPlanete) {
-		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
-	}
-
-	//chargement des planètes "fin"
-	texPlaneteFin = LoadTexture("../sprites/Vert.png", renderer);
-	if (!texPlaneteFin) {
-		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
-	}
-
-	//chargement des étoiles
-	texPlaneteEtoile = LoadTexture("../sprites/Rouge.png", renderer);
-	if (!texPlaneteEtoile) {
-		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
-	}
-
+	recAttraction = {224,0,96,96};
+	recPlaneteFin = {112+(16+96)*2,0,96,96};
+	recPlaneteEtoile = {112,0,96,96};
+	recPlaneteNormale = {0,0,96,96};
 	//chargement du joueur
-	texJoueur = LoadTexture("../sprites/Bleu.png", renderer);
+	texJoueur = LoadTexture("../sprites/Astronaute.png", renderer);
 	if (!texJoueur) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
+	recJoueur = {0,0,23*4,32*4};
 }
 
 void AffichageSDL::boucle(){
@@ -225,7 +211,7 @@ void AffichageSDL::draw(const bool demander){
 	SDL_Texture* currentTex = texJoueur;
 	if (currentTex) {
 		SDL_Rect dst = { int(posX - rJ), int(posY - rJ), int(rJ * 2), int(rJ * 2) };
-    	SDL_RenderCopy(renderer, texJoueur, NULL, &dst);
+    	SDL_RenderCopy(renderer, texJoueur, &recJoueur, &dst);
 	}
 	// SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
 	// drawCircle(rJ,posX, posY, false);
@@ -251,27 +237,30 @@ void AffichageSDL::draw(const bool demander){
 			rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getLargeur() *w;
 		}
 
-		currentTex = texAtrPanete;
+		currentTex = texPlanetes;
+		//Le rection de séléction dans tout les sprites
+		SDL_Rect* selection = nullptr;
+
 		if (currentTex) {
 			SDL_Rect dst = { int(posPX - rAP), int(posPY - rAP), int(rAP * 2), int(rAP * 2) };
-			SDL_RenderCopy(renderer, currentTex, NULL, &dst);
+			SDL_RenderCopy(renderer, currentTex, &recAttraction, &dst);
 		}
 
 		//Affichage avec texture
 		switch (jeu.getPlanete(i).getType()) {
 			case ETOILE:
-				currentTex = texPlaneteEtoile;
+				selection = &recPlaneteEtoile;
 				break;
 			case FIN:
-				currentTex = texPlaneteFin;
+				selection = &recPlaneteFin;
 				break;
 			default:
-				currentTex = texPlanete;
+				selection = &recPlaneteNormale;
 				break;
 		}
 		if (currentTex) {
 			SDL_Rect dst = { int(posPX - rP), int(posPY - rP), int(rP * 2), int(rP * 2) };
-			SDL_RenderCopy(renderer, currentTex, NULL, &dst);
+			SDL_RenderCopy(renderer, currentTex, selection, &dst);
 		}
 		
 	}

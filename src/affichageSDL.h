@@ -16,11 +16,13 @@ private:
     SDL_Texture* text;
     chrono::time_point<chrono::steady_clock> debutImpu;
     float tempImpu;
-    SDL_Texture* texPlanete;
-    SDL_Texture* texPlaneteEtoile;
-    SDL_Texture* texPlaneteFin;
+    SDL_Texture* texPlanetes;
+    SDL_Rect recPlaneteNormale;
+    SDL_Rect recPlaneteFin;
+    SDL_Rect recPlaneteEtoile;
+    SDL_Rect recAttraction;
     SDL_Texture* texJoueur;
-    SDL_Texture* texAtrPanete;
+    SDL_Rect recJoueur;
 
 public:
 
