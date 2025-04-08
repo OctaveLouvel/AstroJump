@@ -123,7 +123,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			break;
 			case SDL_MOUSEBUTTONDOWN:
 			// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
-			if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
+			if(demander /*|| jeu.getJoueur().getSituation()== DANS_ESPACE*/){
 				if(tempImpu == 0){
 					debutImpu = chrono::steady_clock::now();
 					tempImpu = 1;
@@ -131,8 +131,18 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			}
 			break;
 			case SDL_MOUSEBUTTONUP:
-			// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
-			if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
+				if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
+				// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
+				SDL_GetMouseState(&mousX,&mousY);
+					
+				int posX = int(jeu.getJoueur().getPosition()[0]);
+				int posY = int(jeu.getJoueur().getPosition()[1]);
+				if(posX>jeu.getLargeur()/2)
+				{
+					posX = int(jeu.getLargeur()/2);
+				}
+				angle = atan2(posY-mousY,posX-mousX);
+
 				if(tempImpu !=0){
 					tempImpu = chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
 				}
@@ -140,22 +150,18 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				if(fImpu>1){
 					fImpu = 1;
 				}
-				SDL_GetMouseState(&mousX,&mousY);
-				
-				int posX = int(jeu.getJoueur().getPosition()[0]);
-				int posY = int(jeu.getJoueur().getPosition()[1]);
-				if(posX>jeu.getLargeur()/2){
-					posX = int(jeu.getLargeur()/2);
-				}
-				angle = atan2(posY-mousY,posX-mousX);
-				jeu.getJoueur().impulsion(angle,fImpu);
-				// Si le joueur est dans l'espace, son impulsion lui fait perdre de l'oxygene
-				if (jeu.getJoueur().getSituation() == DANS_ESPACE){
-					jeu.getJoueur().JetPack(fImpu);
+
+				if(jeu.getJoueur().getSituation()== DANS_ESPACE){
+					
+					jeu.getJoueur().JetPack();
+					jeu.getJoueur().impulsion(angle,0.75); //impulsion constante de 3 pour l'instant mais on pourra changer apres
+				}else{
+					jeu.getJoueur().impulsion(angle,fImpu);
 				}
 				tempImpu = 0;
 				demander = false;
 			}
+			break;
 			case SDL_KEYDOWN: 
 			switch (event.key.keysym.scancode){
 				case SDL_SCANCODE_R:

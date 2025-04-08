@@ -149,7 +149,7 @@ public:
      */
     vector<Planete*> getPlaneteProche()const;
 
-    void JetPack(float intensite);
+    void JetPack();
 
     /**
      * @brief Fonction de test de régression de la classe Joueur
