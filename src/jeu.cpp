@@ -91,9 +91,13 @@ void Jeu::chargerNiveau(){
     tab_p_dynamique.clear();
 
     for(const auto& p : leveldata["planetes"]){
-        Planete plan(p["x"],p["y"],p["masse"],p["rayon"],p["rayonAttraction"],p["type"]);
-        
-        tab_p.push_back(plan);
+        if(p.contains("vitessex")){
+            Planete plan(p["x"],p["y"],p["masse"],p["rayon"],p["rayonAttraction"],p["type"], p["vitessex"], p["vitessey"]);
+            tab_p.push_back(plan);
+        }else{
+            Planete plan(p["x"],p["y"],p["masse"],p["rayon"],p["rayonAttraction"],p["type"]);
+            tab_p.push_back(plan);
+        }
     }
     nbPlanete= tab_p.size();
     
@@ -115,46 +119,6 @@ void Jeu::chargerNiveau(){
 
     j.setVitesse(0,0);
     j.setAcceleration(0,0);
-
-
-    /* 
-    ifstream file("../levels/level"+ to_string(numNiveau) + ".data");
-    if(!file.is_open()){
-        cerr << "Unable to open level file: " <<  "../levels/level" + to_string(numNiveau) + ".data" << endl;
-        return;
-    }
-
-    tab_p.clear();
-    tab_p_dynamique.clear();
-
-    char temp;
-
-    file >> nbPlanete >> temp >> nbPlaneteDynamique;
-    float posX, posY, masse, rayon, rayonAtr, posDepX, posDepY, posArrX, posArrY, vitesse, nOxy;
-    int t;
-
-    for(int i=0;i<nbPlanete;i++){
-        file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> rayonAtr >> temp >> t >> temp;
-        enum Type type = static_cast<Type>(t);
-        Planete p(posX,posY, masse, rayon, rayonAtr, type);
-        tab_p.push_back(p);
-    }
-
-    for(int i=0;i<nbPlaneteDynamique;i++){
-        file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> rayonAtr >> temp >> t >> temp;
-        enum Type type = static_cast<Type>(t);
-        file >> posDepX >> temp >> posDepY >> temp >> posArrX >> temp >> posArrY >> temp >> vitesse;
-        PlaneteDynamique pDyn(posDepX,posDepY, posArrX, posArrY, vitesse, posX, posY, masse, rayon, rayonAtr, type);
-
-        tab_p_dynamique.push_back(pDyn);
-    }
-
-    //joueur
-    file >> posX >> temp >> posY >> temp >> masse >> temp >> rayon >> temp >> nOxy;
-    j.setPosition(posX,posY);
-    j.getOxygene().start(nOxy);
-    j.setVitesse(0,0);
-    j.setAcceleration(0,0); */
 }
 
 void Jeu::playerPosDyn(float deltatime, PlaneteDynamique* p){
@@ -185,22 +149,21 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
     j.updatePos(deltatime);
     updateSituation();
 
-    if (demander == true) {
-        PlaneteDynamique* pDyn = nullptr;
-        if(!j.getPlaneteProche().empty())
-            pDyn = dynamic_cast<PlaneteDynamique*>(j.getPlaneteProche()[0]);
-        if (pDyn) { //Teste si la planete est une planete dynamique
-            playerPosDyn(deltatime, pDyn);
-        }
-        return;
-    }
+    // if (demander == true) {
+    //     PlaneteDynamique* pDyn = nullptr;
+    //     if(!j.getPlaneteProche().empty())
+    //         pDyn = dynamic_cast<PlaneteDynamique*>(j.getPlaneteProche()[0]);
+    //     if (pDyn) { //Teste si la planete est une planete dynamique
+    //         playerPosDyn(deltatime, pDyn);
+    //     }
+    //     return;
+    // }
 
     if(j.getSituation() == SUR_PLANETE){
         calculateIntersection(j.getPlaneteProche());
         switch (j.getPlaneteProche()[0]->getType())
         {
         case ETOILE:
-            //setNumNiveau(1);
             chargerNiveau();
             break;
         case FIN:
@@ -208,47 +171,34 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
             setNumNiveau(numNiveau);
             break;
         default:
+        j.setVitesse(j.getPlaneteProche()[0]->getVitesse()[0], j.getPlaneteProche()[0]->getVitesse()[1]);
             demander = true;
             break;
         }
     }
     else if(j.getSituation() == DANS_ATTRACTION){
-            gravite();
+        if(!demander) gravite();
     }
     else if(j.getSituation() == DANS_ESPACE){
             
     }
     
 
-        if((j.getPosition()[0] < 0) /* || (j.getPosition()[0] > largeur) */ ||
-        (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
-            //setNumNiveau(1);
-            chargerNiveau();
-        }
-            
-        j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
+    if((j.getPosition()[0] < 0) /* || (j.getPosition()[0] > largeur) */ ||
+    (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)){
+        //setNumNiveau(1);
+        chargerNiveau();
     }
-
-
-void Jeu::updatePos(float deltatime){
-    j.setPosDyn(0,0);
-
-    j.setVitesse(
-        j.getVitesse()[0] + j.getAcceleration()[0] * deltatime,
-        j.getVitesse()[1] + j.getAcceleration()[1] * deltatime
-    );
-    j.setPosition(
-        j.getPosition()[0] + j.getVitesse()[0]* deltatime,
-        j.getPosition()[1] + j.getVitesse()[1]* deltatime
-    );
+            
+    j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
 }
 
-void Jeu::impulsion(float orientation, float intensite){
-    j.setVitesse(
-        j.getVitesse()[0] - cos(orientation)*intensite* G/2,
-        j.getVitesse()[1] - sin(orientation)*intensite* G/2
-    );
-}
+// void Jeu::impulsion(float orientation, float intensite){
+//     j.setVitesse(
+//         j.getVitesse()[0] - cos(orientation)*intensite* G/2,
+//         j.getVitesse()[1] - sin(orientation)*intensite* G/2
+//     );
+// }
 
 void Jeu::updatePosPlaneteDynamique(float deltatime){
     for (int i=0; i< nbPlaneteDynamique; i++){

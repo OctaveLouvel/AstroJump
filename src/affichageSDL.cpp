@@ -40,7 +40,7 @@ AffichageSDL::~AffichageSDL(){
 
 
 void AffichageSDL::boucle(){
-	float fps = 60;
+	float fps = 75;
 	float tick = 240;
 	Uint64 fpscounter = 0, tickcounter = 0;
 	float deltatimeFps = 1/fps, deltatimeTick = 1/tick;
@@ -105,7 +105,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 					posX = int(jeu.getLargeur()/2);
 				}
 				angle = atan2(posY-mousY,posX-mousX);
-				jeu.impulsion(angle,fImpu);
+				jeu.getJoueur().impulsion(angle,fImpu);
 				// Si le joueur est dans l'espace, son impulsion lui fait perdre de l'oxygene
 				if (jeu.getJoueur().getSituation() == DANS_ESPACE){
 					jeu.getJoueur().JetPack(fImpu);
@@ -117,25 +117,25 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			switch (event.key.keysym.scancode){
 				case SDL_SCANCODE_RIGHT:
 				if(demander){
-					jeu.impulsion(M_PI,1);
+					jeu.getJoueur().impulsion(M_PI,1);
 					demander = false;
 				}
 				break;
 				case SDL_SCANCODE_UP:
 				if(demander){
-					jeu.impulsion(M_PI_2,1);
+					jeu.getJoueur().impulsion(M_PI_2,1);
 					demander = false;
 				}
 				break;
 				case SDL_SCANCODE_LEFT:
 				if(demander){
-					jeu.impulsion(0,1);
+					jeu.getJoueur().impulsion(0,1);
 					demander = false;
 				}
 				break;
 				case SDL_SCANCODE_DOWN:
 				if(demander){
-					jeu.impulsion(M_PI_2*3,1);
+					jeu.getJoueur().impulsion(M_PI_2*3,1);
 					demander = false;
 				}
 				break;
@@ -291,28 +291,26 @@ void AffichageSDL::draw(const bool demander){
 			opacite = 3;
 			tempsImpu = 10;
 		}
-		//Si le joueur est sur une planete, on prend en compte l'angle de la planete
-		if(demander){
-		float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0];
-		float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1];
-		anglePlanete = atan2(posY-posPY, posX-posPX);
-		//Si le joueur est dans l'espace, on prend juste en compte l'angle entre le joueur et la souris
-		}else{
-			anglePlanete = 0;
-		}
 
 		angleMouse = atan2(mousY-posY, mousX-posX);
-		angle = angleMouse - anglePlanete;
 		
-		//Normaliser l'angle
-		if (angle > M_PI) angle -= 2 * M_PI;
-		if (angle < -M_PI) angle += 2 * M_PI;
+		//Faire que l'angle de visée sois reduit à la tangente du cercle
+		if(demander){
+			float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0];
+			float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1];
+			anglePlanete = atan2(posY-posPY, posX-posPX);
+			angle = angleMouse - anglePlanete;
+			//Normaliser l'angle
+			if (angle > M_PI) angle -= 2 * M_PI;
+			if (angle < -M_PI) angle += 2 * M_PI;
 
-		if(angle>=M_PI_2){
-			angleMouse = M_PI_2 + anglePlanete;
-		}else if(angle<=-M_PI_2){
-			angleMouse = -M_PI_2 + anglePlanete;
+			if(angle>=M_PI_2){
+				angleMouse = M_PI_2 + anglePlanete;
+			}else if(angle<=-M_PI_2){
+				angleMouse = -M_PI_2 + anglePlanete;
+			}
 		}
+		
 	
 
 		SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);

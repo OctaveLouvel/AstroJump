@@ -4,6 +4,8 @@ using namespace std;
 #include <assert.h>
 #include <chrono>
 
+const double G = 10e2;
+
 Joueur:: Joueur(float mas, float ray){
     acceleration[0]=0;
     acceleration[1]=0;
@@ -124,11 +126,16 @@ void Joueur::updatePos(float deltatime){
     position[1] = position[1] + vitesse[1] * deltatime;
 }
 
+void Joueur::impulsion(float orientation, float intensite){
+    vitesse[0] -= cos(orientation)*intensite* G/2;
+    vitesse[1] -= sin(orientation)*intensite* G/2;
+}
+
 void Joueur::JetPack(float intensite){
-    std::chrono::duration<double> temps = oxygene.getTempsRestant()* (1-intensite);
+    std::chrono::duration<double> temps = std::chrono::duration<double>(oxygene.getTempsRestant().count() - intensite);
     //std::chrono::duration<double> temps = oxygene.getTempsRestant()* (oxygene.getTempsTotal()-(0,5.f*intensite));
     oxygene.setTempsRestant(temps);
-    cout<<"temps restant: "<<oxygene.getTempsRestant().count()<<endl;
+    // cout<<"temps restant: "<<oxygene.getTempsRestant().count()<<endl;
 }
 
 void Joueur:: testRegression()

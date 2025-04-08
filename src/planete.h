@@ -63,6 +63,10 @@ class Planete {
      * @return Un tableau de deux réels qui représente la position X de la planète
      */
     const float* getPosition() const;
+
+    const float* getVitesse() const;
+
+    const float* getAcceleration() const;
    
     /**
      * @brief Getter de la masse de la planete

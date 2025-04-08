@@ -3,6 +3,7 @@
 #include "oxygene.h"
 #include <vector>
 #include "planete.h"
+#include <math.h>
 
 enum OuEstJoueur{
     SUR_PLANETE,
@@ -102,6 +103,8 @@ public:
     const float* getPosition() const;
 
     void updatePos(float deltatime);
+
+    void impulsion(float orientation, float intensite);
 
     /**
      * @return Un tableau de deux réels qui représente la vitesse du joueur

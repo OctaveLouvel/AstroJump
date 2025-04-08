@@ -24,6 +24,14 @@ const float* Planete::getPosition() const{
     return position;
 }
 
+const float* Planete::getVitesse() const{
+    return vitesse;
+}
+
+const float* Planete::getAcceleration() const{
+    return acceleration;
+}
+
 float Planete::getMasse() const{
     return masse;
 }
