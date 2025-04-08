@@ -54,9 +54,6 @@
         {"x":250,"y":504,"masse":50,"rayon":50,"rayonAttraction":300,"type":0},
         {"x":1750,"y":504,"masse":100,"rayon":100,"rayonAttraction":300,"type":3}
       ],
-      "planetesDynamiques": [
-        {"x":950,"y":504,"masse":150,"rayon":150,"rayonAttraction":500,"type":0,"depX":950,"depY":700,"arrX":800,"arrY":200,"vitesse":20}
-      ],
       "joueur": {"x":400,"y":504,"masse":20,"rayon":10,"oxygene":100}
     },
 

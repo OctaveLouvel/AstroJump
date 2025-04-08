@@ -17,26 +17,18 @@ Jeu::Jeu(int l, int h) : j(100,20){
     largeur = l;
     hauteur = h;
     nbPlanete = 0;
-    nbPlaneteDynamique = 0;
     tab_p.clear();
-    tab_p_dynamique.clear();
     //pProche.clear();
 }
 
 Jeu::~Jeu(){
     tab_p.clear();
-    tab_p_dynamique.clear();
     //pProche.clear();
 }
 
 int Jeu::getNbPlanetes() const
 {
     return nbPlanete;
-}
-
-int Jeu::getNbPlanetesDynamique()const
-{
-    return nbPlaneteDynamique;
 }
 
 Joueur& Jeu::getJoueur(){
@@ -48,19 +40,12 @@ const Planete& Jeu::getPlanete(int indice)const{
     return tab_p[indice];
 }
 
-PlaneteDynamique& Jeu::getPlaneteDynamique(int indice) {
-    assert(indice>=0 && indice<nbPlaneteDynamique);
-    return tab_p_dynamique[indice];
-}
-
 int Jeu::getNumNiveau() const{
     return numNiveau;
 }
 
 void Jeu::setNumNiveau(int num){
-    cout << num << endl;
     numNiveau = num<0 ? maxNumNiveau + (num % maxNumNiveau): num % maxNumNiveau;
-    cout << numNiveau << endl;
     chargerNiveau();
 }
 
@@ -86,11 +71,9 @@ void Jeu::chargerNiveau(){
     const auto& leveldata = data["Niveaux"][numNiveau];
     // Recuperation de maxNumNiveau avec le nombre de data["Niveaux"]
     maxNumNiveau = data["Niveaux"].size();
-    cout << "maxNumNiveau: " << maxNumNiveau << endl;
 
     //planetes
     tab_p.clear();
-    tab_p_dynamique.clear();
 
     for(const auto& p : leveldata["planetes"]){
         if(p.contains("vitessex")){
@@ -102,18 +85,6 @@ void Jeu::chargerNiveau(){
         }
     }
     nbPlanete= tab_p.size();
-    
-    if(leveldata.contains("planetesDynamiques")){
-        for (const auto& p : leveldata["planetesDynamiques"]) {
-            PlaneteDynamique pdyn(
-                p["depX"], p["depY"], p["arrX"], p["arrY"], p["vitesse"],
-                p["x"], p["y"], p["masse"], p["rayon"], p["rayonAttraction"], p["type"]
-            );
-            tab_p_dynamique.push_back(pdyn);
-        }
-    }
-    nbPlaneteDynamique = tab_p_dynamique.size();
-
 
     auto jdata = leveldata["joueur"];
     j.setPosition(jdata["x"],jdata["y"]);
@@ -123,7 +94,7 @@ void Jeu::chargerNiveau(){
     j.setAcceleration(0,0);
 }
 
-// void Jeu::playerPosDyn(float deltatime, PlaneteDynamique* p){
+// void Jeu::playerPosDyn(float deltatime){
 //     if((j.getPosDyn()[0] == 0 && j.getPosDyn()[1]) == 0){
 //         j.setPosDyn((j.getPosition()[0]-p->getPosition()[0]),(j.getPosition()[1]-p->getPosition()[1]));
 //     }
@@ -202,32 +173,6 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     j.setLastPosition(j.getPosition()[0], j.getPosition()[1]);
 }
 
-void Jeu::updatePosPlaneteDynamique(float deltatime){
-    for (int i=0; i< nbPlaneteDynamique; i++){
-        float posDepartX = getPlaneteDynamique(i).getPositionDepart()[0];
-        float posDepartY = getPlaneteDynamique(i).getPositionDepart()[1];
-        float posArriveeX = getPlaneteDynamique(i).getPositionArrivee()[0];
-        float posArriveeY = getPlaneteDynamique(i).getPositionArrivee()[1];
-        float t = getPlaneteDynamique(i).getTemps();
-
-        if (t >= 1){
-            getPlaneteDynamique(i).setTemps(0.f);
-            float posTempX = posDepartX;
-            float posTempY = posDepartY;
-            getPlaneteDynamique(i).setPositionDepart(posArriveeX, posArriveeY);
-            getPlaneteDynamique(i).setPositionArrivee(posTempX, posTempY);
-        }
-        getPlaneteDynamique(i).AvancerTemps(deltatime);
-        t = getPlaneteDynamique(i).getTemps();
-       
-
-        getPlaneteDynamique(i).setPosition(
-            (posDepartX + t*(posArriveeX - posDepartX)),
-            (posDepartY + t*(posArriveeY - posDepartY))
-        );
-    }
-}
-
 float Jeu::cubicDistance(const Planete& p)const{
     return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
 }
@@ -273,21 +218,6 @@ void Jeu::updateSituation(){
             space = false;
         }
 
-    }
-    for(int i=0; i<nbPlaneteDynamique;i++){
-        distance = cubicDistance(tab_p_dynamique[i]);
-        if(distance <= pow(tab_p_dynamique[i].getRayon() + j.getRayon(),2)){
-            j.setSituation(SUR_PLANETE);
-            j.clearPlaneteProche();
-            //j.setPlaneteProche().push_back(&tab_p_dynamique[i]);
-            j.setPlaneteProche(tab_p_dynamique[i]);
-            return;
-        }
-        else if(distance <= pow(tab_p_dynamique[i].getRayonAttraction(),2)){
-            j.setSituation(DANS_ATTRACTION);
-            j.setPlaneteProche(tab_p_dynamique[i]);
-            space = false;
-        }
     }
     if(space){
         j.setSituation(DANS_ESPACE);

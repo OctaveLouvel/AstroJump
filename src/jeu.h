@@ -9,7 +9,6 @@ using namespace std;
 
 #include "joueur.h"
 #include "planete.h"
-#include "planeteDynamique.h"
 
 /**
 * @class Jeu
@@ -22,11 +21,9 @@ private:
     int largeur;
     Joueur j;
     int nbPlanete;
-    int nbPlaneteDynamique;
     int numNiveau;
     int maxNumNiveau;
     vector<Planete> tab_p;
-    vector<PlaneteDynamique> tab_p_dynamique;
     //vector<Planete*> pProche;
     clock_t timer; // Timer pour avoir 1/2/3 étoiles 
     
@@ -74,8 +71,6 @@ public:
     */
     void gravite();
 
-    void playerPosDyn(float deltatime, PlaneteDynamique* p);
-
     /**
      * @brief Donne une impulsion au joueur selon un angle et avec
      * une certaine force
@@ -83,11 +78,6 @@ public:
      * @param intensite : entre 0 et 10
     */
     void impulsion(float orientation, float intensite);
-
-    /**
-     * @brief met a jour la position des planètes dynamiques
-     */
-    void updatePosPlaneteDynamique(float deltatime);
 
     /**
      * @brief appelé chaque frame pour le déplacement du joueur
@@ -130,12 +120,6 @@ public:
      * @return Le tableau de planete
     */
     const Planete& getPlanete(int indice) const;
-
-    /**
-     * @param indice l'indice de la planete recupérée
-     * @return Le tableau de planete dynamique
-    */
-    PlaneteDynamique& getPlaneteDynamique(int indice);
 
     //vector<Planete*> getPlaneteProche()const;
 
