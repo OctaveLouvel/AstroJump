@@ -22,7 +22,7 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920
 	
 	//crée une fenetre puis le rendu associé à cette fenetre
 	
-	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
+	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP);
 	renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
 }
 
@@ -122,8 +122,8 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			cancel = true;
 			break;
 			case SDL_MOUSEBUTTONDOWN:
-			// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
-			if(demander /*|| jeu.getJoueur().getSituation()== DANS_ESPACE*/){
+			// Si le joueur est sur une planete on prend en compte les actions clavier
+			if(demander){
 				if(tempImpu == 0){
 					debutImpu = chrono::steady_clock::now();
 					tempImpu = 1;
@@ -154,7 +154,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				if(jeu.getJoueur().getSituation()== DANS_ESPACE){
 					
 					jeu.getJoueur().JetPack();
-					jeu.getJoueur().impulsion(angle,0.75); //impulsion constante de 3 pour l'instant mais on pourra changer apres
+					jeu.getJoueur().impulsion(angle,0.5); //impulsion constante de 3 pour l'instant mais on pourra changer apres
 				}else{
 					jeu.getJoueur().impulsion(angle,fImpu);
 				}
@@ -171,11 +171,6 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				break;
 				case SDL_SCANCODE_N:
 				jeu.setNumNiveau(jeu.getNumNiveau()+1);
-				demander = false;
-				tempImpu = 0;
-				break;
-				case SDL_SCANCODE_B:
-				jeu.setNumNiveau(jeu.getNumNiveau()-1);
 				demander = false;
 				tempImpu = 0;
 				break;
@@ -388,8 +383,7 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 	"Niveau: " + to_string(jeu.getNumNiveau()) +
 	"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
 	"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
-	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
-	"\nPlayer Situation: " + to_string(int(j.getSituation()))
+	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]))
 	;
 	
 	string angleText = "";
