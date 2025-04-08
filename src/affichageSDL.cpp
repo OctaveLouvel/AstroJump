@@ -29,12 +29,12 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920
 AffichageSDL::~AffichageSDL(){
 	//Detruit tout
 	TTF_CloseFont(font);
-	if(text) {
-		SDL_DestroyTexture(text);
-	}
-	if(texPlanete){
-		SDL_DestroyTexture(texPlanete);
-	}
+	if(text) {SDL_DestroyTexture(text);}
+	if(texPlanete) SDL_DestroyTexture(texPlanete);
+	if(texJoueur) SDL_DestroyTexture(texPlanete);
+	if(texPlaneteEtoile) SDL_DestroyTexture(texPlanete);
+	if(texPlaneteFin) SDL_DestroyTexture(texPlanete);
+	
 	text = NULL;
 	texPlanete = NULL;
 	SDL_DestroyRenderer(renderer);
@@ -58,25 +58,30 @@ SDL_Texture* AffichageSDL:: LoadTexture(const char* file, SDL_Renderer* ren) {
 void AffichageSDL::loadSprites() {
 
 	//chargement des planètes "normales"
-	texPlanete = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texPlanete = LoadTexture("../sprites/Bleu.png", renderer);
+	if (!texPlanete) {
+		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
+	}
+
+	texAtrPanete = LoadTexture("../sprites/Attraction.png", renderer);
 	if (!texPlanete) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 
 	//chargement des planètes "fin"
-	texPlaneteFin = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texPlaneteFin = LoadTexture("../sprites/Vert.png", renderer);
 	if (!texPlaneteFin) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 
 	//chargement des étoiles
-	texPlaneteEtoile = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texPlaneteEtoile = LoadTexture("../sprites/Rouge.png", renderer);
 	if (!texPlaneteEtoile) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 
 	//chargement du joueur
-	texJoueur = LoadTexture("../sprites/Sprite-0001.png", renderer);
+	texJoueur = LoadTexture("../sprites/Bleu.png", renderer);
 	if (!texJoueur) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
@@ -241,6 +246,12 @@ void AffichageSDL::draw(const bool demander){
 			rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getLargeur() *w;
 		}
 
+		currentTex = texAtrPanete;
+		if (currentTex) {
+			SDL_Rect dst = { int(posPX - rAP), int(posPY - rAP), int(rAP * 2), int(rAP * 2) };
+			SDL_RenderCopy(renderer, currentTex, NULL, &dst);
+		}
+
 		//Affichage avec texture
 		switch (jeu.getPlanete(i).getType()) {
 			case ETOILE:
@@ -253,11 +264,11 @@ void AffichageSDL::draw(const bool demander){
 				currentTex = texPlanete;
 				break;
 		}
-
 		if (currentTex) {
 			SDL_Rect dst = { int(posPX - rP), int(posPY - rP), int(rP * 2), int(rP * 2) };
 			SDL_RenderCopy(renderer, currentTex, NULL, &dst);
 		}
+		
 	}
 	//Affichage avec SDL sans texture
 		// switch (jeu.getPlanete(i).getType())
@@ -278,31 +289,6 @@ void AffichageSDL::draw(const bool demander){
 	// 	SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
 	// 	drawCircle(rAP,posPX,posPY, false);	
 	// 	drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0]+decalX,jeu.getPlanete(i).getPosition()[1]+decalY, false);
-
-
-	//Pour le rendu des planetes dynamiques
-	for(int i = 0; i<jeu.getNbPlanetesDynamique();i++)
-	{
-		//Differente couleur selon le type
-		switch (jeu.getPlaneteDynamique(i).getType())
-		{
-			case ETOILE:
-			SDL_SetRenderDrawColor(renderer,255, 0, 0,SDL_ALPHA_OPAQUE);
-			break;
-			case FIN:
-			SDL_SetRenderDrawColor(renderer,0, 255, 0,SDL_ALPHA_OPAQUE);
-			break;
-			default:
-			SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
-			SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-			break;
-		}
-		
-		drawCircle(jeu.getPlaneteDynamique(i).getRayon(),jeu.getPlaneteDynamique(i).getPosition()[0]+decalX,jeu.getPlaneteDynamique(i).getPosition()[1] + decalY, false);
-		
-		SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
-		drawCircle(jeu.getPlaneteDynamique(i).getRayonAttraction(),jeu.getPlaneteDynamique(i).getPosition()[0]+decalX,jeu.getPlaneteDynamique(i).getPosition()[1]+decalY, false);
-	}
 	
 	//Oxygene
 	float tBarreX = 500;
@@ -395,27 +381,14 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 		;
 	}
 	
-	
-	string planeteDynText = "";
-	if (jeu.getNbPlanetesDynamique() > 0) {
-		for (int i = 0; i < jeu.getNbPlanetesDynamique(); i++) {
-			planeteDynText +=
-			"\nPosition Planete dynamique: " + to_string(jeu.getPlaneteDynamique(i).getPosition()[0]) + " | " + to_string(jeu.getPlaneteDynamique(i).getPosition()[1]) +
-			"\nPosition depart: " + to_string(jeu.getPlaneteDynamique(i).getPositionDepart()[0]) + " | " + to_string(jeu.getPlaneteDynamique(i).getPositionDepart()[1]) +
-			"\nPosition arrive: " + to_string(jeu.getPlaneteDynamique(i).getPositionArrivee()[0]) + " | " + to_string(jeu.getPlaneteDynamique(i).getPositionArrivee()[1]) +
-			"\nt: " + to_string(jeu.getPlaneteDynamique(i).getTemps()) +
-			"\n";
-		}
-	}
-	
 	// static string lastDebugText;
-	// string currentDebugText = accelerationText + planeteDynText;
+	// string currentDebugText = accelerationText;
 	// if (lastDebugText != currentDebugText) {
 	//     lastDebugText = currentDebugText;
 	//     // Create new texture here
 	// }
 	
-	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + angleText + planeteDynText).c_str() ,color,0);
+	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + angleText).c_str() ,color,0);
 	if (surface != nullptr) {
 		dest.x = 0;
 		dest.y = 0;
