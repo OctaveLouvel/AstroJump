@@ -3,6 +3,14 @@
     {
       "ID": 0,
       "planetes": [
+        {"x":500,"y":500, "masse":100,"rayon":100,"rayonAttraction":400,"type":0}
+      ],
+      "joueur": {"x":800,"y":500,"masse":20,"rayon":20,"oxygene": 100}
+    },
+
+    {
+      "ID": 0,
+      "planetes": [
         {"x":500,"y":500, "masse":100,"rayon":100,"rayonAttraction":400,"type":0},
         {"x":1500,"y":500, "masse":100,"rayon":100,"rayonAttraction":400,"type":3}
       ],

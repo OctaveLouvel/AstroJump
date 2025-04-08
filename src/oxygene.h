@@ -6,16 +6,20 @@
 /**
  * @class Oxygene
  *
- * @brief Une classe pour gérer l'oxygène
+ * @brief Une classe pour gérer l'oxygène 
  */
 class Oxygene{
-
+    /**
+     * @param StartTime : le temps de début
+     * @param EndTime : le temps de fin
+     * @param TempsTotal : le niveau d'oxygène total
+     * @param TempsRestant : le niveau d'oxygène restant
+     */
     private: 
     std::chrono::time_point<std::chrono::steady_clock> StartTime;
     std::chrono::time_point<std::chrono::steady_clock> EndTime;
     std::chrono::duration<double> TempsTotal;
     std::chrono::duration<double> TempsRestant;
-    bool Running = false;
 
     public: 
 
@@ -42,7 +46,7 @@ class Oxygene{
         void setTempsRestant(std::chrono::duration<double> duree);
 
         /**
-         * @return Le temps total de l'oxygène
+         * @return Un temps qui correspond au niveau total de l'oxygène
          */
         std::chrono::duration<double> getTempsTotal();
 
@@ -64,17 +68,9 @@ class Oxygene{
         bool perdu();
 
         /**
-         * @bref Diminue le temps restant de l'oxygène quand le joueur utilise le jetpack
-         * 
-         * @param intensite : l'intensité de l'impulsion du jetpack
-         */
-        void jetPack(int intensite);
-
-        /**
          * @brief Fonction de test de régression de la classe Oxygene
          */
         static void testRegression();
-
 };
 
 #endif

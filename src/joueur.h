@@ -14,7 +14,7 @@ enum OuEstJoueur{
 /**
 * @class Joueur
 *
-* @brief Une classe pour créer un joeur
+* @brief Une classe pour créer un joueur
 */
 class Joueur{
 private:
@@ -29,7 +29,6 @@ private:
     */
     float position[2];
     float lastPosition[2];
-    float posDyn[2];
     float vitesse[2];
     float acceleration[2];
     float orientation;
@@ -38,8 +37,6 @@ private:
     Oxygene oxygene;
     OuEstJoueur situation;
     vector<Planete*> pProche;
-
-    //Oxygene moduleOxygene
 
 public:
     /**
@@ -87,14 +84,15 @@ public:
      */
     void setLastPosition(float posX, float posY);
 
-    void setPosDyn(float posX, float posY);
-
     /**
      * @brief Rempli le tableau de planete proche
      * @param p : tableau de planete proche
      */
     void setPlaneteProche(Planete& p);
 
+    /**
+     * @brief Vide le tableau de planete proche
+     */
     void clearPlaneteProche();
 
     /**
@@ -102,8 +100,17 @@ public:
      */
     const float* getPosition() const;
 
+    /**
+     * @brief update la position du joueur 
+     */
     void updatePos(float deltatime);
 
+    /**
+     * @brief Donne une impulsion au joueur selon un angle et avec une certaine force
+     * 
+     * @param orientation : entre 0 et 2pi en radian
+     * @param intensite : entre 0 et 10
+    */
     void impulsion(float orientation, float intensite);
 
     /**
@@ -136,8 +143,6 @@ public:
      */
     const float* getLastPosition()const;
 
-    const float* getPosDyn()const;
-
     /**
      * @brief Permet de récuperer l'oxygene du joueur
      */
@@ -145,19 +150,19 @@ public:
 
     /**
      * @brief Permet de récuperer le tableau de planete proche du joueur
-     * @return Un tableau de planete
+     * @return Un tableau de pointeur vers des planetes
      */
     vector<Planete*> getPlaneteProche()const;
 
+    /**
+     * @brief Permet de diminuer l'oxygene lorsque l'utilisateur utilise son JetPack
+     */
     void JetPack();
 
     /**
      * @brief Fonction de test de régression de la classe Joueur
      */
     static void testRegression();
-
-    
-
 };
  
 #endif

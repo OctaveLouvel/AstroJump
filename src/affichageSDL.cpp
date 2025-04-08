@@ -22,7 +22,7 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920
 	
 	//crée une fenetre puis le rendu associé à cette fenetre
 	
-	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
+	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP);
 	renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
 }
 
@@ -113,8 +113,8 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			cancel = true;
 			break;
 			case SDL_MOUSEBUTTONDOWN:
-			// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
-			if(demander /*|| jeu.getJoueur().getSituation()== DANS_ESPACE*/){
+			// Si le joueur est sur une planete on prend en compte les actions clavier
+			if(demander){
 				if(tempImpu == 0){
 					debutImpu = chrono::steady_clock::now();
 					tempImpu = 1;
@@ -145,7 +145,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				if(jeu.getJoueur().getSituation()== DANS_ESPACE){
 					
 					jeu.getJoueur().JetPack();
-					jeu.getJoueur().impulsion(angle,0.75); //impulsion constante de 3 pour l'instant mais on pourra changer apres
+					jeu.getJoueur().impulsion(angle,0.5); //impulsion constante de 3 pour l'instant mais on pourra changer apres
 				}else{
 					jeu.getJoueur().impulsion(angle,fImpu);
 				}
@@ -162,11 +162,6 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				break;
 				case SDL_SCANCODE_N:
 				jeu.setNumNiveau(jeu.getNumNiveau()+1);
-				demander = false;
-				tempImpu = 0;
-				break;
-				case SDL_SCANCODE_B:
-				jeu.setNumNiveau(jeu.getNumNiveau()-1);
 				demander = false;
 				tempImpu = 0;
 				break;
@@ -363,8 +358,7 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 	"Niveau: " + to_string(jeu.getNumNiveau()) +
 	"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
 	"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
-	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
-	"\nPlayer Situation: " + to_string(int(j.getSituation()))
+	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]))
 	;
 	
 	string angleText = "";
@@ -401,56 +395,56 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 	}
 }
 
-void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein){
-	int32_t diametre = rayon * 2;
-	rayon = int(rayon);
-	int32_t x = (rayon - 1);
-	int32_t y = 0;
-	int32_t tx = 1;
-	int32_t ty = 1;
-	int32_t error = (tx - diametre);
+// void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein){
+// 	int32_t diametre = rayon * 2;
+// 	rayon = int(rayon);
+// 	int32_t x = (rayon - 1);
+// 	int32_t y = 0;
+// 	int32_t tx = 1;
+// 	int32_t ty = 1;
+// 	int32_t error = (tx - diametre);
 	
-	const int arrSize = ((int(rayon) * 8 * 35 / 49) + 7) & -8;
-	SDL_FPoint points[arrSize];
-	int drawCount = 0;
+// 	const int arrSize = ((int(rayon) * 8 * 35 / 49) + 7) & -8;
+// 	SDL_FPoint points[arrSize];
+// 	int drawCount = 0;
 	
-	while (x >= y){
-		//  Each of the following renders an octant of the circle
-		points[drawCount+0] = {posX + x, posY - y};
-		points[drawCount+1] = {posX + x, posY + y};
-		points[drawCount+2] = {posX - x, posY - y};
-		points[drawCount+3] = {posX - x, posY + y};
-		points[drawCount+4] = {posX + y, posY - x};
-		points[drawCount+5] = {posX + y, posY + x};
-		points[drawCount+6] = {posX - y, posY - x};
-		points[drawCount+7] = {posX - y, posY + x};      
-		drawCount += 8;
+// 	while (x >= y){
+// 		//  Each of the following renders an octant of the circle
+// 		points[drawCount+0] = {posX + x, posY - y};
+// 		points[drawCount+1] = {posX + x, posY + y};
+// 		points[drawCount+2] = {posX - x, posY - y};
+// 		points[drawCount+3] = {posX - x, posY + y};
+// 		points[drawCount+4] = {posX + y, posY - x};
+// 		points[drawCount+5] = {posX + y, posY + x};
+// 		points[drawCount+6] = {posX - y, posY - x};
+// 		points[drawCount+7] = {posX - y, posY + x};      
+// 		drawCount += 8;
 		
-		if (error <= 0){
-			++y;
-			error += ty;
-			ty += 2;
-		}
-		if (error > 0){
-			--x;
-			tx += 2;
-			error += (tx - diametre);
-		}
-	}
-	vector< SDL_Vertex > verts;
-	verts.clear();
-	//Ne marche pas pour l'instant
-	if(plein){
-		Uint8 r, g, b, a;
-		SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
+// 		if (error <= 0){
+// 			++y;
+// 			error += ty;
+// 			ty += 2;
+// 		}
+// 		if (error > 0){
+// 			--x;
+// 			tx += 2;
+// 			error += (tx - diametre);
+// 		}
+// 	}
+// 	vector< SDL_Vertex > verts;
+// 	verts.clear();
+// 	//Ne marche pas pour l'instant
+// 	if(plein){
+// 		Uint8 r, g, b, a;
+// 		SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
 		
-		verts.reserve(drawCount);
-		for (int i = 0; i < drawCount; i++) {
-			verts.push_back({ points[i], SDL_Color{ r, g, b, a }, SDL_FPoint{ 0, 0 } });
-		}
-		SDL_RenderGeometry(renderer, nullptr, verts.data(), verts.size(), nullptr, 0);
+// 		verts.reserve(drawCount);
+// 		for (int i = 0; i < drawCount; i++) {
+// 			verts.push_back({ points[i], SDL_Color{ r, g, b, a }, SDL_FPoint{ 0, 0 } });
+// 		}
+// 		SDL_RenderGeometry(renderer, nullptr, verts.data(), verts.size(), nullptr, 0);
 		
-	}else{
-		SDL_RenderDrawPointsF(renderer,points,drawCount);
-	}
-}
+// 	}else{
+// 		SDL_RenderDrawPointsF(renderer,points,drawCount);
+// 	}
+// }
