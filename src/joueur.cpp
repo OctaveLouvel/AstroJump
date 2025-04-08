@@ -131,8 +131,8 @@ void Joueur::impulsion(float orientation, float intensite){
     vitesse[1] -= sin(orientation)*intensite* G/2;
 }
 
-void Joueur::JetPack(float intensite){
-    std::chrono::duration<double> temps = std::chrono::duration<double>(oxygene.getTempsRestant().count() - intensite);
+void Joueur::JetPack(){
+    std::chrono::duration<double> temps = std::chrono::duration<double>(oxygene.getTempsRestant().count() - 1);
     //std::chrono::duration<double> temps = oxygene.getTempsRestant()* (oxygene.getTempsTotal()-(0,5.f*intensite));
     oxygene.setTempsRestant(temps);
     // cout<<"temps restant: "<<oxygene.getTempsRestant().count()<<endl;

@@ -193,13 +193,6 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime){
     j.setLastPosition(j.getPosition()[0],j.getPosition()[1]);
 }
 
-// void Jeu::impulsion(float orientation, float intensite){
-//     j.setVitesse(
-//         j.getVitesse()[0] - cos(orientation)*intensite* G/2,
-//         j.getVitesse()[1] - sin(orientation)*intensite* G/2
-//     );
-// }
-
 void Jeu::updatePosPlaneteDynamique(float deltatime){
     for (int i=0; i< nbPlaneteDynamique; i++){
         float posDepartX = getPlaneteDynamique(i).getPositionDepart()[0];
