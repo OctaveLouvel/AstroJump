@@ -160,6 +160,11 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				demander = false;
 				tempImpu = 0;
 				break;
+				case SDL_SCANCODE_B:
+				jeu.setNumNiveau(jeu.getNumNiveau()-1);
+				demander = false;
+				tempImpu = 0;
+				break;
 				case SDL_SCANCODE_N:
 				jeu.setNumNiveau(jeu.getNumNiveau()+1);
 				demander = false;
@@ -178,29 +183,26 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 void AffichageSDL::draw(const bool demander){
 	SDL_SetRenderDrawColor(renderer, 0, 10, 20,SDL_ALPHA_OPAQUE);
 	SDL_RenderClear(renderer);
-	int w;
-	int h;
-	SDL_GetWindowSize(window, &w, &h);
+	float zoom = 1;
 	
 	//Position relative du joueur
 	float posX, posY;
-	posX = jeu.getJoueur().getPosition()[0]/jeu.getLargeur() * w;
-	posY = jeu.getJoueur().getPosition()[1]/jeu.getHauteur() * h;
+	posX = jeu.getJoueur().getPosition()[0]*zoom;
+	posY = jeu.getJoueur().getPosition()[1]*zoom;
 	float decalX = 0;
 	float decalY = 0;
+
+	// posY = jeu.getHauteur()/2;
+	// float decalY = jeu.getHauteur()/2 - jeu.getJoueur().getPosition()[1]*zoom;
 	
+	//La caméra suit le joueur
 	if(posX>jeu.getLargeur()/2){
 		posX = jeu.getLargeur()/2;
-		//posY = jeu.getHauteur()/2;
-		decalX = jeu.getLargeur()/2 - jeu.getJoueur().getPosition()[0]/jeu.getLargeur() * w;
-		//decalY = jeu.getHauteur()/2 - jeu.getJoueur().getPosition()[1]/jeu.getHauteur() * h;
+		decalX = jeu.getLargeur()/2 - jeu.getJoueur().getPosition()[0]*zoom;
 	}
 	
 	
-	float rJ = jeu.getJoueur().getRayon() /jeu.getHauteur() *h;
-	if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
-		rJ = jeu.getJoueur().getRayon() /jeu.getLargeur() *w;
-	}
+	float rJ = jeu.getJoueur().getRayon() * zoom;
 	
 	//Pour le rendu du joueur
 	SDL_Texture* currentTex = texJoueur;
@@ -223,14 +225,10 @@ void AffichageSDL::draw(const bool demander){
 	for(int i = 0; i<jeu.getNbPlanetes();i++)
 	{
 		//Pour redimensionner les planetes selon la taille de la fenetre
-		float posPX = (jeu.getPlanete(i).getPosition()[0]/jeu.getLargeur() * w ) + decalX;
-		float posPY = (jeu.getPlanete(i).getPosition()[1]/jeu.getHauteur() * h ) + decalY;
-		float rP = jeu.getPlanete(i).getRayon() /jeu.getHauteur() *h;
-		float rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getHauteur() *h;
-		if((float(w)/jeu.getLargeur())<(float(h)/jeu.getHauteur())){
-			rP = jeu.getPlanete(i).getRayon() /jeu.getLargeur() *w;
-			rAP = jeu.getPlanete(i).getRayonAttraction() / jeu.getLargeur() *w;
-		}
+		float posPX = (jeu.getPlanete(i).getPosition()[0]* zoom ) + decalX;
+		float posPY = (jeu.getPlanete(i).getPosition()[1]* zoom ) + decalY;
+		float rP = jeu.getPlanete(i).getRayon()* zoom;
+		float rAP = jeu.getPlanete(i).getRayonAttraction()* zoom;
 
 		currentTex = texPlanetes;
 		//Le rection de séléction dans tout les sprites
