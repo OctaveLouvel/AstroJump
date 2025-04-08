@@ -24,6 +24,7 @@ private:
     int nbPlanete;
     int nbPlaneteDynamique;
     int numNiveau;
+    int maxNumNiveau;
     vector<Planete> tab_p;
     vector<PlaneteDynamique> tab_p_dynamique;
     //vector<Planete*> pProche;
@@ -33,7 +34,7 @@ public:
     /**
      * @brief Constructeur de Jeu
     */
-    Jeu(int haut, int larg);
+    Jeu(int haut= 1920, int larg = 1080);
 
     /**
      * @brief Destructeur de Jeu

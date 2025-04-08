@@ -20,7 +20,7 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920
 	
 	//crée une fenetre puis le rendu associé à cette fenetre
 	
-	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP);
+	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN);
 	renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
 }
 
@@ -146,6 +146,11 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				break;
 				case SDL_SCANCODE_N:
 				jeu.setNumNiveau(jeu.getNumNiveau()+1);
+				demander = false;
+				tempImpu = 0;
+				break;
+				case SDL_SCANCODE_B:
+				jeu.setNumNiveau(jeu.getNumNiveau()-1);
 				demander = false;
 				tempImpu = 0;
 				break;
@@ -336,7 +341,8 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 	"Niveau: " + to_string(jeu.getNumNiveau()) +
 	"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
 	"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
-	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]))
+	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
+	"\nPlayer Situation: " + to_string(int(j.getSituation()))
 	;
 	
 	string angleText = "";
