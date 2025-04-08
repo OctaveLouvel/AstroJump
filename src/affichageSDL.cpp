@@ -406,56 +406,56 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 	}
 }
 
-void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein){
-	int32_t diametre = rayon * 2;
-	rayon = int(rayon);
-	int32_t x = (rayon - 1);
-	int32_t y = 0;
-	int32_t tx = 1;
-	int32_t ty = 1;
-	int32_t error = (tx - diametre);
+// void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein){
+// 	int32_t diametre = rayon * 2;
+// 	rayon = int(rayon);
+// 	int32_t x = (rayon - 1);
+// 	int32_t y = 0;
+// 	int32_t tx = 1;
+// 	int32_t ty = 1;
+// 	int32_t error = (tx - diametre);
 	
-	const int arrSize = ((int(rayon) * 8 * 35 / 49) + 7) & -8;
-	SDL_FPoint points[arrSize];
-	int drawCount = 0;
+// 	const int arrSize = ((int(rayon) * 8 * 35 / 49) + 7) & -8;
+// 	SDL_FPoint points[arrSize];
+// 	int drawCount = 0;
 	
-	while (x >= y){
-		//  Each of the following renders an octant of the circle
-		points[drawCount+0] = {posX + x, posY - y};
-		points[drawCount+1] = {posX + x, posY + y};
-		points[drawCount+2] = {posX - x, posY - y};
-		points[drawCount+3] = {posX - x, posY + y};
-		points[drawCount+4] = {posX + y, posY - x};
-		points[drawCount+5] = {posX + y, posY + x};
-		points[drawCount+6] = {posX - y, posY - x};
-		points[drawCount+7] = {posX - y, posY + x};      
-		drawCount += 8;
+// 	while (x >= y){
+// 		//  Each of the following renders an octant of the circle
+// 		points[drawCount+0] = {posX + x, posY - y};
+// 		points[drawCount+1] = {posX + x, posY + y};
+// 		points[drawCount+2] = {posX - x, posY - y};
+// 		points[drawCount+3] = {posX - x, posY + y};
+// 		points[drawCount+4] = {posX + y, posY - x};
+// 		points[drawCount+5] = {posX + y, posY + x};
+// 		points[drawCount+6] = {posX - y, posY - x};
+// 		points[drawCount+7] = {posX - y, posY + x};      
+// 		drawCount += 8;
 		
-		if (error <= 0){
-			++y;
-			error += ty;
-			ty += 2;
-		}
-		if (error > 0){
-			--x;
-			tx += 2;
-			error += (tx - diametre);
-		}
-	}
-	vector< SDL_Vertex > verts;
-	verts.clear();
-	//Ne marche pas pour l'instant
-	if(plein){
-		Uint8 r, g, b, a;
-		SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
+// 		if (error <= 0){
+// 			++y;
+// 			error += ty;
+// 			ty += 2;
+// 		}
+// 		if (error > 0){
+// 			--x;
+// 			tx += 2;
+// 			error += (tx - diametre);
+// 		}
+// 	}
+// 	vector< SDL_Vertex > verts;
+// 	verts.clear();
+// 	//Ne marche pas pour l'instant
+// 	if(plein){
+// 		Uint8 r, g, b, a;
+// 		SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
 		
-		verts.reserve(drawCount);
-		for (int i = 0; i < drawCount; i++) {
-			verts.push_back({ points[i], SDL_Color{ r, g, b, a }, SDL_FPoint{ 0, 0 } });
-		}
-		SDL_RenderGeometry(renderer, nullptr, verts.data(), verts.size(), nullptr, 0);
+// 		verts.reserve(drawCount);
+// 		for (int i = 0; i < drawCount; i++) {
+// 			verts.push_back({ points[i], SDL_Color{ r, g, b, a }, SDL_FPoint{ 0, 0 } });
+// 		}
+// 		SDL_RenderGeometry(renderer, nullptr, verts.data(), verts.size(), nullptr, 0);
 		
-	}else{
-		SDL_RenderDrawPointsF(renderer,points,drawCount);
-	}
-}
+// 	}else{
+// 		SDL_RenderDrawPointsF(renderer,points,drawCount);
+// 	}
+// }

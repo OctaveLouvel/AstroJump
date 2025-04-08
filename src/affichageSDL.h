@@ -6,9 +6,28 @@
 #include <time.h>
 #include "jeu.h"
 
+/**
+ * @class AffichageSDL
+ * 
+ * @brief Classe pour l'affichage du jeu avec SDL
+ */
 class AffichageSDL
 {
 private:
+    /**
+     * @param jeu : instance de la classe Jeu
+     * @param window : fenêtre SDL
+     * @param renderer : rendu SDL
+     * @param font : police de caractères
+     * @param text : texture du texte
+     * @param debutImpu : temps de début de l'impulsion
+     * @param tempImpu : temps d'impulsion
+     * @param texPlanete : texture de la planète
+     * @param texPlaneteEtoile : texture de la planète étoile
+     * @param texPlaneteFin : texture de la planète fin
+     * @param texJoueur : texture du joueur
+     * @param texAtrPanete : texture de l'attraction de la planète
+     */
     Jeu jeu;
     SDL_Window* window;
     SDL_Renderer* renderer;
@@ -37,14 +56,51 @@ public:
      */
     ~AffichageSDL();
 
+    /**
+     * @brief Charge les textures des sprites
+     * 
+     * @param file : chemin du fichier image
+     * @param ren : rendu SDL
+     * @return : texture SDL
+     */
     SDL_Texture* LoadTexture(const char* file, SDL_Renderer* ren);
+
+    /**
+     * @brief Charge les sprites
+     */
     void loadSprites();
 
+    /**
+     * @brief Boucle principale de l'affichage
+     */
     void boucle();
+
+    /**
+     * @brief Dessine le jeu
+     * 
+     * @param demander : booléen pour savoir si on doit dessiner ou non la flèche de pré-direction
+     */
     void draw(const bool demander);
+
+    /**
+     * @brief Récupère les actions clavier de l'utilisateur
+     * 
+     * @param demander Booléen qui permet de savoir si le joueur est sur une planète
+     * @param cancel Booléen qui permet de savoir si le joueur veut quitter le jeu
+     */
     void getEvent(bool& demander,bool& cancel);
+
+    /**
+     * @brief Dessine le panneau de débogage
+     * 
+     * @param demander Booléen qui permet de savoir si le joueur est sur une planète
+     * @param angle Angle de la flèche de pré-direction
+     * @param angleMouse Angle de la souris
+     * @param anglePlanete Angle de la planète
+     */
     void drawDebugPanel(const bool demander,const float angle,const float angleMouse,const float anglePlanete);
-    void drawCircle(float rayon, const float posX, const float posY, bool plein);
+    
+    //void drawCircle(float rayon, const float posX, const float posY, bool plein);
 };
 
 

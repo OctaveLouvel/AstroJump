@@ -11,16 +11,18 @@ enum Type{
 /**
     * @class Planete
     *
-    * @brief Une classe pour créer des Planete avec leur position, masse, rayon et rayon d'attraction
+    * @brief Une classe pour créer des Planetes
     */
 class Planete {
-
-    protected:
+protected:
     /**
      * @param position : position de la planete
+     * @param vitesse : vitesse de la planete
+     * @param acceleration : acceleration de la planete
      * @param masse : masse de la planete
      * @param rayon : rayon de la planete
      * @param rayonAttraction : rayon d'attraction de la planete
+     * @param type : type de la planete (NORMALE, ETOILE, RADIOACTIVE)
      */
     float position[2];
     float vitesse[2];
@@ -30,7 +32,7 @@ class Planete {
     float rayonAttraction;
     Type type;
 
-    public:
+public:
 
     /**
      * @brief Constructeur sans paramètre de la classe Planète
@@ -56,16 +58,22 @@ class Planete {
      */
     virtual ~Planete();
 
-    //virtual ~Planete();
-
     /**
      * @brief Getter de la position de la planete
-     * @return Un tableau de deux réels qui représente la position X de la planète
+     * @return Un tableau de deux réels qui représente la position de la planète
      */
     const float* getPosition() const;
 
+    /**
+     * @brief Getter de la vitesse de la planete
+     * @return Un tableau de deux réels qui représente la vitesse de la planète
+     */
     const float* getVitesse() const;
 
+    /**
+     * @brief Getter de l'acceleration de la planete
+     * @return Un tableau de deux réels qui représente l'acceleration de la planète
+     */
     const float* getAcceleration() const;
    
     /**
@@ -98,6 +106,10 @@ class Planete {
      */
     bool getDynamique() const;
 
+    /**
+     * @brief Met a jour la position de la planète en fonction de sa vitesse et de son acceleration
+     * @param deltatime : le temps écoulé depuis la dernière mise à jour
+     */
     void updatePos(float deltatime);
 
     /**

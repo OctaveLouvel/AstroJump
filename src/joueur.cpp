@@ -13,8 +13,6 @@ Joueur:: Joueur(float mas, float ray){
     vitesse[1]=0;
     position[0]=0;
     position[1]=0;
-    posDyn[0]=0;
-    posDyn[1]=0;
     lastPosition[0]=0;
     lastPosition[1]=0;
     orientation=0;
@@ -60,15 +58,9 @@ void Joueur:: setLastPosition(float posX, float posY){
     lastPosition[1]=posY;
 }
 
-void Joueur:: setPosDyn(float posX, float posY){
-    posDyn[0]=posX;
-    posDyn[1]=posY;
-}
-
 void Joueur::setPlaneteProche(Planete& p){
     pProche.push_back(&p);
 }
-
 
 const float* Joueur:: getPosition()const{
     return position;
@@ -98,10 +90,6 @@ const float* Joueur:: getLastPosition()const{
     return lastPosition;
 }
 
-const float* Joueur:: getPosDyn()const{
-    return posDyn;
-}
-
 Oxygene& Joueur:: getOxygene(){
     return oxygene;
 }
@@ -116,8 +104,6 @@ void Joueur::clearPlaneteProche(){
 
 
 void Joueur::updatePos(float deltatime){
-    posDyn[0] = 0;
-    posDyn[1] = 0;
 
     vitesse[0] = vitesse[0] + acceleration[0] * deltatime;
     vitesse[1] = vitesse[1] + acceleration[1] * deltatime;
@@ -133,9 +119,7 @@ void Joueur::impulsion(float orientation, float intensite){
 
 void Joueur::JetPack(){
     std::chrono::duration<double> temps = std::chrono::duration<double>(oxygene.getTempsRestant().count() - 1);
-    //std::chrono::duration<double> temps = oxygene.getTempsRestant()* (oxygene.getTempsTotal()-(0,5.f*intensite));
     oxygene.setTempsRestant(temps);
-    // cout<<"temps restant: "<<oxygene.getTempsRestant().count()<<endl;
 }
 
 void Joueur:: testRegression()

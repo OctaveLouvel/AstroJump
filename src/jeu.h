@@ -13,10 +13,21 @@ using namespace std;
 /**
 * @class Jeu
 *
-* @brief La classe principale et le contôleur
+* @brief La classe principale de calculs et le contôleur
 */
 class Jeu{
 private:
+
+/**
+ * @param hauteur : la hauteur de la fenêtre
+ * @param largeur : la largeur de la fenêtre
+ * @param j : le joueur
+ * @param nbPlanete : le nombre de planètes
+ * @param numNiveau : le numéro du niveau
+ * @param maxNumNiveau : le nombre maximum de niveaux
+ * @param tab_p : le tableau de planètes
+ * @param timer : le timer pour avoir 1/2/3 étoiles
+ */
     int hauteur;
     int largeur;
     Joueur j;
@@ -72,14 +83,6 @@ public:
     void gravite();
 
     /**
-     * @brief Donne une impulsion au joueur selon un angle et avec
-     * une certaine force
-     * @param orientation : entre 0 et 2pi en radian
-     * @param intensite : entre 0 et 10
-    */
-    void impulsion(float orientation, float intensite);
-
-    /**
      * @brief appelé chaque frame pour le déplacement du joueur
     */
     void updatePos(float deltatime);
@@ -108,6 +111,9 @@ public:
     */
     int getNbPlanetes()const;
 
+    /**
+     * @return entier, le nombre de planetes dynamique
+    */
     int getNbPlanetesDynamique()const;
 
     /**

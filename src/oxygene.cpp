@@ -4,9 +4,7 @@
 
 using namespace std;
 
-Oxygene::Oxygene(){
-    Running = false;
-}
+Oxygene::Oxygene(){}
 
 Oxygene::~Oxygene(){}
 
@@ -23,7 +21,6 @@ std::chrono::duration<double> Oxygene::getTempsTotal(){
 }
 
 void Oxygene::start(int temps){
-    Running = true;
     StartTime = chrono::steady_clock::now();
     TempsTotal = chrono::duration<double>(temps);
     //setTempsRestant(chrono::duration<double>(50));
@@ -33,24 +30,22 @@ void Oxygene::start(int temps){
 }
 
 void Oxygene:: stop(){
-    Running = false;
     EndTime = chrono::steady_clock::now();
     TempsRestant = TempsRestant - (EndTime - StartTime);
 }
 
 bool Oxygene:: perdu(){
-    if (Running){
-        EndTime = chrono::steady_clock::now();
-        chrono::duration<double> tempsEcoulee = EndTime - StartTime;
-        StartTime = EndTime;
-        TempsRestant= TempsRestant - tempsEcoulee;
+    EndTime = chrono::steady_clock::now();
+    chrono::duration<double> tempsEcoulee = EndTime - StartTime;
+    StartTime = EndTime;
+    TempsRestant= TempsRestant - tempsEcoulee;
 
-        //cout<<"Temps restant: "<<Duree.count()<<endl;
+    //cout<<"Temps restant: "<<Duree.count()<<endl;
 
-        if (TempsRestant.count() <= 0){
-            stop();
-            return true;
-        }
+    if (TempsRestant.count() <= 0){
+        stop();
+        return true;
     }
+
     return false;
 }
