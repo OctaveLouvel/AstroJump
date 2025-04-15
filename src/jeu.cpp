@@ -116,8 +116,6 @@ void Jeu::chargerNiveau(){
     j.setAcceleration(0,0);
 }
 
-
-
 void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     // Vérification si le joueur a perdu tout son oxygène
     if (j.getOxygene().perdu()) {

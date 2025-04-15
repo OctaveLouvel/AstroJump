@@ -82,8 +82,9 @@ void AffichageSDL::loadSprites() {
 	if (!texJoueur) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
-	recJoueur = {0,0,23*4,32*4};
-	recJoueurSol = {23*4,0,23*4,32*4};
+	recJoueurSol = {0,0,92,160};
+	recJoueurImpu = {92,0,92,160};
+	recJoueur = {92*2,0,92,128};
 }
 
 void AffichageSDL::loadAudio() {
@@ -351,6 +352,7 @@ void AffichageSDL::draw(const bool demander){
 	oxygen = {poseOxyX, poseOxyY,lerp,tBarreY};
 	SDL_RenderFillRectF(renderer, &oxygen);
 	
+	SDL_Rect situationJoueur = recJoueurSol;
 	//Voir ou on va
 	float anglePlanete = 0;
 	float angleMouse = 0;
@@ -367,6 +369,7 @@ void AffichageSDL::draw(const bool demander){
 				tempsImpu = 10;
 			}
 			opacite = 1;
+			situationJoueur = recJoueurImpu;
 		}else{
 			opacite = 3;
 			tempsImpu = 10;
@@ -390,8 +393,6 @@ void AffichageSDL::draw(const bool demander){
 				angleMouse = -M_PI_2 + anglePlanete;
 			}
 		}
-		
-	
 
 		SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
 		float X = 10*tempsImpu*cos(angleMouse) + posX;
@@ -403,13 +404,14 @@ void AffichageSDL::draw(const bool demander){
 	float rJ = jeu.getJoueur().getRayon() * zoom;
 	currentTex = texJoueur;
 	if (currentTex) {
-		SDL_Rect dst = { int(posX - rJ), int(posY - rJ), int(rJ * 2), int(rJ * 2) }; // Rectangle de destination
-		SDL_Point center = { int(rJ), int(rJ) }; // Centre de rotation
+		SDL_Rect dst = { (posX - rJ), ((posY - rJ)*(40/23)), (rJ * 2), (rJ * 2 *(40/23)) }; // Rectangle de destination
+		SDL_Point center = {rJ, rJ }; // Centre de rotation
 		if(demander){
 			double angleTex = anglePlanete * 180.0 / M_PI + 90;
-			SDL_RenderCopyEx(renderer, currentTex, &recJoueurSol, &dst, angleTex, &center, SDL_FLIP_NONE);
+			SDL_RenderCopyEx(renderer, currentTex, &situationJoueur, &dst, angleTex, &center, SDL_FLIP_NONE);
 		}
 		else{
+			dst = { int(posX - rJ), int(posY - rJ), int(rJ * 2), int(rJ * 2) };
 			//Recuperation de l'angle selon la vitesse
 			double angleTex = atan2(jeu.getJoueur().getVitesse()[1],jeu.getJoueur().getVitesse()[0]) * 180.0 / M_PI + 90;
     		SDL_RenderCopyEx(renderer, currentTex, &recJoueur, &dst, angleTex, &center, SDL_FLIP_NONE);

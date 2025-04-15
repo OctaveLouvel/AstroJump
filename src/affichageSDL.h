@@ -43,6 +43,7 @@ private:
     SDL_Rect recAttraction;
     SDL_Texture* texJoueur;
     SDL_Rect recJoueur;
+    SDL_Rect recJoueurImpu;
     SDL_Rect recJoueurSol;
 
     Mix_Music* musiqueFond;
