@@ -23,7 +23,7 @@
       "ID": 2,
       "planetes": [
         {"x":300, "y":500, "masse":100, "rayon":100, "rayonAttraction":400, "type":0},
-        {"x":-200, "y":1280, "vitessex":300 ,"vitessey":-200, "masse":70, "rayon":70, "rayonAttraction":200, "type":0},
+        {"x":-200, "y":1280, "vitessex":30 ,"vitessey":-20, "masse":70, "rayon":70, "rayonAttraction":200, "type":0},
         {"x":1200, "y":1000, "masse":800, "rayon":400, "rayonAttraction":600, "type":1},
         {"x":1900, "y":550, "masse":50, "rayon":50, "rayonAttraction":200, "type":3}
       ],
