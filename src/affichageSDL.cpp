@@ -93,11 +93,11 @@ void AffichageSDL::loadSprites() {
 }
 
 void AffichageSDL::loadAudio() {
-    musiqueFond = Mix_LoadMUS("../audio/fond.wav");
+    musiqueFond = Mix_LoadMUS("../audio/fond2.wav");
     if (!musiqueFond) {
         cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
     }else {
-		Mix_VolumeMusic(MIX_MAX_VOLUME / 10); 
+		Mix_VolumeMusic(MIX_MAX_VOLUME / 6); 
 	}
 
     sonPerdu = Mix_LoadWAV("../audio/sonPerdu.mp3");
@@ -124,7 +124,7 @@ void AffichageSDL::loadAudio() {
     if (!sonJetpack) {
         cout << "Erreur lors du chargement du son pour le jetpack : " << Mix_GetError() << endl;
 	}else {
-        Mix_VolumeChunk(sonJetpack, MIX_MAX_VOLUME); 
+        Mix_VolumeChunk(sonJetpack, MIX_MAX_VOLUME/10); 
 	}
 }
 
