@@ -526,10 +526,10 @@ void AffichageSDL:: NiveauTuto(){
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(3))
 	{
 		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition())){
-			string texte = "Atteins la dernière planete en utilisant \nton jet Pack. Pour cela, fais un clic souris lorsque tu es dans \nl'espace. Attention, cette option n'est pas disponible pour touis les niveaux.";
+			string texte = "Atteins la dernière planete en utilisant ton \njet Pack. \nPour cela, fais un clic souris lorsque \ntu es dans l'espace. Attention, cette option \nn'est pas disponible pour touis les niveaux.";
 			drawTuto(texte);
 		}else{
-			string texte = "Tu es bientot pres a jouer, \nutilise les fleches du clavier pour marcher autour de la planete.";
+			string texte = "Tu es bientot pres a jouer, utilise les \nfleches du clavier pour marcher autour de la planete.";
 			drawTuto(texte);
 		}
 	}
