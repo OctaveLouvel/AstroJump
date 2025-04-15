@@ -477,42 +477,39 @@ void AffichageSDL:: NiveauTuto(){
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(0))
 	{
-		string texte = "Bienvenue \n Pour donner une impulsion a votre joueur, \n faites un clic gauche sur votre souris puis relachez";
+		string texte = "Bienvenue \nPour donner une impulsion a votre joueur, \nfaites un clic gauche sur votre souris puis relachez";
 		drawTuto(texte);
 	}
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(1))
 	{
 		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition())){
-			string texte = "Tu es un vrai champion \n Mais fais attention, pour passer sur la prochaine planète \n tu dois éviter l'étoile qui te tueras a son contact ! ";
+			string texte = "Tu es un vrai champion \nMais fais attention, pour passer sur la prochaine planète \ntu dois éviter l'étoile qui te tueras a son contact ! ";
 			drawTuto(texte);
 		}else {
-			string texte = "Bravo ! \n Tu peux maintenant essayer de te mettre en orbite \n ou d'atteindre l'autre cote de la planete en un seul clic grace a la gravite!";
+			string texte = "Bravo ! \nTu peux maintenant essayer de te mettre en orbite \nou d'atteindre l'autre cote de la planete en un seul clic grace a la gravite!";
 			drawTuto(texte);
 		}
 	}
-
-
-
 }
 
 void AffichageSDL:: drawTuto(const string& texte){
-	SDL_Color color = {255,255,255};
+	SDL_Color color = {0,0,0};
 	SDL_Rect dest;
 
 	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, texte.c_str() ,color,0);
 	if (surface != nullptr){
-		// dest.x = jeu.getLargeur()/2;
-		// dest.y = jeu.getHauteur()/2;
-		dest.x = 1000;
+		
+		dest.w = surface->w / 2;
+		dest.h = surface->h / 2;
+		dest.x = (jeu.getLargeur()-dest.w)/2;
 		dest.y = 0;
-		dest.w = surface->w / 4;
-		dest.h = surface->h / 4;
 
 		if (tuto != nullptr) {
 			SDL_DestroyTexture(tuto); 
 		}
-
+		SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
+		SDL_RenderFillRect(renderer, &dest);
 		tuto = SDL_CreateTextureFromSurface(renderer, surface);
 		SDL_FreeSurface(surface); 
 		if (tuto != nullptr) {
