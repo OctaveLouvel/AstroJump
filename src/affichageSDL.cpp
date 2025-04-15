@@ -150,13 +150,13 @@ void AffichageSDL::boucle(){
 		}
 
 		getEvent(demander, cancel);
-		if(deltatimeFps>= 1/fps){
-			fpscounter = SDL_GetPerformanceCounter();
-			draw(demander);
-		}
 		if(deltatimeTick>= 1/tick){
 			tickcounter = SDL_GetPerformanceCounter();
 			jeu.update(demander, cancel, deltatimeTick);
+		}
+		if(deltatimeFps>= 1/fps){
+			fpscounter = SDL_GetPerformanceCounter();
+			draw(demander);
 		}
 		deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter)/ (float)SDL_GetPerformanceFrequency();
 		deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter)/ (float)SDL_GetPerformanceFrequency();
