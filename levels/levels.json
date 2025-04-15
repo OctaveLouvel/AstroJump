@@ -6,10 +6,10 @@
       "planetes": [
         {"x":500,"y":500, "masse":100,"rayon":100,"rayonAttraction":300,"type":0},
         {"x":1500,"y":500, "masse":100,"rayon":100,"rayonAttraction":500,"type":0},
-        {"x":2100,"y":500, "vitessex":0 ,"vitessey":-100, "masse":100,"rayon":60,"rayonAttraction":100,"type":1},
+        {"x":2150,"y":500, "vitessex":0 ,"vitessey":-100, "masse":100,"rayon":60,"rayonAttraction":100,"type":1},
         {"x":2500,"y":500, "masse":100,"rayon":100,"rayonAttraction":200,"type":0},
-        {"x":3500,"y":500, "vitessex":0 ,"vitessey":80, "masse":100,"rayon":100,"rayonAttraction":300,"type":0},
-        {"x":4100,"y":500, "masse":100,"rayon":100,"rayonAttraction":200,"type":3}
+        {"x":3800,"y":500, "vitessex":0 ,"vitessey":80, "masse":100,"rayon":100,"rayonAttraction":300,"type":0},
+        {"x":4500,"y":500, "masse":100,"rayon":100,"rayonAttraction":200,"type":3}
       ],
       "joueur": {"x":650,"y":500,"masse":20,"rayon":20,"oxygene": 100}
     },
