@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation
+import os
 
 #Taille de la fenetre
 #nombres de planete
@@ -10,7 +11,10 @@ from matplotlib.animation import FuncAnimation
 #rayonAttraction
 #posJoueur
 
-fichier = open("log/log.txt",'rt')
+if os.path.exists("log/log.txt"):
+    fichier = open("log/log.txt", 'rt')
+else:
+    raise FileNotFoundError("Aucune partie détéctée. Veuillez faire une simulation avant de lancer la visualisation.")
 ligneList = fichier.readlines()
 fichier.close()
 
