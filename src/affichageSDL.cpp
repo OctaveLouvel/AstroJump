@@ -98,7 +98,7 @@ void AffichageSDL::loadAudio() {
      if (!sonPerdu) {
          cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
     }else {
-		Mix_VolumeChunk(sonPerdu, MIX_MAX_VOLUME / 10); 
+		Mix_VolumeChunk(sonPerdu, MIX_MAX_VOLUME / 15); 
 	}
 
 	sonSaut = Mix_LoadWAV("../audio/sonSaut.ogg");
@@ -111,7 +111,9 @@ void AffichageSDL::loadAudio() {
     sonFin = Mix_LoadWAV("../audio/sonFin.wav");
     if (!sonFin) {
         cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
-    }
+	}else {
+        Mix_VolumeChunk(sonFin, MIX_MAX_VOLUME / 15); 
+	}
 }
 
 void AffichageSDL::boucle(){
@@ -133,7 +135,11 @@ void AffichageSDL::boucle(){
 	}
 	
 	while(!cancel){	
-		if (jeu.getFinNiveau() && sonPerdu){
+		if (jeu.getFinNiveau() && sonFin){
+			Mix_PlayChannel(-1, sonFin, 0);
+		}
+
+		if (jeu.getPerdu() && sonPerdu){
 			Mix_PlayChannel(-1, sonPerdu, 0);
 		}
 

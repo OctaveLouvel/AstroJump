@@ -38,6 +38,7 @@ private:
     //vector<Planete*> pProche;
     clock_t timer; // Timer pour avoir 1/2/3 étoiles 
     bool finNiveau;
+    bool perdu;
     
 public:
     /**
@@ -72,6 +73,8 @@ public:
     
     bool getFinNiveau() const;
     
+    bool getPerdu() const;
+
     /**
      * @brief Set le numéro du niveau
      * @param num : le numéro du niveau
@@ -79,6 +82,9 @@ public:
     void setNumNiveau(int num);
 
     void setFinNiveau(bool fin);
+
+    void setPerdu(bool fin);
+
 
     /**
      * @return retourne le carré de la distance entre le joueur et une planête

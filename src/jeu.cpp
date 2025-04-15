@@ -20,6 +20,7 @@ Jeu::Jeu(int l, int h) : j(100,20){
     tab_p.clear();
     //pProche.clear();
     finNiveau = false;
+    perdu = false;
 }
 
 Jeu::~Jeu(){
@@ -58,10 +59,17 @@ void Jeu::setFinNiveau(bool fin){
     finNiveau = fin;
 }
 
+void Jeu::setPerdu(bool perd){
+    perdu = perd;
+}
+
 bool Jeu::getFinNiveau() const{
     return finNiveau;
 }
 
+bool Jeu::getPerdu() const{
+    return perdu;
+}
 
 int Jeu::getLargeur()const{
     return largeur;
@@ -113,7 +121,7 @@ void Jeu::chargerNiveau(){
 void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     // Vérification si le joueur a perdu tout son oxygène
     if (j.getOxygene().perdu()) {
-        setFinNiveau(true);
+        setPerdu(true);
         chargerNiveau(); // Recharge le niveau
         demander = false; // Réinitialise l'état de demande
         return; // Sortie immédiate
@@ -132,6 +140,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
 
     // Gestion des différentes situations du joueur
     if (j.getSituation() == SUR_PLANETE) {
+        setPerdu(false);
         setFinNiveau(false);
         // Calcul de l'intersection avec la planète
         calculateIntersection(j.getPlaneteProche());
@@ -139,7 +148,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
         // Gestion selon le type de planète
         switch (j.getPlaneteProche()[0]->getType()) {
             case ETOILE:
-                setFinNiveau(true);
+                setPerdu(true);
                 chargerNiveau(); // Réinitialise le niveau
                 demander = false;
                 break;
