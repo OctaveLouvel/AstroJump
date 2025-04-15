@@ -4,6 +4,7 @@ project(Project-S)
 find_package(SDL2 REQUIRED)
 find_package(SDL2_ttf REQUIRED)
 find_package(SDL2_image REQUIRED)
+find_package(SDL2_mixer REQUIRES)
 
 include(FetchContent)
 
@@ -27,7 +28,7 @@ add_executable(debug_sdl ${SRCS_SDL})
 
 target_link_libraries(debug_txt nlohmann_json::nlohmann_json)
 
-target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image nlohmann_json::nlohmann_json)
+target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image SDL2_mixer nlohmann_json::nlohmann_json)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_definitions(-DDEBUG)

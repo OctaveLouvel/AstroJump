@@ -3,6 +3,7 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
+#include <SDL2/SDL_mixer.h>
 #include <time.h>
 #include "jeu.h"
 
@@ -42,6 +43,9 @@ private:
     SDL_Rect recAttraction;
     SDL_Texture* texJoueur;
     SDL_Rect recJoueur;
+    Mix_Music* musiqueFond;
+    Mix_Chunk* sonEtoile;
+    Mix_Chunk* sonPlaneteFin;
 
 public:
 
@@ -66,6 +70,11 @@ public:
      * @return : texture SDL
      */
     SDL_Texture* LoadTexture(const char* file, SDL_Renderer* ren);
+
+    /**
+     * @brief Charge les audios du jeu
+     */
+    void loadAudio();
 
     /**
      * @brief Charge les sprites

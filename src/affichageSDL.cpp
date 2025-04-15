@@ -2,6 +2,7 @@
 #include <iostream>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL2/SDL_mixer.h>
 
 AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), texPlanetes(NULL), texJoueur(NULL) {
 	if (SDL_Init(SDL_INIT_VIDEO) < 0){
@@ -19,6 +20,11 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920
 		cout << "Error loading font: " << TTF_GetError() << endl;
 		SDL_Quit();
 	}
+
+	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+		cout << "Erreur lors de l'initialisation de SDL_mixer : " << Mix_GetError() << endl;
+		SDL_Quit();
+	}
 	
 	//crée une fenetre puis le rendu associé à cette fenetre
 	
@@ -32,6 +38,11 @@ AffichageSDL::~AffichageSDL(){
 	if(text) {SDL_DestroyTexture(text);}
 	if(texJoueur) SDL_DestroyTexture(texJoueur);
 	if(texPlanetes) SDL_DestroyTexture(texPlanetes);
+	if (musiqueFond) Mix_FreeMusic(musiqueFond);
+	if (sonEtoile)  Mix_FreeChunk(sonEtoile);
+	if (sonPlaneteFin) Mix_FreeChunk(sonPlaneteFin);
+
+	Mix_CloseAudio();
 	
 	text = NULL;
 	texPlanetes = NULL;
@@ -73,6 +84,23 @@ void AffichageSDL::loadSprites() {
 	recJoueur = {0,0,23*4,32*4};
 }
 
+void AffichageSDL::loadAudio() {
+    musiqueFond = Mix_LoadMUS("../audio/musique_fond.mp3");
+    if (!musiqueFond) {
+        cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
+    }
+
+    sonEtoile = Mix_LoadWAV("../audio/son_etoile.wav");
+    if (!sonEtoile) {
+        cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
+    }
+
+    sonPlaneteFin = Mix_LoadWAV("../audio/son_planete_fin.wav");
+    if (!sonPlaneteFin) {
+        cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
+    }
+}
+
 void AffichageSDL::boucle(){
 	float fps = 75;
 	float tick = 240;
@@ -85,6 +113,10 @@ void AffichageSDL::boucle(){
 	
 	jeu.setNumNiveau(0);
 	loadSprites();
+
+	if (musiqueFond) {
+		Mix_PlayMusic(musiqueFond, -1); // -1 pour jouer en boucle
+	}
 	
 	while(!cancel){
 		getEvent(demander, cancel);
@@ -124,6 +156,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			case SDL_MOUSEBUTTONUP:
 				if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
 				// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
+
 				SDL_GetMouseState(&mousX,&mousY);
 					
 				int posX = int(jeu.getJoueur().getPosition()[0]);
