@@ -189,6 +189,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     if ((j.getPosition()[0] < 0) ||
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)) {
         chargerNiveau(); // Recharge le niveau si le joueur sort des limites
+        setPerdu(true);
         demander = false;
     }
 
