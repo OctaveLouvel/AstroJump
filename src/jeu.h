@@ -64,6 +64,11 @@ public:
      * @return un entier qui correspond au niveau
      */
     int getNumNiveau() const;
+
+    /**
+     * @return un entier qui correspond au nombre de niveaux
+     */
+    int getNombreNiveau() const;
     
     bool getFinNiveau() const;
     

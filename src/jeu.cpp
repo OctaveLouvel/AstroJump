@@ -45,6 +45,10 @@ int Jeu::getNumNiveau() const{
     return numNiveau;
 }
 
+int Jeu::getNombreNiveau() const{
+    return maxNumNiveau;
+}
+
 void Jeu::setNumNiveau(int num){
     numNiveau = num<0 ? maxNumNiveau + (num % maxNumNiveau): num % maxNumNiveau;
     chargerNiveau();

@@ -12,10 +12,17 @@ AffichageTxt:: AffichageTxt(int hauteur, int largeur) : jeu(hauteur,largeur){
 }
 
 unsigned int AffichageTxt::choixNiveau(){
-    unsigned int niveau;
-    cout<<"Choisir niveau : (1 <-> 6)"<<endl;
+    int niveau;
+    cout<<"Choisir niveau : (1 <-> " << jeu.getFinNiveau()+1 << ')'<<endl;
     cin>>niveau;
-    return niveau;
+    while(niveau < 1 || niveau>jeu.getFinNiveau()+1)
+    {
+        cout<< "Niveau invalide, veuillez entrer un Niveau entre 1 et " << jeu.getFinNiveau()+1<<endl;
+        cout<<"Choisir niveau : (1 <-> " << jeu.getFinNiveau()+1 << ')'<<endl;
+        cin>>niveau;
+    }
+    
+    return niveau -1;
 }
 
 void AffichageTxt::getEvent(float& angle,float& intensite, bool& finDuJeu)
@@ -73,7 +80,8 @@ void AffichageTxt::afficherConsole()
 
 
 void AffichageTxt::boucle(){
-    bool finDuJeu = false, demander = false;
+    bool cancel = false;
+	bool demander = false;
     cout<<"test"<<endl;
     int niveau = choixNiveau();
     cout<<"test"<<endl;
@@ -83,21 +91,17 @@ void AffichageTxt::boucle(){
     jeu.setNumNiveau(niveau);
     initFichierLog();
 
-    cout<< "test"<<endl;
-    //jeu.getJoueur().getOxygene().start();
-
-    while(!finDuJeu){
+    while(!cancel){
         float angle, intensite;
-        jeu.update(demander, finDuJeu, 10.f);
+        jeu.update(demander, cancel, 10.f);
         afficherConsole();
         boucleFichierLog();
 
         if (demander){ 
             cout<<"Le joueur est sur une planète"<<endl;
-            //test
             cout<<"position du joueur: "<<jeu.getJoueur().getPosition()[0]<< " , "<<jeu.getJoueur().getPosition()[1]<<endl;
 
-            getEvent(angle, intensite, finDuJeu);
+            getEvent(angle, intensite, cancel);
             //inversé à cause de SDL
             angle *= -(M_PI / 180);
             jeu.getJoueur().impulsion(angle, intensite);
@@ -105,7 +109,6 @@ void AffichageTxt::boucle(){
         
         this_thread::sleep_for(chrono::milliseconds(10));
     }
-    //A changer apres
     cout << "PERDU" << endl;
 }
 
