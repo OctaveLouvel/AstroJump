@@ -82,6 +82,7 @@ void AffichageSDL::loadSprites() {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 	recJoueur = {0,0,23*4,32*4};
+	recJoueurSol = {23*4,0,23*4,32*4};
 }
 
 void AffichageSDL::loadAudio() {
@@ -234,17 +235,8 @@ void AffichageSDL::draw(const bool demander){
 		decalX = jeu.getLargeur()/2 - jeu.getJoueur().getPosition()[0]*zoom;
 	}
 	
+	SDL_Texture* currentTex = nullptr;
 	
-	float rJ = jeu.getJoueur().getRayon() * zoom;
-	
-	//Pour le rendu du joueur
-	SDL_Texture* currentTex = texJoueur;
-	if (currentTex) {
-		SDL_Rect dst = { int(posX - rJ), int(posY - rJ), int(rJ * 2), int(rJ * 2) };
-    	SDL_RenderCopy(renderer, texJoueur, &recJoueur, &dst);
-	}
-	// SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
-	// drawCircle(rJ,posX, posY, false);
 	
 	//Direction fleche acceleration
 	SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
@@ -290,6 +282,9 @@ void AffichageSDL::draw(const bool demander){
 		}
 		
 	}
+	
+
+
 	//Affichage avec SDL sans texture
 		// switch (jeu.getPlanete(i).getType())
 		// {
@@ -371,6 +366,25 @@ void AffichageSDL::draw(const bool demander){
 		float Y = 10*tempsImpu*sin(angleMouse) + posY;
 		SDL_RenderDrawLine(renderer, posX, posY, X, Y);
 	}
+
+	//Pour le rendu du joueur
+	float rJ = jeu.getJoueur().getRayon() * zoom;
+	currentTex = texJoueur;
+	if (currentTex) {
+		SDL_Rect dst = { int(posX - rJ), int(posY - rJ), int(rJ * 2), int(rJ * 2) }; // Rectangle de destination
+		SDL_Point center = { int(rJ), int(rJ) }; // Centre de rotation
+		if(demander){
+			double angleTex = anglePlanete * 180.0 / M_PI + 90;
+			SDL_RenderCopyEx(renderer, currentTex, &recJoueurSol, &dst, angleTex, &center, SDL_FLIP_NONE);
+		}
+		else{
+			//Recuperation de l'angle selon la vitesse
+			double angleTex = atan2(jeu.getJoueur().getVitesse()[1],jeu.getJoueur().getVitesse()[0]) * 180.0 / M_PI + 90;
+    		SDL_RenderCopyEx(renderer, currentTex, &recJoueur, &dst, angleTex, &center, SDL_FLIP_NONE);
+		}
+	}
+	// SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
+	// drawCircle(rJ,posX, posY, false);
 	
 	//Debug panel
 	#ifdef DEBUG

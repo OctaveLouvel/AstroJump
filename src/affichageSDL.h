@@ -43,6 +43,7 @@ private:
     SDL_Rect recAttraction;
     SDL_Texture* texJoueur;
     SDL_Rect recJoueur;
+    SDL_Rect recJoueurSol;
     Mix_Music* musiqueFond;
     Mix_Chunk* sonEtoile;
     Mix_Chunk* sonPlaneteFin;
