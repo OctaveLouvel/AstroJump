@@ -4,7 +4,7 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL) {
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL), bulleTuto(NULL) {
 	if (SDL_Init(SDL_INIT_VIDEO) < 0){
 		cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
 		SDL_Quit();
@@ -37,6 +37,7 @@ AffichageSDL::~AffichageSDL(){
 	TTF_CloseFont(font);
 	if(text) {SDL_DestroyTexture(text);}
 	if(tuto) {SDL_DestroyTexture(tuto);}
+	if(bulleTuto) {SDL_DestroyTexture(bulleTuto);}
 	if(texJoueur) SDL_DestroyTexture(texJoueur);
 	if(texPlanetes) SDL_DestroyTexture(texPlanetes);
 	if (musiqueFond) Mix_FreeMusic(musiqueFond);
@@ -47,6 +48,8 @@ AffichageSDL::~AffichageSDL(){
 	Mix_CloseAudio();
 	
 	text = NULL;
+	tuto = NULL;
+	bulleTuto = NULL;
 	texPlanetes = NULL;
 	texJoueur = NULL;
 	SDL_DestroyRenderer(renderer);
@@ -118,8 +121,11 @@ void AffichageSDL::loadAudio() {
 	}
 }
 
-void AffichageSDL:: loadAnimationFin(SDL_Renderer* renderer){
-
+void AffichageSDL::loadBulleTuto() {
+    bulleTuto = LoadTexture("../sprites/BulleTuto.png", renderer);
+    if (!bulleTuto) {
+        std::cout << "Erreur lors du chargement de la texture de la bulle : " << IMG_GetError() << std::endl;
+    }
 }
 
 void AffichageSDL::boucle(){
@@ -135,6 +141,7 @@ void AffichageSDL::boucle(){
 	jeu.setNumNiveau(0);
 	loadSprites();
 	loadAudio();
+	loadBulleTuto();
 
 	if (musiqueFond) {
 		Mix_PlayMusic(musiqueFond, -1); 
@@ -501,43 +508,68 @@ void AffichageSDL:: NiveauTuto(){
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(0))
 	{
-		string texte = "Bienvenue \nPour donner une impulsion a votre joueur, \nfaites un clic gauche sur votre souris puis relachez";
+		string texte = "Bienvenue \nPour donner une impulsion a ton joueur, \nfais un clic sur ta souris puis relaches";
 		drawTuto(texte);
 	}
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(1))
 	{
 		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition())){
-			string texte = "Tu es un vrai champion \nMais fais attention, pour passer sur la prochaine planète \ntu dois éviter l'étoile qui te tueras a son contact ! ";
+			string texte = "Tu es un vrai champion \nMais fais attention, pour passer sur \nla prochaine planete, tu dois eviter l'etoile \nqui te tueras a son contact ! ";
 			drawTuto(texte);
 		}else {
-			string texte = "Bravo ! \nTu peux maintenant essayer de te mettre en orbite \nou d'atteindre l'autre cote de la planete en un seul clic grace a la gravite!";
+			string texte = "Bravo ! \nTu peux maintenant essayer de te mettre en orbite \nou d'atteindre l'autre cote de la \nplanete en un seul clic grace a la gravite!";
 			drawTuto(texte);
 		}
 	}
+
+	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(3))
+	{
+		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition())){
+			string texte = "Atteins la dernière planete en utilisant \nton jet Pack. Pour cela, fais un clic souris lorsque tu es dans \nl'espace. Attention, cette option n'est pas disponible pour touis les niveaux.";
+			drawTuto(texte);
+		}else{
+			string texte = "Tu es bientot pres a jouer, \nutilise les fleches du clavier pour marcher autour de la planete.";
+			drawTuto(texte);
+		}
+	}
+
 }
 
 void AffichageSDL:: drawTuto(const string& texte){
 	SDL_Color color = {0,0,0};
 	SDL_Rect dest;
+	SDL_Rect destText;
+
+	// Taille et position de la bulle
+    dest.w = 600; 
+    dest.h = 200; 
+    dest.x = (jeu.getLargeur() - dest.w) / 2; 
+    dest.y = jeu.getHauteur() - dest.h - 50; 
+
+	if (bulleTuto) {
+        SDL_RenderCopy(renderer, bulleTuto, NULL, &dest);
+    } 
+
 
 	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, texte.c_str() ,color,0);
 	if (surface != nullptr){
 		
-		dest.w = surface->w / 2;
-		dest.h = surface->h / 2;
-		dest.x = (jeu.getLargeur()-dest.w)/2;
-		dest.y = 0;
+		destText.w = dest.w - 55; // Largeur du texte (avec marges)
+		destText.h = dest.h - 100; // Hauteur du texte (avec marges)
+		destText.x = dest.x + 30; // Décalage horizontal pour centrer le texte dans la bulle
+		destText.y = dest.y + 30; // Décalage vertical pour centrer le texte dans la bulle
 
 		if (tuto != nullptr) {
 			SDL_DestroyTexture(tuto); 
 		}
-		SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
-		SDL_RenderFillRect(renderer, &dest);
+		// SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
+		// SDL_RenderFillRect(renderer, &dest);
 		tuto = SDL_CreateTextureFromSurface(renderer, surface);
 		SDL_FreeSurface(surface); 
+
 		if (tuto != nullptr) {
-			SDL_RenderCopy(renderer, tuto, NULL, &dest);
+			SDL_RenderCopy(renderer, tuto, NULL, &destText);
 		}
 	}
 }
