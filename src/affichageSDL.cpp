@@ -86,20 +86,20 @@ void AffichageSDL::loadSprites() {
 }
 
 void AffichageSDL::loadAudio() {
-    musiqueFond = Mix_LoadMUS("../audio/musique_fond.mp3");
+    musiqueFond = Mix_LoadMUS("../audio/fond.wav");
     if (!musiqueFond) {
         cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
     }
 
-    sonEtoile = Mix_LoadWAV("../audio/son_etoile.wav");
-    if (!sonEtoile) {
-        cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
-    }
+    // sonEtoile = Mix_LoadWAV("../audio/son_etoile.wav");
+    // if (!sonEtoile) {
+    //     cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
+    // }
 
-    sonPlaneteFin = Mix_LoadWAV("../audio/son_planete_fin.wav");
-    if (!sonPlaneteFin) {
-        cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
-    }
+    // sonPlaneteFin = Mix_LoadWAV("../audio/son_planete_fin.wav");
+    // if (!sonPlaneteFin) {
+    //     cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
+    // }
 }
 
 void AffichageSDL::boucle(){
@@ -114,6 +114,7 @@ void AffichageSDL::boucle(){
 	
 	jeu.setNumNiveau(0);
 	loadSprites();
+	loadAudio();
 
 	if (musiqueFond) {
 		Mix_PlayMusic(musiqueFond, -1); // -1 pour jouer en boucle
