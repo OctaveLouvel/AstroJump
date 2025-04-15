@@ -44,10 +44,13 @@ private:
     SDL_Texture* texJoueur;
     SDL_Rect recJoueur;
     SDL_Rect recJoueurSol;
+
     Mix_Music* musiqueFond;
     Mix_Chunk* sonPerdu;
     Mix_Chunk* sonSaut;
     Mix_Chunk* sonFin;
+
+    vector<SDL_Texture*> frames;
 
 public:
 
@@ -63,6 +66,8 @@ public:
      * @brief Destructeur de la classe AffichageSDL
      */
     ~AffichageSDL();
+
+    void loadAnimationFin(SDL_Renderer* renderer);
 
     /**
      * @brief Charge les textures des sprites

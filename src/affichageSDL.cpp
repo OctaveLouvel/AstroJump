@@ -116,6 +116,10 @@ void AffichageSDL::loadAudio() {
 	}
 }
 
+void AffichageSDL:: loadAnimationFin(SDL_Renderer* renderer){
+	
+}
+
 void AffichageSDL::boucle(){
 	float fps = 75;
 	float tick = 240;
