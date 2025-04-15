@@ -157,7 +157,7 @@ public:
     /**
      * @brief Permet de diminuer l'oxygene lorsque l'utilisateur utilise son JetPack
      */
-    void JetPack();
+    void JetPack(float directionX , float directionY);
 
     /**
      * @brief Fonction de test de régression de la classe Joueur

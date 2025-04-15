@@ -43,6 +43,7 @@ AffichageSDL::~AffichageSDL(){
 	if (sonPerdu)  Mix_FreeChunk(sonPerdu);
 	if (sonSaut)  Mix_FreeChunk(sonSaut);
 	if (sonFin) Mix_FreeChunk(sonFin);
+	if (sonJetpack) Mix_FreeChunk(sonJetpack);
 
 	Mix_CloseAudio();
 	
@@ -116,6 +117,13 @@ void AffichageSDL::loadAudio() {
 	}else {
         Mix_VolumeChunk(sonFin, MIX_MAX_VOLUME / 15); 
 	}
+
+	sonJetpack = Mix_LoadWAV("../audio/jetpack.wav");
+    if (!sonJetpack) {
+        cout << "Erreur lors du chargement du son pour le jetpack : " << Mix_GetError() << endl;
+	}else {
+        Mix_VolumeChunk(sonJetpack, MIX_MAX_VOLUME); 
+	}
 }
 
 void AffichageSDL:: loadAnimationFin(SDL_Renderer* renderer){
@@ -130,6 +138,7 @@ void AffichageSDL::boucle(){
 	
 	bool cancel = false;
 	bool demander = false;
+	bool spacePressed = false;
 	tempImpu = 0;
 	
 	jeu.setNumNiveau(0);
@@ -141,18 +150,21 @@ void AffichageSDL::boucle(){
 	}
 	
 	while(!cancel){
+		if(!(jeu.getJoueur().getSituation() == 2))spacePressed = false;
+
 		if (jeu.getFinNiveau() && sonFin){
-			Mix_PlayChannel(-1, sonFin, 0);
+			Mix_PlayChannel(1, sonFin, 0);
 		}
 
 		if (jeu.getPerdu() && sonPerdu){
-			Mix_PlayChannel(-1, sonPerdu, 0);
+			Mix_PlayChannel(1, sonPerdu, 0);
 		}
 
-		getEvent(demander, cancel);
+		getEvent(demander, cancel, spacePressed);
 		if(deltatimeTick>= 1/tick){
 			tickcounter = SDL_GetPerformanceCounter();
 			jeu.update(demander, cancel, deltatimeTick);
+			jetPack(spacePressed);
 		}
 		if(deltatimeFps>= 1/fps){
 			fpscounter = SDL_GetPerformanceCounter();
@@ -163,7 +175,19 @@ void AffichageSDL::boucle(){
 	}
 }
 
-void AffichageSDL::getEvent(bool& demander,bool& cancel){
+void AffichageSDL::jetPack(bool& spacePressed){
+	if(spacePressed){
+		int mousX,mousY;
+		SDL_GetMouseState(&mousX,&mousY);
+		if(jeu.getJoueur().getPosition()[0]>jeu.getLargeur()/3)
+		{
+			mousX = - int(jeu.getLargeur()/3) + jeu.getJoueur().getPosition()[0] + mousX;
+		}
+		jeu.getJoueur().JetPack(mousX,mousY);
+	}
+}
+
+void AffichageSDL::getEvent(bool& demander,bool& cancel, bool& spacePressed){
 	SDL_Event event;
 	int mousX,mousY;
 	double angle;
@@ -184,10 +208,10 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			}
 			break;
 			case SDL_MOUSEBUTTONUP:
-				if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
+				if(demander){
 
 				if (sonSaut){
-					Mix_PlayChannel(-1, sonSaut, 0);
+					Mix_PlayChannel(1, sonSaut, 0);
 				}
 
 				// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
@@ -209,34 +233,39 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 					fImpu = 1;
 				}
 
-				if(jeu.getJoueur().getSituation()== DANS_ESPACE){
-					
-					jeu.getJoueur().JetPack();
-					jeu.getJoueur().impulsion(angle,0.5); //impulsion constante de 3 pour l'instant mais on pourra changer apres
-				}else{
-					jeu.getJoueur().impulsion(angle,fImpu);
-				}
-
+				jeu.getJoueur().impulsion(angle,fImpu);
+				
 				tempImpu = 0;
 				demander = false;
 			}
 			break;
 			case SDL_KEYDOWN: 
 			switch (event.key.keysym.scancode){
+				case SDL_SCANCODE_SPACE:
+				if(jeu.getJoueur().getSituation() == DANS_ESPACE){
+					spacePressed = true;
+					if (sonJetpack){
+						Mix_PlayChannel(2, sonJetpack, -1);
+					}
+				}
+				break;
 				case SDL_SCANCODE_R:
 				jeu.setNumNiveau(jeu.getNumNiveau());
 				demander = false;
 				tempImpu = 0;
+				spacePressed = false;
 				break;
 				case SDL_SCANCODE_B:
 				jeu.setNumNiveau(jeu.getNumNiveau()-1);
 				demander = false;
 				tempImpu = 0;
+				spacePressed = false;
 				break;
 				case SDL_SCANCODE_N:
 				jeu.setNumNiveau(jeu.getNumNiveau()+1);
 				demander = false;
 				tempImpu = 0;
+				spacePressed = false;
 				break;
 				case SDL_SCANCODE_ESCAPE:
 				cancel = true;
@@ -244,6 +273,13 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				default:
 				break;
 			}
+			break;
+			case SDL_KEYUP: 
+			if(event.key.keysym.scancode == SDL_SCANCODE_SPACE){
+				spacePressed = false;
+				Mix_HaltChannel(2);
+			}
+			break;
 		}
 	}
 }
@@ -272,6 +308,7 @@ void AffichageSDL::draw(const bool demander){
 	SDL_Texture* currentTex = nullptr;
 	
 	
+	#ifdef DEBUG
 	//Direction fleche acceleration
 	SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
 	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0]/5.f, posY + jeu.getJoueur().getAcceleration()[1]/5.f);
@@ -279,6 +316,7 @@ void AffichageSDL::draw(const bool demander){
 	//Direction fleche vitesse
 	SDL_SetRenderDrawColor(renderer,255, 255, 0,SDL_ALPHA_OPAQUE);
 	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0]/5.f, posY + jeu.getJoueur().getVitesse()[1]/5.f);
+	#endif
 	
 	//Pour le rendu des planetes    
 	for(int i = 0; i<jeu.getNbPlanetes();i++)

@@ -51,6 +51,7 @@ private:
     Mix_Chunk* sonPerdu;
     Mix_Chunk* sonSaut;
     Mix_Chunk* sonFin;
+    Mix_Chunk* sonJetpack;
 
     vector<SDL_Texture*> frames;
 
@@ -95,6 +96,8 @@ public:
      */
     void boucle();
 
+    void jetPack(bool& spacePressed);
+
     /**
      * @brief Dessine le jeu
      * 
@@ -108,7 +111,7 @@ public:
      * @param demander Booléen qui permet de savoir si le joueur est sur une planète
      * @param cancel Booléen qui permet de savoir si le joueur veut quitter le jeu
      */
-    void getEvent(bool& demander,bool& cancel);
+    void getEvent(bool& demander,bool& cancel, bool& space);
 
     /**
      * @brief Dessine le panneau de débogage
