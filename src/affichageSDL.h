@@ -37,6 +37,7 @@ private:
     SDL_Texture* tuto;
     chrono::time_point<chrono::steady_clock> debutImpu;
     float tempImpu;
+
     SDL_Texture* texPlanetes;
     SDL_Rect recPlaneteNormale;
     SDL_Rect recPlaneteFin;
@@ -46,6 +47,7 @@ private:
     SDL_Rect recJoueur;
     SDL_Rect recJoueurImpu;
     SDL_Rect recJoueurSol;
+    SDL_Texture* bulleTuto;
 
     Mix_Music* musiqueFond;
     Mix_Chunk* sonPerdu;
@@ -90,6 +92,11 @@ public:
      * @brief Charge les sprites
      */
     void loadSprites();
+
+    /**
+     * @brief Charge la bulle contenant le texte du Tuto
+     */
+    void loadBulleTuto();
 
     /**
      * @brief Boucle principale de l'affichage
