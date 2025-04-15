@@ -40,7 +40,8 @@ AffichageSDL::~AffichageSDL(){
 	if(texPlanetes) SDL_DestroyTexture(texPlanetes);
 	if (musiqueFond) Mix_FreeMusic(musiqueFond);
 	if (sonPerdu)  Mix_FreeChunk(sonPerdu);
-	// if (sonPlaneteFin) Mix_FreeChunk(sonPlaneteFin);
+	if (sonSaut)  Mix_FreeChunk(sonSaut);
+	if (sonFin) Mix_FreeChunk(sonFin);
 
 	Mix_CloseAudio();
 	
@@ -89,17 +90,28 @@ void AffichageSDL::loadAudio() {
     musiqueFond = Mix_LoadMUS("../audio/fond.wav");
     if (!musiqueFond) {
         cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
-    }
+    }else {
+		Mix_VolumeMusic(MIX_MAX_VOLUME / 10); 
+	}
 
-    sonPerdu = Mix_LoadWAV("../audio/sonPerdu.ogg");
+    sonPerdu = Mix_LoadWAV("../audio/sonPerdu.mp3");
      if (!sonPerdu) {
          cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
-    }
+    }else {
+		Mix_VolumeChunk(sonPerdu, MIX_MAX_VOLUME / 10); 
+	}
 
-    // sonPlaneteFin = Mix_LoadWAV("../audio/son_planete_fin.wav");
-    // if (!sonPlaneteFin) {
-    //     cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
-    // }
+	sonSaut = Mix_LoadWAV("../audio/sonSaut.ogg");
+	if (!sonSaut) {
+		cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
+	}else {
+        Mix_VolumeChunk(sonSaut, MIX_MAX_VOLUME); 
+	}
+
+    sonFin = Mix_LoadWAV("../audio/sonFin.wav");
+    if (!sonFin) {
+        cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
+    }
 }
 
 void AffichageSDL::boucle(){
@@ -120,13 +132,11 @@ void AffichageSDL::boucle(){
 		Mix_PlayMusic(musiqueFond, -1); 
 	}
 	
-	while(!cancel){
-		cout<< jeu.getFinNiveau() <<endl;
-	
+	while(!cancel){	
 		if (jeu.getFinNiveau() && sonPerdu){
 			Mix_PlayChannel(-1, sonPerdu, 0);
 		}
-		
+
 		getEvent(demander, cancel);
 		if(deltatimeFps>= 1/fps){
 			fpscounter = SDL_GetPerformanceCounter();
@@ -163,8 +173,12 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			break;
 			case SDL_MOUSEBUTTONUP:
 				if(demander || jeu.getJoueur().getSituation()== DANS_ESPACE){
-				// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
 
+				if (sonSaut){
+					Mix_PlayChannel(-1, sonSaut, 0);
+				}
+
+				// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
 				SDL_GetMouseState(&mousX,&mousY);
 					
 				int posX = int(jeu.getJoueur().getPosition()[0]);
@@ -190,6 +204,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 				}else{
 					jeu.getJoueur().impulsion(angle,fImpu);
 				}
+
 				tempImpu = 0;
 				demander = false;
 			}
