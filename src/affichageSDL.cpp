@@ -483,8 +483,13 @@ void AffichageSDL:: NiveauTuto(){
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(1))
 	{
-		string texte = "Bravo ! \n Tu peux maintenant essayer de te mettre en orbite \n ou d'atteindre l'autre côté de la planète en un seul clic grace a la gravité!";
-		drawTuto(texte);
+		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition())){
+			string texte = "Tu es un vrai champion \n Mais fais attention, pour passer sur la prochaine planète \n tu dois éviter l'étoile qui te tueras a son contact ! ";
+			drawTuto(texte);
+		}else {
+			string texte = "Bravo ! \n Tu peux maintenant essayer de te mettre en orbite \n ou d'atteindre l'autre cote de la planete en un seul clic grace a la gravite!";
+			drawTuto(texte);
+		}
 	}
 
 
