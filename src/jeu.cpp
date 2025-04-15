@@ -19,6 +19,7 @@ Jeu::Jeu(int l, int h) : j(100,20){
     nbPlanete = 0;
     tab_p.clear();
     //pProche.clear();
+    finNiveau = false;
 }
 
 Jeu::~Jeu(){
@@ -48,6 +49,15 @@ void Jeu::setNumNiveau(int num){
     numNiveau = num<0 ? maxNumNiveau + (num % maxNumNiveau): num % maxNumNiveau;
     chargerNiveau();
 }
+
+void Jeu::setFinNiveau(bool fin){
+    finNiveau = fin;
+}
+
+bool Jeu::getFinNiveau() const{
+    return finNiveau;
+}
+
 
 int Jeu::getLargeur()const{
     return largeur;
@@ -94,22 +104,12 @@ void Jeu::chargerNiveau(){
     j.setAcceleration(0,0);
 }
 
-// void Jeu::playerPosDyn(float deltatime){
-//     if((j.getPosDyn()[0] == 0 && j.getPosDyn()[1]) == 0){
-//         j.setPosDyn((j.getPosition()[0]-p->getPosition()[0]),(j.getPosition()[1]-p->getPosition()[1]));
-//     }
-    
-//     j.setPosition(
-//         j.getPosDyn()[0] +  p->getPosition()[0],
-//         j.getPosDyn()[1] +  p->getPosition()[1]
-//     );
-//     cout << (p->getPositionDepart()[0] + p->getTemps()*(p->getPositionArrivee()[0] - p->getPositionDepart()[0])) << ',' << (p->getPositionDepart()[1] + p->getTemps()*(p->getPositionArrivee()[1] - p->getPositionDepart()[1]));
-//     cout << "|" <<  p->getPosition()[0] << ',' << p->getPosition()[1] << endl;
-// }
+
 
 void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     // Vérification si le joueur a perdu tout son oxygène
     if (j.getOxygene().perdu()) {
+        setFinNiveau(true);
         chargerNiveau(); // Recharge le niveau
         demander = false; // Réinitialise l'état de demande
         return; // Sortie immédiate
@@ -128,17 +128,20 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
 
     // Gestion des différentes situations du joueur
     if (j.getSituation() == SUR_PLANETE) {
+        setFinNiveau(false);
         // Calcul de l'intersection avec la planète
         calculateIntersection(j.getPlaneteProche());
 
         // Gestion selon le type de planète
         switch (j.getPlaneteProche()[0]->getType()) {
             case ETOILE:
+                setFinNiveau(true);
                 chargerNiveau(); // Réinitialise le niveau
                 demander = false;
                 break;
 
             case FIN:
+                setFinNiveau(true);
                 numNiveau++; // Passe au niveau suivant
                 setNumNiveau(numNiveau);
                 demander = false;

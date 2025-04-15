@@ -45,7 +45,7 @@ private:
     SDL_Rect recJoueur;
     SDL_Rect recJoueurSol;
     Mix_Music* musiqueFond;
-    Mix_Chunk* sonEtoile;
+    Mix_Chunk* sonPerdu;
     Mix_Chunk* sonPlaneteFin;
 
 public:

@@ -39,8 +39,8 @@ AffichageSDL::~AffichageSDL(){
 	if(texJoueur) SDL_DestroyTexture(texJoueur);
 	if(texPlanetes) SDL_DestroyTexture(texPlanetes);
 	if (musiqueFond) Mix_FreeMusic(musiqueFond);
-	if (sonEtoile)  Mix_FreeChunk(sonEtoile);
-	if (sonPlaneteFin) Mix_FreeChunk(sonPlaneteFin);
+	if (sonPerdu)  Mix_FreeChunk(sonPerdu);
+	// if (sonPlaneteFin) Mix_FreeChunk(sonPlaneteFin);
 
 	Mix_CloseAudio();
 	
@@ -91,10 +91,10 @@ void AffichageSDL::loadAudio() {
         cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
     }
 
-    // sonEtoile = Mix_LoadWAV("../audio/son_etoile.wav");
-    // if (!sonEtoile) {
-    //     cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
-    // }
+    sonPerdu = Mix_LoadWAV("../audio/sonPerdu.ogg");
+     if (!sonPerdu) {
+         cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
+    }
 
     // sonPlaneteFin = Mix_LoadWAV("../audio/son_planete_fin.wav");
     // if (!sonPlaneteFin) {
@@ -117,10 +117,16 @@ void AffichageSDL::boucle(){
 	loadAudio();
 
 	if (musiqueFond) {
-		Mix_PlayMusic(musiqueFond, -1); // -1 pour jouer en boucle
+		Mix_PlayMusic(musiqueFond, -1); 
 	}
 	
 	while(!cancel){
+		cout<< jeu.getFinNiveau() <<endl;
+	
+		if (jeu.getFinNiveau() && sonPerdu){
+			Mix_PlayChannel(-1, sonPerdu, 0);
+		}
+		
 		getEvent(demander, cancel);
 		if(deltatimeFps>= 1/fps){
 			fpscounter = SDL_GetPerformanceCounter();
