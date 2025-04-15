@@ -58,6 +58,8 @@ public:
      */
     virtual ~Planete();
 
+    bool operator == (const Planete& autrePlanete) const;
+    
     /**
      * @brief Getter de la position de la planete
      * @return Un tableau de deux réels qui représente la position de la planète

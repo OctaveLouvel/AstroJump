@@ -20,6 +20,20 @@ Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, int
 
 Planete::~Planete() { }
 
+
+bool Planete::operator==(const Planete& autre) const {
+    return (position[0] == autre.position[0] &&
+            position[1] == autre.position[1] &&
+            vitesse[0] == autre.vitesse[0] &&
+            vitesse[1] == autre.vitesse[1] &&
+            acceleration[0] == autre.acceleration[0] &&
+            acceleration[1] == autre.acceleration[1] &&
+            masse == autre.masse &&
+            rayon == autre.rayon &&
+            rayonAttraction == autre.rayonAttraction &&
+            type == autre.type);
+}
+
 const float* Planete::getPosition() const{
     return position;
 }

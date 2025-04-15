@@ -34,6 +34,7 @@ private:
     SDL_Renderer* renderer;
     TTF_Font* font;
     SDL_Texture* text;
+    SDL_Texture* tuto;
     chrono::time_point<chrono::steady_clock> debutImpu;
     float tempImpu;
     SDL_Texture* texPlanetes;
@@ -119,6 +120,9 @@ public:
      */
     void drawDebugPanel(const bool demander,const float angle,const float angleMouse,const float anglePlanete);
     
+    void drawTuto(const string& texte);
+
+    void NiveauTuto();
     //void drawCircle(float rayon, const float posX, const float posY, bool plein);
 };
 
