@@ -4,7 +4,7 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), texPlanetes(NULL), texJoueur(NULL) {
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL) {
 	if (SDL_Init(SDL_INIT_VIDEO) < 0){
 		cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
 		SDL_Quit();
@@ -36,6 +36,7 @@ AffichageSDL::~AffichageSDL(){
 	//Detruit tout
 	TTF_CloseFont(font);
 	if(text) {SDL_DestroyTexture(text);}
+	if(tuto) {SDL_DestroyTexture(tuto);}
 	if(texJoueur) SDL_DestroyTexture(texJoueur);
 	if(texPlanetes) SDL_DestroyTexture(texPlanetes);
 	if (musiqueFond) Mix_FreeMusic(musiqueFond);
@@ -139,7 +140,7 @@ void AffichageSDL::boucle(){
 		Mix_PlayMusic(musiqueFond, -1); 
 	}
 	
-	while(!cancel){	
+	while(!cancel){
 		if (jeu.getFinNiveau() && sonFin){
 			Mix_PlayChannel(-1, sonFin, 0);
 		}
@@ -362,7 +363,6 @@ void AffichageSDL::draw(const bool demander){
 		int mousX, mousY, opacite;
 		SDL_GetMouseState(&mousX,&mousY);
 		
-		
 		if((tempImpu != 0)){
 			tempsImpu = 10*chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
 			if(tempsImpu > 10){
@@ -424,7 +424,12 @@ void AffichageSDL::draw(const bool demander){
 	#ifdef DEBUG
 	drawDebugPanel(demander,angle,angleMouse,anglePlanete);
 	#endif
-	
+
+	// tuto du niveau 1
+	if (jeu.getNumNiveau() == 0){
+		NiveauTuto();
+	}
+
 	SDL_RenderPresent(renderer);
 }
 
@@ -470,6 +475,49 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 		SDL_FreeSurface(surface); // Free the surface to prevent memory leaks
 		if (text != nullptr) {
 			SDL_RenderCopy(renderer, text, NULL, &dest);
+		}
+	}
+}
+
+void AffichageSDL:: NiveauTuto(){
+
+	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(0))
+	{
+		string texte = "Bienvenue \n Pour donner une impulsion a votre joueur, \n faites un clic gauche sur votre souris puis relachez";
+		drawTuto(texte);
+	}
+
+	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(1))
+	{
+		string texte = "Bravo ! \n Tu peux maintenant essayer de te mettre en orbite \n ou d'atteindre l'autre côté de la planète en un seul clic grace a la gravité!";
+		drawTuto(texte);
+	}
+
+
+
+}
+
+void AffichageSDL:: drawTuto(const string& texte){
+	SDL_Color color = {255,255,255};
+	SDL_Rect dest;
+
+	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, texte.c_str() ,color,0);
+	if (surface != nullptr){
+		// dest.x = jeu.getLargeur()/2;
+		// dest.y = jeu.getHauteur()/2;
+		dest.x = 1000;
+		dest.y = 0;
+		dest.w = surface->w / 4;
+		dest.h = surface->h / 4;
+
+		if (tuto != nullptr) {
+			SDL_DestroyTexture(tuto); 
+		}
+
+		tuto = SDL_CreateTextureFromSurface(renderer, surface);
+		SDL_FreeSurface(surface); 
+		if (tuto != nullptr) {
+			SDL_RenderCopy(renderer, tuto, NULL, &dest);
 		}
 	}
 }
