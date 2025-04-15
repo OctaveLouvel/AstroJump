@@ -55,6 +55,18 @@ void Planete::updatePos(float deltatime){
 
     position[0] = position[0] + vitesse[0] * deltatime;
     position[1] = position[1] + vitesse[1] * deltatime;
+
+    if(position[1] < 0 || position[1] > 1080){
+        vitesse[0] = -vitesse[0];
+        vitesse[1] = -vitesse[1];
+
+    }
+    if(position[0] < 0 ){
+        vitesse[0] = -vitesse[0];
+        vitesse[1] = -vitesse[1];
+
+    }
+
 }
 
 
