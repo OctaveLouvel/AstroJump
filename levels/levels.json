@@ -64,7 +64,16 @@
       "ID": 5,
       "planetes": [
         {"x":250,"y":504,"masse":50,"rayon":50,"rayonAttraction":300,"type":0},
-        {"x":1750,"y":504,"masse":100,"rayon":100,"rayonAttraction":300,"type":3}
+        {"x":700,"y":300,"vitessex":0 ,"vitessey":-150, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":1000,"y":500,"vitessex":0 ,"vitessey":-200, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":1200,"y":700,"vitessex":0 ,"vitessey":300, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":1400,"y":504,"vitessex":0 ,"vitessey":100, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":1750,"y":504,"masse":100,"rayon":100,"rayonAttraction":300,"type":0},
+        {"x":2400,"y":300,"vitessex":0 ,"vitessey":-200, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":2700,"y":500,"vitessex":0 ,"vitessey":-500, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":2900,"y":700,"vitessex":0 ,"vitessey":400, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":3000,"y":504,"vitessex":0 ,"vitessey":200, "masse":50,"rayon":50,"rayonAttraction":200,"type":1},
+        {"x":3450,"y":504,"masse":100,"rayon":100,"rayonAttraction":300,"type":3}
       ],
       "joueur": {"x":400,"y":504,"masse":20,"rayon":10,"oxygene":100}
     },
@@ -101,9 +110,11 @@
       "ID": 8,
       "planetes": [
         { "x": 500, "y": 500, "masse": 100, "rayon": 100, "rayonAttraction": 400, "type": 0 },
-        { "x": 800, "y": 30, "masse": 200, "rayon": 150, "rayonAttraction": 500, "type": 1 },
-        { "x": 1000, "y": 900, "masse": 100, "rayon": 100, "rayonAttraction": 400, "type": 1 },
-        { "x": 3000, "y": 500, "masse": 200, "rayon": 80, "rayonAttraction": 300, "type": 3 }
+        { "x": 800, "y": 30, "masse": 200, "rayon": 150, "rayonAttraction": 500, "type": 0 },
+        { "x": 1000, "y": 900, "masse": 100, "rayon": 100, "rayonAttraction": 400, "type": 0 },
+        { "x": 3000, "y": 500, "masse": 200, "rayon": 80, "rayonAttraction": 300, "type": 0 },
+        { "x": 2000, "y": 500, "masse": 100, "rayon": 100, "rayonAttraction": 400, "type": 3 },
+        { "x": 1500, "y": 500, "masse": 100, "rayon": 100, "rayonAttraction": 400, "type": 1 }
       ],
       "joueur": { "x": 800, "y": 500, "masse": 20, "rayon": 10, "oxygene": 100 }
     },
