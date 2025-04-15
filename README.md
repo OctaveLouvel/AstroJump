@@ -33,8 +33,8 @@ cd ../log
 ```
 
 Vous pouvez aussi utiliser python3 et matplotlib et numpy pour revoir votre partie en mode texte
-Créer votre machine virtuelle
 ```
+# Créer votre machine virtuelle
 python3 -m venv .venv
 source .venv/bin/activate
 pip install matplotlib
