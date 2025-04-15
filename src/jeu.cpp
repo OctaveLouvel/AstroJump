@@ -118,6 +118,8 @@ void Jeu::chargerNiveau(){
 
 void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     // Vérification si le joueur a perdu tout son oxygène
+    setPerdu(false);
+    setFinNiveau(false);
     if (j.getOxygene().perdu()) {
         setPerdu(true);
         chargerNiveau(); // Recharge le niveau
@@ -134,12 +136,14 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     j.updatePos(deltatime);
 
     // Mise à jour de la situation du joueur (SUR_PLANETE, DANS_ATTRACTION, DANS_ESPACE)
+    if(!demander){
+
+    } 
     updateSituation();
 
     // Gestion des différentes situations du joueur
     if (j.getSituation() == SUR_PLANETE) {
-        setPerdu(false);
-        setFinNiveau(false);
+        
         // Calcul de l'intersection avec la planète
         calculateIntersection(j.getPlaneteProche());
 
@@ -181,6 +185,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     if ((j.getPosition()[0] < 0) ||
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)) {
         chargerNiveau(); // Recharge le niveau si le joueur sort des limites
+        demander = false;
     }
 
     // Met à jour la dernière position du joueur
@@ -212,13 +217,13 @@ void Jeu::gravite(){
     j.setAcceleration(accX,accY);
 }
 
-//Marche bien
 void Jeu::updateSituation(){
     bool space = true;
     float distance;
     j.clearPlaneteProche();
     for(int i =0; i<nbPlanete;i++){
         distance = cubicDistance(tab_p[i]);
+        // Si sur planete
         if(distance <= pow(tab_p[i].getRayon() + j.getRayon(),2)){
             j.setSituation(SUR_PLANETE);
             j.clearPlaneteProche();
@@ -226,6 +231,7 @@ void Jeu::updateSituation(){
             j.setPlaneteProche(tab_p[i]);
             return;
         }
+        // Si dans l'attraction
         else if(distance <= pow(tab_p[i].getRayonAttraction(),2)){
             j.setSituation(DANS_ATTRACTION);
             j.setPlaneteProche(tab_p[i]);

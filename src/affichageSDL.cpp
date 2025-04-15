@@ -194,9 +194,9 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 					
 				int posX = int(jeu.getJoueur().getPosition()[0]);
 				int posY = int(jeu.getJoueur().getPosition()[1]);
-				if(posX>jeu.getLargeur()/2)
+				if(posX>jeu.getLargeur()/3)
 				{
-					posX = int(jeu.getLargeur()/2);
+					posX = int(jeu.getLargeur()/3);
 				}
 				angle = atan2(posY-mousY,posX-mousX);
 
@@ -263,9 +263,9 @@ void AffichageSDL::draw(const bool demander){
 	// float decalY = jeu.getHauteur()/2 - jeu.getJoueur().getPosition()[1]*zoom;
 	
 	//La caméra suit le joueur
-	if(posX>jeu.getLargeur()/2){
-		posX = jeu.getLargeur()/2;
-		decalX = jeu.getLargeur()/2 - jeu.getJoueur().getPosition()[0]*zoom;
+	if(posX>jeu.getLargeur()/3){
+		posX = jeu.getLargeur()/3;
+		decalX = jeu.getLargeur()/3- jeu.getJoueur().getPosition()[0]*zoom;
 	}
 	
 	SDL_Texture* currentTex = nullptr;
@@ -379,8 +379,8 @@ void AffichageSDL::draw(const bool demander){
 		
 		//Faire que l'angle de visée sois reduit à la tangente du cercle
 		if(demander){
-			float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0];
-			float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1];
+			float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0] + decalX;
+			float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1] + decalY;
 			anglePlanete = atan2(posY-posPY, posX-posPX);
 			angle = angleMouse - anglePlanete;
 			//Normaliser l'angle
@@ -433,11 +433,12 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 	
 	SDL_Rect dest;
 	Joueur& j = jeu.getJoueur();
-	string accelerationText =
+	string joueurText =
 	"Niveau: " + to_string(jeu.getNumNiveau()) +
 	"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
 	"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
-	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1]))
+	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
+	"\nSituation: " + to_string(j.getSituation())
 	;
 	
 	string angleText = "";
@@ -449,14 +450,7 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 		;
 	}
 	
-	// static string lastDebugText;
-	// string currentDebugText = accelerationText;
-	// if (lastDebugText != currentDebugText) {
-	//     lastDebugText = currentDebugText;
-	//     // Create new texture here
-	// }
-	
-	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (accelerationText + angleText).c_str() ,color,0);
+	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (joueurText + angleText).c_str() ,color,0);
 	if (surface != nullptr) {
 		dest.x = 0;
 		dest.y = 0;
