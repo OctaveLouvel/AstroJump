@@ -73,10 +73,10 @@ void AffichageSDL::loadSprites() {
 	if (!texPlanetes) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
-	recAttraction = {224,0,96,96};
-	recPlaneteFin = {112+(16+96)*2,0,96,96};
-	recPlaneteEtoile = {112,0,96,96};
-	recPlaneteNormale = {0,0,96,96};
+	recAttraction = {2240,0,960,960};
+	recPlaneteFin = {(112+(16+96)*2)*10,0,960,960};
+	recPlaneteEtoile = {1120,0,960,960};
+	recPlaneteNormale = {0,0,960,960};
 	//chargement du joueur
 	texJoueur = LoadTexture("../sprites/Astronaute.png", renderer);
 	if (!texJoueur) {
@@ -117,7 +117,7 @@ void AffichageSDL::loadAudio() {
 }
 
 void AffichageSDL:: loadAnimationFin(SDL_Renderer* renderer){
-	
+
 }
 
 void AffichageSDL::boucle(){
