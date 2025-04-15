@@ -223,6 +223,30 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel){
 			break;
 			case SDL_KEYDOWN: 
 			switch (event.key.keysym.scancode){
+				case SDL_SCANCODE_RIGHT:
+				if(demander){
+					jeu.getJoueur().impulsion(M_PI,0.5);
+					demander = false;
+				}
+				break;
+				case SDL_SCANCODE_UP:
+				if(demander){
+					jeu.getJoueur().impulsion(M_PI_2,0.5);
+					demander = false;
+				}
+				break;
+				case SDL_SCANCODE_LEFT:
+				if(demander){
+					jeu.getJoueur().impulsion(0,0.5);
+					demander = false;
+				}
+				break;
+				case SDL_SCANCODE_DOWN:
+				if(demander){
+					jeu.getJoueur().impulsion(M_PI_2*3,0.5);
+					demander = false;
+				}
+				break;
 				case SDL_SCANCODE_R:
 				jeu.setNumNiveau(jeu.getNumNiveau());
 				demander = false;
