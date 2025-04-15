@@ -110,10 +110,12 @@ void Jeu::chargerNiveau(){
 
     auto jdata = leveldata["joueur"];
     j.setPosition(jdata["x"],jdata["y"]);
+    j.setLastPosition(jdata["x"],jdata["y"]);
     j.getOxygene().start(jdata["oxygene"]); 
 
     j.setVitesse(0,0);
     j.setAcceleration(0,0);
+    j.setSituation(DANS_ESPACE);
 }
 
 void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
@@ -153,6 +155,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
                 setPerdu(true);
                 chargerNiveau(); // Réinitialise le niveau
                 demander = false;
+                return;
                 break;
 
             case FIN:
@@ -160,6 +163,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
                 numNiveau++; // Passe au niveau suivant
                 setNumNiveau(numNiveau);
                 demander = false;
+                return;
                 break;
 
             default:
@@ -190,6 +194,14 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
 
     // Met à jour la dernière position du joueur
     j.setLastPosition(j.getPosition()[0], j.getPosition()[1]);
+
+    // Vérifie si le joueur est hors des limites de l'écran
+    // if ((j.getPosition()[0] < 0) || (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)) {
+    //     chargerNiveau(); // Recharge le niveau si le joueur sort des limites
+    //     return;
+    //     demander = false;
+    // }
+
 }
 
 float Jeu::cubicDistance(const Planete& p)const{
