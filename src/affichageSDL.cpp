@@ -83,13 +83,17 @@ void AffichageSDL::loadSprites() {
 	recPlaneteEtoile = {1120,0,960,960};
 	recPlaneteNormale = {0,0,960,960};
 	//chargement du joueur
-	texJoueur = LoadTexture("../sprites/Astronaute.png", renderer);
+	texJoueur = LoadTexture("../sprites/Astronaute(2).png", renderer);
 	if (!texJoueur) {
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
-	recJoueurSol = {0,0,92,160};
-	recJoueurImpu = {92,0,92,160};
-	recJoueur = {92*2,0,92,128};
+	// recJoueurSol = {0,0,92,160};
+	// recJoueurImpu = {92,0,92,160};
+	// recJoueur = {92*2,0,92,128};
+
+	recJoueurSol = {0,0,24,24};
+	recJoueurImpu = {24,0,24,40};
+	recJoueur = {24*2,0,24,128/4};
 }
 
 void AffichageSDL::loadAudio() {
@@ -97,7 +101,7 @@ void AffichageSDL::loadAudio() {
     if (!musiqueFond) {
         cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
     }else {
-		Mix_VolumeMusic(MIX_MAX_VOLUME / 6); 
+		Mix_VolumeMusic(MIX_MAX_VOLUME); 
 	}
 
     sonPerdu = Mix_LoadWAV("../audio/sonPerdu.mp3");
@@ -455,10 +459,10 @@ void AffichageSDL::draw(const bool demander){
 			if (angle > M_PI) angle -= 2 * M_PI;
 			if (angle < -M_PI) angle += 2 * M_PI;
 
-			if(angle>=M_PI_2){
-				angleMouse = M_PI_2 + anglePlanete;
-			}else if(angle<=-M_PI_2){
-				angleMouse = -M_PI_2 + anglePlanete;
+			if(angle>=M_PI*4/9){
+				angleMouse = M_PI*4/9 + anglePlanete;
+			}else if(angle<=-M_PI*4/9){
+				angleMouse = -M_PI*4/9 + anglePlanete;
 			}
 		}
 

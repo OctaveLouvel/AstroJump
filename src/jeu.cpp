@@ -87,7 +87,6 @@ void Jeu::chargerNiveau(){
         return;
     }
     
-    
     json data;
     file >> data;
     const auto& leveldata = data["Niveaux"][numNiveau];
