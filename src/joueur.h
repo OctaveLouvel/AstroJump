@@ -35,6 +35,11 @@ private:
     float masse;
     float rayon;
     Oxygene oxygene;
+    bool jetPack;
+    /**
+     * @param situation : situation du joueur
+     * @param pProche : tableau de planete proche
+     */
     OuEstJoueur situation;
     vector<Planete*> pProche;
 
