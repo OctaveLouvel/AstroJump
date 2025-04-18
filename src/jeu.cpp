@@ -112,6 +112,12 @@ void Jeu::chargerNiveau(){
     j.setLastPosition(jdata["x"],jdata["y"]);
     j.getOxygene().start(jdata["oxygene"]); 
 
+    if(jdata.contains("jetpack")){
+        j.setJetpackActive(true);
+    }else{
+        j.setJetpackActive(false);
+    }
+
     j.setVitesse(0,0);
     j.setAcceleration(0,0);
     j.setSituation(DANS_ESPACE);

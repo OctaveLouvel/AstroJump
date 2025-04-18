@@ -35,7 +35,7 @@ private:
     float masse;
     float rayon;
     Oxygene oxygene;
-    bool jetPack;
+    bool jetPackActive;
     /**
      * @param situation : situation du joueur
      * @param pProche : tableau de planete proche
@@ -159,8 +159,12 @@ public:
      */
     vector<Planete*> getPlaneteProche()const;
 
+    bool getJetpackActive()const;
+
+    void setJetpackActive(bool etat);
+
     /**
-     * @brief Permet de diminuer l'oxygene lorsque l'utilisateur utilise son JetPack
+     * @brief Permet de diminuer l'oxygene lorsque l'utilisateur utilise son JetPack et de donner une impulsion
      */
     void JetPack(float directionX , float directionY);
 

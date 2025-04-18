@@ -43,6 +43,7 @@ private:
     SDL_Rect recPlaneteFin;
     SDL_Rect recPlaneteEtoile;
     SDL_Rect recAttraction;
+    SDL_Rect recAttractionAnim;
     SDL_Texture* texJoueur;
     SDL_Rect recJoueur;
     SDL_Rect recJoueurImpu;
@@ -71,6 +72,8 @@ public:
      * @brief Destructeur de la classe AffichageSDL
      */
     ~AffichageSDL();
+
+    void drawCircle(float rayon, const float posX, const float posY, bool plein);
 
     void loadAnimationFin(SDL_Renderer* renderer);
 

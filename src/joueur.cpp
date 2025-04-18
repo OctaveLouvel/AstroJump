@@ -120,11 +120,19 @@ void Joueur::impulsion(float orientation, float intensite){
 void Joueur::JetPack(float directionX , float directionY){
     double angle;
     angle = atan2(position[1]-directionY,position[0]-directionX);
-    if(jetPack){
-        impulsion(angle,0.01f);
+    if(jetPackActive){
+        impulsion(angle,0.1f);
+        std::chrono::duration<double> temps = std::chrono::duration<double>(oxygene.getTempsRestant().count() - 0.1f);
+        oxygene.setTempsRestant(temps);
     }
-    std::chrono::duration<double> temps = std::chrono::duration<double>(oxygene.getTempsRestant().count() - 0.1f);
-    oxygene.setTempsRestant(temps);
+}
+
+bool Joueur::getJetpackActive()const{
+    return jetPackActive;
+}
+
+void Joueur::setJetpackActive(bool etat){
+    jetPackActive = etat;
 }
 
 void Joueur:: testRegression()
