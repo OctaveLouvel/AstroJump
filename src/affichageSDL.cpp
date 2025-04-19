@@ -92,6 +92,11 @@ void AffichageSDL::loadSprites() {
 	recJoueurImpu = {23,0,23,37};
 	recJoueur = {23*2,0,23,32};
 
+	bulleTuto = LoadTexture("../sprites/BulleTuto.png", renderer);
+    if (!bulleTuto) {
+        std::cout << "Erreur lors du chargement de la texture de la bulle : " << IMG_GetError() << std::endl;
+    }
+
 	// recJoueurSol = {0,0,24,24};
 	// recJoueurImpu = {24,0,24,40};
 	// recJoueur = {24*2,0,24,128/4};
@@ -133,12 +138,6 @@ void AffichageSDL::loadAudio() {
 	}
 }
 
-void AffichageSDL::loadBulleTuto() {
-    bulleTuto = LoadTexture("../sprites/BulleTuto.png", renderer);
-    if (!bulleTuto) {
-        std::cout << "Erreur lors du chargement de la texture de la bulle : " << IMG_GetError() << std::endl;
-    }
-}
 
 void AffichageSDL::boucle(){
 	float fps = 75;
@@ -154,7 +153,6 @@ void AffichageSDL::boucle(){
 	jeu.setNumNiveau(0);
 	loadSprites();
 	loadAudio();
-	loadBulleTuto();
 
 	if (musiqueFond) {
 		Mix_PlayMusic(musiqueFond, -1); 
