@@ -4,50 +4,72 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur): jeu(1920,1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL), bulleTuto(NULL) {
-	if (SDL_Init(SDL_INIT_VIDEO) < 0){
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(1920, 1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL), bulleTuto(NULL)
+{
+	if (SDL_Init(SDL_INIT_VIDEO) < 0)
+	{
 		cout << "Erreur lors de l'initialisation de SDL : " << SDL_GetError() << endl;
 		SDL_Quit();
 	}
-	
-	if (TTF_Init() != 0){
+
+	if (TTF_Init() != 0)
+	{
 		cout << "Erreur lors de l'initialisation de la SDL_ttf : " << TTF_GetError() << endl;
 		SDL_Quit();
-	}   
-	
+	}
+
 	font = TTF_OpenFont("../data/ARIAL.TTF", 72);
-	if (!font) {
+	if (!font)
+	{
 		cout << "Error loading font: " << TTF_GetError() << endl;
 		SDL_Quit();
 	}
 
-	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+	if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
+	{
 		cout << "Erreur lors de l'initialisation de SDL_mixer : " << Mix_GetError() << endl;
 		SDL_Quit();
 	}
-	
-	//crée une fenetre puis le rendu associé à cette fenetre
-	
+
+	// crée une fenetre puis le rendu associé à cette fenetre
+
 	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP);
-	renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_ACCELERATED);
+	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 }
 
-AffichageSDL::~AffichageSDL(){
-	//Detruit tout
+AffichageSDL::~AffichageSDL()
+{
+	// Detruit tout
 	TTF_CloseFont(font);
-	if(text) {SDL_DestroyTexture(text);}
-	if(tuto) {SDL_DestroyTexture(tuto);}
-	if(bulleTuto) {SDL_DestroyTexture(bulleTuto);}
-	if(texJoueur) SDL_DestroyTexture(texJoueur);
-	if(texPlanetes) SDL_DestroyTexture(texPlanetes);
-	if (musiqueFond) Mix_FreeMusic(musiqueFond);
-	if (sonPerdu)  Mix_FreeChunk(sonPerdu);
-	if (sonSaut)  Mix_FreeChunk(sonSaut);
-	if (sonFin) Mix_FreeChunk(sonFin);
-	if (sonJetpack) Mix_FreeChunk(sonJetpack);
+	if (text)
+	{
+		SDL_DestroyTexture(text);
+	}
+	if (tuto)
+	{
+		SDL_DestroyTexture(tuto);
+	}
+	if (bulleTuto)
+	{
+		SDL_DestroyTexture(bulleTuto);
+	}
+	if (texJoueur)
+		SDL_DestroyTexture(texJoueur);
+	if (texPlanetes)
+		SDL_DestroyTexture(texPlanetes);
+	if (musiqueFond)
+		Mix_FreeMusic(musiqueFond);
+	if (sonPerdu)
+		Mix_FreeChunk(sonPerdu);
+	if (sonSaut)
+		Mix_FreeChunk(sonSaut);
+	if (sonFin)
+		Mix_FreeChunk(sonFin);
+	if (sonJetpack)
+		Mix_FreeChunk(sonJetpack);
 
 	Mix_CloseAudio();
-	
+
 	text = NULL;
 	tuto = NULL;
 	bulleTuto = NULL;
@@ -55,270 +77,347 @@ AffichageSDL::~AffichageSDL(){
 	texJoueur = NULL;
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
-	//Ferme sdl
+	// Ferme sdl
 	TTF_Quit();
 	SDL_Quit();
 }
 
-SDL_Texture* AffichageSDL:: LoadTexture(const char* file, SDL_Renderer* ren) {
-    SDL_Surface* temp = IMG_Load(file);
-    if (!temp) {
-        SDL_Log("Erreur de chargement image: %s", IMG_GetError());
-        return nullptr;
-    }
-    SDL_Texture* tex = SDL_CreateTextureFromSurface(ren, temp);
-    SDL_FreeSurface(temp);
-    return tex;
+SDL_Texture *AffichageSDL::LoadTexture(const char *file, SDL_Renderer *ren)
+{
+	SDL_Surface *temp = IMG_Load(file);
+	if (!temp)
+	{
+		SDL_Log("Erreur de chargement image: %s", IMG_GetError());
+		return nullptr;
+	}
+	SDL_Texture *tex = SDL_CreateTextureFromSurface(ren, temp);
+	SDL_FreeSurface(temp);
+	return tex;
 }
 
-void AffichageSDL::loadSprites() {
+void AffichageSDL::loadSprites()
+{
 
-	//chargement des planètes "normales"
+	// chargement des planètes "normales"
 	texPlanetes = LoadTexture("../sprites/Planetes.png", renderer);
-	if (!texPlanetes) {
+	if (!texPlanetes)
+	{
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
-	recAttraction = {2240,0,960,960};
-	//recAttractionAnimm = {2240,0,960,960};
-	recPlaneteFin = {(112+(16+96)*2)*10,0,960,960};
-	recPlaneteEtoile = {1120,0,960,960};
-	recPlaneteNormale = {0,0,960,960};
-	//chargement du joueur
+	recAttraction = {2240, 0, 960, 960};
+	// recAttractionAnimm = {2240,0,960,960};
+	recPlaneteFin = {(112 + (16 + 96) * 2) * 10, 0, 960, 960};
+	recPlaneteEtoile = {1120, 0, 960, 960};
+	recPlaneteNormale = {0, 0, 960, 960};
+	// chargement du joueur
 	texJoueur = LoadTexture("../sprites/Astronaute.png", renderer);
-	if (!texJoueur) {
+	if (!texJoueur)
+	{
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
-	recJoueurSol = {0,0,23,40};
-	recJoueurImpu = {23,0,23,37};
-	recJoueur = {23*2,0,23,32};
+	recJoueurSol = {0, 0, 23, 40};
+	recJoueurImpu = {23, 0, 23, 37};
+	recJoueur = {23 * 2, 0, 23, 32};
 
 	bulleTuto = LoadTexture("../sprites/BulleTuto.png", renderer);
-    if (!bulleTuto) {
-        std::cout << "Erreur lors du chargement de la texture de la bulle : " << IMG_GetError() << std::endl;
-    }
+	if (!bulleTuto)
+	{
+		std::cout << "Erreur lors du chargement de la texture de la bulle : " << IMG_GetError() << std::endl;
+	}
 
 	// recJoueurSol = {0,0,24,24};
 	// recJoueurImpu = {24,0,24,40};
 	// recJoueur = {24*2,0,24,128/4};
 }
 
-void AffichageSDL::loadAudio() {
-    musiqueFond = Mix_LoadMUS("../audio/fond2.wav");
-    if (!musiqueFond) {
-        cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
-    }else {
-		Mix_VolumeMusic(MIX_MAX_VOLUME / 5); 
+void AffichageSDL::loadAudio()
+{
+	musiqueFond = Mix_LoadMUS("../audio/fond2.wav");
+	if (!musiqueFond)
+	{
+		cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
+	}
+	else
+	{
+		Mix_VolumeMusic(MIX_MAX_VOLUME / 5);
 	}
 
-    sonPerdu = Mix_LoadWAV("../audio/sonPerdu.mp3");
-     if (!sonPerdu) {
-         cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
-    }else {
-		Mix_VolumeChunk(sonPerdu, MIX_MAX_VOLUME / 15); 
+	sonPerdu = Mix_LoadWAV("../audio/sonPerdu.mp3");
+	if (!sonPerdu)
+	{
+		cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
+	}
+	else
+	{
+		Mix_VolumeChunk(sonPerdu, MIX_MAX_VOLUME / 15);
 	}
 
 	sonSaut = Mix_LoadWAV("../audio/sonSaut.ogg");
-	if (!sonSaut) {
+	if (!sonSaut)
+	{
 		cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
-	}else {
-        Mix_VolumeChunk(sonSaut, MIX_MAX_VOLUME / 10); 
+	}
+	else
+	{
+		Mix_VolumeChunk(sonSaut, MIX_MAX_VOLUME / 10);
 	}
 
-    sonFin = Mix_LoadWAV("../audio/sonFin.wav");
-    if (!sonFin) {
-        cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
-	}else {
-        Mix_VolumeChunk(sonFin, MIX_MAX_VOLUME / 15); 
+	sonFin = Mix_LoadWAV("../audio/sonFin.wav");
+	if (!sonFin)
+	{
+		cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
+	}
+	else
+	{
+		Mix_VolumeChunk(sonFin, MIX_MAX_VOLUME / 15);
 	}
 	sonJetpack = Mix_LoadWAV("../audio/jetpack.wav");
-    if (!sonJetpack) {
-        cout << "Erreur lors du chargement du son pour le jetpack : " << Mix_GetError() << endl;
-	}else {
-        Mix_VolumeChunk(sonJetpack, MIX_MAX_VOLUME/30); 
+	if (!sonJetpack)
+	{
+		cout << "Erreur lors du chargement du son pour le jetpack : " << Mix_GetError() << endl;
+	}
+	else
+	{
+		Mix_VolumeChunk(sonJetpack, MIX_MAX_VOLUME / 30);
 	}
 }
 
-void AffichageSDL::boucleNiveau(){
+void AffichageSDL::boucleNiveau()
+{
 	float fps = 120;
 	float tick = 240;
 	Uint64 fpscounter = 0, tickcounter = 0;
-	float deltatimeFps = 1/fps, deltatimeTick = 1/tick;
-	
+	float deltatimeFps = 1 / fps, deltatimeTick = 1 / tick;
+
 	bool cancel = false;
 	bool demander = false;
 	bool spacePressed = false;
 	tempImpu = 0;
-	
+
 	jeu.setNumNiveau(jeu.getNumNiveau());
 	loadSprites();
 	loadAudio();
 
-	if (musiqueFond) {
-		Mix_PlayMusic(musiqueFond, -1); 
+	if (musiqueFond)
+	{
+		Mix_PlayMusic(musiqueFond, -1);
 	}
-	
-	while(!cancel){
-		if(!(jeu.getJoueur().getSituation() == 2))spacePressed = false;
 
-		if (jeu.getFinNiveau() && sonFin){
+	while (!cancel)
+	{
+		if (!(jeu.getJoueur().getSituation() == 2))
+			spacePressed = false;
+
+		if (jeu.getFinNiveau() && sonFin)
+		{
 			Mix_PlayChannel(1, sonFin, 0);
 		}
 
-		if (jeu.getPerdu() && sonPerdu){
+		if (jeu.getPerdu() && sonPerdu)
+		{
 			Mix_PlayChannel(1, sonPerdu, 0);
 		}
-		if(jeu.getJoueur().getSituation() == SUR_PLANETE){
+		if (jeu.getJoueur().getSituation() == SUR_PLANETE)
+		{
 			demander = true;
-		}else{
+		}
+		else
+		{
 			demander = false;
 		}
-		
+
 		getEvent(demander, cancel, spacePressed);
-		if(deltatimeTick>= 1/tick){
-			//cout << "Deltatime Tick: " << deltatimeTick << endl;
+		if (deltatimeTick >= 1 / tick)
+		{
+			// cout << "Deltatime Tick: " << deltatimeTick << endl;
 			tickcounter = SDL_GetPerformanceCounter();
 			jeu.update(demander, cancel, deltatimeTick);
 		}
-		if(deltatimeFps>= 1/fps){
-			//cout << "Deltatime Fps: " << deltatimeFps << endl;
+		if (deltatimeFps >= 1 / fps)
+		{
+			// cout << "Deltatime Fps: " << deltatimeFps << endl;
 			fpscounter = SDL_GetPerformanceCounter();
 			draw(demander);
 		}
-		deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter)/ (float)SDL_GetPerformanceFrequency();
-		deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter)/ (float)SDL_GetPerformanceFrequency();
+		deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter) / (float)SDL_GetPerformanceFrequency();
+		deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter) / (float)SDL_GetPerformanceFrequency();
 	}
 }
 
-void AffichageSDL::jetPack(bool& spacePressed){
-	if(spacePressed){
-		int mousX,mousY;
-		SDL_GetMouseState(&mousX,&mousY);
-		if(jeu.getJoueur().getPosition()[0]>jeu.getLargeur()/3)
+void AffichageSDL::jetPack(bool &spacePressed)
+{
+	if (spacePressed)
+	{
+		int mousX, mousY;
+		SDL_GetMouseState(&mousX, &mousY);
+		if (jeu.getJoueur().getPosition()[0] > jeu.getLargeur() / 3)
 		{
-			mousX = - int(jeu.getLargeur()/3) + jeu.getJoueur().getPosition()[0] + mousX;
+			mousX = -int(jeu.getLargeur() / 3) + jeu.getJoueur().getPosition()[0] + mousX;
 		}
-		jeu.getJoueur().JetPack(mousX,mousY);
+		jeu.getJoueur().JetPack(mousX, mousY);
 	}
 }
 
-void AffichageSDL::getEvent(bool& demander,bool& cancel, bool& spacePressed){
+void AffichageSDL::getEvent(bool &demander, bool &cancel, bool &spacePressed)
+{
 	SDL_Event event;
-	int mousX,mousY;
-	double angle;
+	int mousX, mousY;
+	float angleMouse = 0, angle = 0;
 
-	while(SDL_PollEvent(&event)){
-		switch (event.type){
-			//Event de cliquer sur la croix de la fenetre
-			case SDL_QUIT:
+	while (SDL_PollEvent(&event))
+	{
+		switch (event.type)
+		{
+		// Event de cliquer sur la croix de la fenetre
+		case SDL_QUIT:
 			cancel = true;
 			break;
-			case SDL_MOUSEBUTTONDOWN:
-			if(demander){
-				if(tempImpu == 0){
+		case SDL_MOUSEBUTTONDOWN:
+			if (demander)
+			{
+				if (tempImpu == 0)
+				{
 					debutImpu = chrono::steady_clock::now();
 					tempImpu = 1;
 				}
 			}
 			break;
-			case SDL_MOUSEBUTTONUP:
-			if(demander){
-				if (sonSaut){
+		case SDL_MOUSEBUTTONUP:
+			if (demander)
+			{
+				if (sonSaut)
+				{
 					Mix_PlayChannel(1, sonSaut, 0);
 				}
 
 				// Si le joueur est sur une planete ou dans l'espace, on prend en compte les actions clavier
-				SDL_GetMouseState(&mousX,&mousY);
-					
+				SDL_GetMouseState(&mousX, &mousY);
+
 				int posX = int(jeu.getJoueur().getPosition()[0]);
 				int posY = int(jeu.getJoueur().getPosition()[1]);
-				if(posX>jeu.getLargeur()/3)
+				float decalX = 0;
+				if (posX > jeu.getLargeur() / 3)
 				{
-					posX = int(jeu.getLargeur()/3);
+					posX = int(jeu.getLargeur() / 3);
+					decalX = jeu.getLargeur() / 3 - jeu.getJoueur().getPosition()[0];
 				}
-				angle = atan2(posY-mousY,posX-mousX);
 
-				if(tempImpu !=0){
+				if (tempImpu != 0)
+				{
 					tempImpu = chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
 				}
 				float fImpu = tempImpu;
-				if(fImpu>1){
+				if (fImpu > 1)
+				{
 					fImpu = 1;
 				}
 
-				jeu.getJoueur().impulsion(angle,fImpu);
-				
+				angleMouse = atan2(mousY - posY, mousX - posX);
+				float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0] + decalX;
+				float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1];
+				float anglePlanete = atan2(posY - posPY, posX - posPX);
+				angle = angleMouse - anglePlanete;
+				// Normaliser l'angle
+				if (angle > M_PI)
+					angle -= 2 * M_PI;
+				if (angle < -M_PI)
+					angle += 2 * M_PI;
+
+				if (angle >= M_PI * 4 / 9)
+				{
+					angleMouse = M_PI * 4 / 9 + anglePlanete;
+				}
+				else if (angle <= -M_PI * 4 / 9)
+				{
+					angleMouse = -M_PI * 4 / 9 + anglePlanete;
+				}
+
+				// Inverser l'angle pour corriger la direction
+				angleMouse += M_PI;
+				if (angleMouse > M_PI)
+					angleMouse -= 2 * M_PI;
+
+				jeu.getJoueur().impulsion(angleMouse, fImpu);
 				tempImpu = 0;
 				demander = false;
 			}
 			break;
-			case SDL_KEYDOWN: 
-			switch (event.key.keysym.scancode){
-				case SDL_SCANCODE_SPACE:
-				if(jeu.getJoueur().getSituation() == DANS_ESPACE){
+		case SDL_KEYDOWN:
+			switch (event.key.keysym.scancode)
+			{
+			case SDL_SCANCODE_SPACE:
+				if (jeu.getJoueur().getSituation() == DANS_ESPACE)
+				{
 					spacePressed = true;
-					if (sonJetpack && !Mix_Playing(2)){
+					if (sonJetpack && !Mix_Playing(2))
+					{
 						Mix_PlayChannel(2, sonJetpack, -1);
 					}
-					int mousX,mousY;
-					SDL_GetMouseState(&mousX,&mousY);
-					if(jeu.getJoueur().getPosition()[0]>jeu.getLargeur()/3)
+					int mousX, mousY;
+					SDL_GetMouseState(&mousX, &mousY);
+					if (jeu.getJoueur().getPosition()[0] > jeu.getLargeur() / 3)
 					{
-						mousX = - int(jeu.getLargeur()/3) + jeu.getJoueur().getPosition()[0] + mousX;
+						mousX = -int(jeu.getLargeur() / 3) + jeu.getJoueur().getPosition()[0] + mousX;
 					}
-					jeu.getJoueur().JetPack(mousX,mousY);
+					jeu.getJoueur().JetPack(mousX, mousY);
 				}
 				break;
-				case SDL_SCANCODE_RIGHT:
-				if(demander){
-					jeu.getJoueur().impulsion(M_PI,0.5);
+			case SDL_SCANCODE_RIGHT:
+				if (demander)
+				{
+					jeu.getJoueur().impulsion(M_PI, 0.5);
 					demander = false;
 				}
 				break;
-				case SDL_SCANCODE_UP:
-				if(demander){
-					jeu.getJoueur().impulsion(M_PI_2,0.5);
+			case SDL_SCANCODE_UP:
+				if (demander)
+				{
+					jeu.getJoueur().impulsion(M_PI_2, 0.5);
 					demander = false;
 				}
 				break;
-				case SDL_SCANCODE_LEFT:
-				if(demander){
-					jeu.getJoueur().impulsion(0,0.5);
+			case SDL_SCANCODE_LEFT:
+				if (demander)
+				{
+					jeu.getJoueur().impulsion(0, 0.5);
 					demander = false;
 				}
 				break;
-				case SDL_SCANCODE_DOWN:
-				if(demander){
-					jeu.getJoueur().impulsion(M_PI_2*3,0.5);
+			case SDL_SCANCODE_DOWN:
+				if (demander)
+				{
+					jeu.getJoueur().impulsion(M_PI_2 * 3, 0.5);
 					demander = false;
 				}
 				break;
-				case SDL_SCANCODE_R:
+			case SDL_SCANCODE_R:
 				jeu.setNumNiveau(jeu.getNumNiveau());
 				demander = false;
 				tempImpu = 0;
 				spacePressed = false;
 				break;
-				case SDL_SCANCODE_B:
-				jeu.setNumNiveau(jeu.getNumNiveau()-1);
+			case SDL_SCANCODE_B:
+				jeu.setNumNiveau(jeu.getNumNiveau() - 1);
 				demander = false;
 				tempImpu = 0;
 				spacePressed = false;
 				break;
-				case SDL_SCANCODE_N:
-				jeu.setNumNiveau(jeu.getNumNiveau()+1);
+			case SDL_SCANCODE_N:
+				jeu.setNumNiveau(jeu.getNumNiveau() + 1);
 				demander = false;
 				tempImpu = 0;
 				spacePressed = false;
 				break;
-				case SDL_SCANCODE_ESCAPE:
+			case SDL_SCANCODE_ESCAPE:
 				cancel = true;
 				break;
-				default:
+			default:
 				break;
 			}
 			break;
-			case SDL_KEYUP: 
-			if(event.key.keysym.scancode == SDL_SCANCODE_SPACE){
+		case SDL_KEYUP:
+			if (event.key.keysym.scancode == SDL_SCANCODE_SPACE)
+			{
 				spacePressed = false;
 				Mix_HaltChannel(2);
 			}
@@ -327,230 +426,253 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel, bool& spacePressed){
 	}
 }
 
-void AffichageSDL::draw(const bool demander){
-	SDL_SetRenderDrawColor(renderer, 0, 10, 20,SDL_ALPHA_OPAQUE);
+void AffichageSDL::draw(const bool demander)
+{
+	SDL_SetRenderDrawColor(renderer, 0, 10, 20, SDL_ALPHA_OPAQUE);
 	SDL_RenderClear(renderer);
 	float zoom = 1.f;
-	
-	//Position relative du joueur
+
+	// Position relative du joueur
 	float posX, posY;
-	posX = jeu.getJoueur().getPosition()[0]*zoom;
-	posY = jeu.getJoueur().getPosition()[1]*zoom;
+	posX = jeu.getJoueur().getPosition()[0] * zoom;
+	posY = jeu.getJoueur().getPosition()[1] * zoom;
 	float decalX = 0;
 	float decalY = 0;
 
 	// posY = jeu.getHauteur()/2;
 	// float decalY = jeu.getHauteur()/2 - jeu.getJoueur().getPosition()[1]*zoom;
-	
-	//La caméra suit le joueur
-	if(posX>jeu.getLargeur()/3){
-		posX = jeu.getLargeur()/3;
-		decalX = jeu.getLargeur()/3- jeu.getJoueur().getPosition()[0]*zoom;
-	}
-	
-	SDL_Texture* currentTex = nullptr;
-	
-	//Pour le rendu des planetes    
-	for(int i = 0; i<jeu.getNbPlanetes();i++)
+
+	// La caméra suit le joueur
+	if (posX > jeu.getLargeur() / 3)
 	{
-		//Pour redimensionner les planetes selon la taille de la fenetre
-		float posPX = (jeu.getPlanete(i).getPosition()[0]* zoom ) + decalX;
-		float posPY = (jeu.getPlanete(i).getPosition()[1]* zoom ) + decalY;
-		float rP = jeu.getPlanete(i).getRayon()* zoom;
-		float rAP = jeu.getPlanete(i).getRayonAttraction()* zoom;
+		posX = jeu.getLargeur() / 3;
+		decalX = jeu.getLargeur() / 3 - jeu.getJoueur().getPosition()[0] * zoom;
+	}
+
+	SDL_Texture *currentTex = nullptr;
+
+	// Pour le rendu des planetes
+	for (int i = 0; i < jeu.getNbPlanetes(); i++)
+	{
+		// Pour redimensionner les planetes selon la taille de la fenetre
+		float posPX = (jeu.getPlanete(i).getPosition()[0] * zoom) + decalX;
+		float posPY = (jeu.getPlanete(i).getPosition()[1] * zoom) + decalY;
+		float rP = jeu.getPlanete(i).getRayon() * zoom;
+		float rAP = jeu.getPlanete(i).getRayonAttraction() * zoom;
 
 		currentTex = texPlanetes;
-		//Le rection de séléction dans tout les sprites
-		SDL_Rect* selection = nullptr;
+		// Le rection de séléction dans tout les sprites
+		SDL_Rect *selection = nullptr;
 
-		if (currentTex) {
-			SDL_Rect dst = { int(posPX - rAP), int(posPY - rAP), int(rAP * 2), int(rAP * 2) };
+		if (currentTex)
+		{
+			SDL_Rect dst = {int(posPX - rAP), int(posPY - rAP), int(rAP * 2), int(rAP * 2)};
 			SDL_RenderCopy(renderer, currentTex, &recAttraction, &dst);
 		}
 
-		//Affichage avec texture
-		switch (jeu.getPlanete(i).getType()) {
-			case ETOILE:
-				selection = &recPlaneteEtoile;
-				break;
-			case FIN:
-				selection = &recPlaneteFin;
-				break;
-			default:
-				selection = &recPlaneteNormale;
-				break;
+		// Affichage avec texture
+		switch (jeu.getPlanete(i).getType())
+		{
+		case ETOILE:
+			selection = &recPlaneteEtoile;
+			break;
+		case FIN:
+			selection = &recPlaneteFin;
+			break;
+		default:
+			selection = &recPlaneteNormale;
+			break;
 		}
-		if (currentTex) {
-			SDL_Rect dst = { int(posPX - rP), int(posPY - rP), int(rP * 2), int(rP * 2) };
+		if (currentTex)
+		{
+			SDL_Rect dst = {int(posPX - rP), int(posPY - rP), int(rP * 2), int(rP * 2)};
 			SDL_RenderCopy(renderer, currentTex, selection, &dst);
 		}
-		
 	}
-	
-	//Affichage avec SDL sans texture
-		// switch (jeu.getPlanete(i).getType())
-		// {
-		// 	case ETOILE:
-		// 	SDL_SetRenderDrawColor(renderer,255, 0, 0,SDL_ALPHA_OPAQUE);
-		// 	break;
-		// 	case FIN:
-		// 	SDL_SetRenderDrawColor(renderer,0, 255, 0,SDL_ALPHA_OPAQUE);
-		// 	break;
-		// 	default:
-		// 	SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
-		// 	SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-		// 	break;
-		// }
-		
+
+	// Affichage avec SDL sans texture
+	//  switch (jeu.getPlanete(i).getType())
+	//  {
+	//  	case ETOILE:
+	//  	SDL_SetRenderDrawColor(renderer,255, 0, 0,SDL_ALPHA_OPAQUE);
+	//  	break;
+	//  	case FIN:
+	//  	SDL_SetRenderDrawColor(renderer,0, 255, 0,SDL_ALPHA_OPAQUE);
+	//  	break;
+	//  	default:
+	//  	SDL_SetRenderDrawColor(renderer,165, 117, 72,SDL_ALPHA_OPAQUE);
+	//  	SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
+	//  	break;
+	//  }
+
 	// 	drawCircle(rP,posPX,posPY, false);
 	// 	SDL_SetRenderDrawColor(renderer,23, 104, 172,SDL_ALPHA_OPAQUE);
-	// 	drawCircle(rAP,posPX,posPY, false);	
+	// 	drawCircle(rAP,posPX,posPY, false);
 	// 	drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0]+decalX,jeu.getPlanete(i).getPosition()[1]+decalY, false);
-	
-	//Oxygene
+
+	// Oxygene
 	float tBarreX = 500;
 	float tBarreY = 20;
-	float poseOxyX = (jeu.getLargeur()-500)/2;
-	float poseOxyY = jeu.getHauteur()-tBarreY*2;
+	float poseOxyX = (jeu.getLargeur() - 500) / 2;
+	float poseOxyY = jeu.getHauteur() - tBarreY * 2;
 	SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
-	SDL_FRect oxygen = {poseOxyX-3, poseOxyY-3,tBarreX+6,tBarreY+6};
+	SDL_FRect oxygen = {poseOxyX - 3, poseOxyY - 3, tBarreX + 6, tBarreY + 6};
 	SDL_RenderFillRectF(renderer, &oxygen);
 	SDL_SetRenderDrawColor(renderer, 23, 104, 200, SDL_ALPHA_OPAQUE);
 	float niOxy = jeu.getJoueur().getOxygene().getTempsRestant().count();
 	float lerp = niOxy * tBarreX / (jeu.getJoueur().getOxygene().getTempsTotal().count());
-	oxygen = {poseOxyX, poseOxyY,lerp,tBarreY};
+	oxygen = {poseOxyX, poseOxyY, lerp, tBarreY};
 	SDL_RenderFillRectF(renderer, &oxygen);
-	
+
 	SDL_Rect situationJoueur = recJoueurSol;
-	//Voir ou on va
+	// Voir ou on va
 	float anglePlanete = 0;
 	float angleMouse = 0;
 	float angle = 0;
-	if(demander || ((jeu.getJoueur().getSituation()== DANS_ESPACE) && jeu.getJoueur().getJetpackActive())){
+	if (demander || ((jeu.getJoueur().getSituation() == DANS_ESPACE) && jeu.getJoueur().getJetpackActive()))
+	{
 		float tempsImpu = 0;
 		int mousX, mousY, opacite;
-		SDL_GetMouseState(&mousX,&mousY);
-		
-		if((tempImpu != 0)){
-			tempsImpu = 10*chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
-			if(tempsImpu > 10){
+		SDL_GetMouseState(&mousX, &mousY);
+
+		if ((tempImpu != 0))
+		{
+			tempsImpu = 10 * chrono::duration<float>(chrono::steady_clock::now() - debutImpu).count();
+			if (tempsImpu > 10)
+			{
 				tempsImpu = 10;
 			}
 			opacite = 1;
 			situationJoueur = recJoueurImpu;
-		}else{
+		}
+		else
+		{
 			opacite = 3;
 			tempsImpu = 10;
 		}
 
-		angleMouse = atan2(mousY-posY, mousX-posX);
-		
-		//Faire que l'angle de visée sois reduit à la tangente du cercle
-		if(demander){
+		angleMouse = atan2(mousY - posY, mousX - posX);
+
+		// Faire que l'angle de visée sois reduit à la tangente du cercle
+		if (demander)
+		{
 			float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0] + decalX;
 			float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1] + decalY;
-			anglePlanete = atan2(posY-posPY, posX-posPX);
+			anglePlanete = atan2(posY - posPY, posX - posPX);
 			angle = angleMouse - anglePlanete;
-			//Normaliser l'angle
-			if (angle > M_PI) angle -= 2 * M_PI;
-			if (angle < -M_PI) angle += 2 * M_PI;
+			// Normaliser l'angle
+			if (angle > M_PI)
+				angle -= 2 * M_PI;
+			if (angle < -M_PI)
+				angle += 2 * M_PI;
 
-			if(angle>=M_PI*4/9){
-				angleMouse = M_PI*4/9 + anglePlanete;
-			}else if(angle<=-M_PI*4/9){
-				angleMouse = -M_PI*4/9 + anglePlanete;
+			if (angle >= M_PI * 4 / 9)
+			{
+				angleMouse = M_PI * 4 / 9 + anglePlanete;
+			}
+			else if (angle <= -M_PI * 4 / 9)
+			{
+				angleMouse = -M_PI * 4 / 9 + anglePlanete;
 			}
 		}
 
-		SDL_SetRenderDrawColor(renderer,0, (int)(255/opacite), (int)(255/opacite),SDL_ALPHA_OPAQUE);
-		float X = 10*tempsImpu*cos(angleMouse) + posX;
-		float Y = 10*tempsImpu*sin(angleMouse) + posY;
+		SDL_SetRenderDrawColor(renderer, 0, (int)(255 / opacite), (int)(255 / opacite), SDL_ALPHA_OPAQUE);
+		float X = 10 * tempsImpu * cos(angleMouse) + posX;
+		float Y = 10 * tempsImpu * sin(angleMouse) + posY;
 		SDL_RenderDrawLine(renderer, posX, posY, X, Y);
 	}
 
-	//Pour le rendu du joueur
+	// Pour le rendu du joueur
 	float rJ = jeu.getJoueur().getRayon() * zoom;
 	currentTex = texJoueur;
-	if (currentTex) {
-		SDL_Rect dst = { int(posX - rJ), int(posY - rJ), int(rJ * 40.0f / 23.0f), int(rJ * 2) }; // Rectangle de destination ajusté pour respecter le ratio 23:40
-		SDL_Point center = { int(rJ), int(rJ) }; // Centre de rotation
-		if(demander){
+	if (currentTex)
+	{
+		SDL_Rect dst = {int(posX - rJ), int(posY - rJ), int(rJ * 40.0f / 23.0f), int(rJ * 2)}; // Rectangle de destination ajusté pour respecter le ratio 23:40
+		SDL_Point center = {int(rJ), int(rJ)};												   // Centre de rotation
+		if (demander)
+		{
 			double angleTex = anglePlanete * 180.0 / M_PI + 90;
 			SDL_RenderCopyEx(renderer, currentTex, &situationJoueur, &dst, angleTex, &center, SDL_FLIP_NONE);
 		}
-		else{
-			dst = { int(posX - rJ), int(posY - rJ), int(rJ * 37.0f / 23.0f), int(rJ * 2) };
-			//Recuperation de l'angle selon la vitesse
-			double angleTex = atan2(jeu.getJoueur().getVitesse()[1],jeu.getJoueur().getVitesse()[0]) * 180.0 / M_PI + 90;
-    		SDL_RenderCopyEx(renderer, currentTex, &recJoueur, &dst, angleTex, &center, SDL_FLIP_NONE);
+		else
+		{
+			dst = {int(posX - rJ), int(posY - rJ), int(rJ * 37.0f / 23.0f), int(rJ * 2)};
+			// Recuperation de l'angle selon la vitesse
+			double angleTex = atan2(jeu.getJoueur().getVitesse()[1], jeu.getJoueur().getVitesse()[0]) * 180.0 / M_PI + 90;
+			SDL_RenderCopyEx(renderer, currentTex, &recJoueur, &dst, angleTex, &center, SDL_FLIP_NONE);
 		}
 	}
-	
-	//Debug panel
-	#ifdef DEBUG
-	SDL_SetRenderDrawColor(renderer,255,255,255,SDL_ALPHA_OPAQUE);
-	drawCircle(rJ,posX, posY, false);
 
-	//Direction fleche acceleration
-	SDL_SetRenderDrawColor(renderer,255, 0, 255,SDL_ALPHA_OPAQUE);
-	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0]/5.f, posY + jeu.getJoueur().getAcceleration()[1]/5.f);
-	
-	//Direction fleche vitesse
-	SDL_SetRenderDrawColor(renderer,255, 255, 0,SDL_ALPHA_OPAQUE);
-	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0]/5.f, posY + jeu.getJoueur().getVitesse()[1]/5.f);
-	
-	drawDebugPanel(demander,angle,angleMouse,anglePlanete);
-	#endif
+// Debug panel
+#ifdef DEBUG
+	SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
+	drawCircle(rJ, posX, posY, false);
+
+	// Direction fleche acceleration
+	SDL_SetRenderDrawColor(renderer, 255, 0, 255, SDL_ALPHA_OPAQUE);
+	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0] / 5.f, posY + jeu.getJoueur().getAcceleration()[1] / 5.f);
+
+	// Direction fleche vitesse
+	SDL_SetRenderDrawColor(renderer, 255, 255, 0, SDL_ALPHA_OPAQUE);
+	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0] / 5.f, posY + jeu.getJoueur().getVitesse()[1] / 5.f);
+
+	drawDebugPanel(demander, angle, angleMouse, anglePlanete);
+#endif
 
 	// tuto du niveau 1
-	if (jeu.getNumNiveau() == 0){
+	if (jeu.getNumNiveau() == 0)
+	{
 		NiveauTuto();
 	}
 
 	SDL_RenderPresent(renderer);
 }
 
-void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const float angleMouse,const float anglePlanete){
-	SDL_Color color = {255,255,255};
-	
+void AffichageSDL::drawDebugPanel(const bool demander, const float angle, const float angleMouse, const float anglePlanete)
+{
+	SDL_Color color = {255, 255, 255};
+
 	SDL_Rect dest;
-	Joueur& j = jeu.getJoueur();
+	Joueur &j = jeu.getJoueur();
 	string joueurText =
-	"Niveau: " + to_string(jeu.getNumNiveau()) +
-	"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
-	"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
-	"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
-	"\nSituation: " + to_string(j.getSituation())
-	;
-	
+		"Niveau: " + to_string(jeu.getNumNiveau()) +
+		"\nPosition: " + to_string(int(j.getPosition()[0])) + " | " + to_string(int(j.getPosition()[1])) +
+		"\nVitesse: " + to_string(int(j.getVitesse()[0])) + " | " + to_string(int(j.getVitesse()[1])) +
+		"\nAcceleration: " + to_string(int(j.getAcceleration()[0])) + " | " + to_string(int(j.getAcceleration()[1])) +
+		"\nSituation: " + to_string(j.getSituation());
+
 	string angleText = "";
-	if(demander){
-		angleText = 
-		"\nAnglePlanete: " + to_string(int(anglePlanete*M_1_PI*180)).substr(0, 4) +
-		"\nAngleMouse: " + to_string(int(angleMouse*M_1_PI*180)).substr(0, 4) +
-		"\nAngle: " + to_string(int(angle*M_1_PI*180))
-		;
+	if (demander)
+	{
+		angleText =
+			"\nAnglePlanete: " + to_string(int(anglePlanete * M_1_PI * 180)).substr(0, 4) +
+			"\nAngleMouse: " + to_string(int(angleMouse * M_1_PI * 180)).substr(0, 4) +
+			"\nAngle: " + to_string(int(angle * M_1_PI * 180));
 	}
-	
-	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, (joueurText + angleText).c_str() ,color,0);
-	if (surface != nullptr) {
+
+	SDL_Surface *surface = TTF_RenderText_Solid_Wrapped(font, (joueurText + angleText).c_str(), color, 0);
+	if (surface != nullptr)
+	{
 		dest.x = 0;
 		dest.y = 0;
 		dest.w = surface->w / 4;
 		dest.h = surface->h / 4;
-		
-		if (text != nullptr) {
+
+		if (text != nullptr)
+		{
 			SDL_DestroyTexture(text); // Destroy the previous texture to prevent memory leaks
 		}
 		text = SDL_CreateTextureFromSurface(renderer, surface);
 		SDL_FreeSurface(surface); // Free the surface to prevent memory leaks
-		if (text != nullptr) {
+		if (text != nullptr)
+		{
 			SDL_RenderCopy(renderer, text, NULL, &dest);
 		}
 	}
 }
 
-void AffichageSDL::NiveauTuto(){
+void AffichageSDL::NiveauTuto()
+{
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(0))
 	{
@@ -560,10 +682,13 @@ void AffichageSDL::NiveauTuto(){
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(1))
 	{
-		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition())){
+		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition()))
+		{
 			string texte = "Tu es un vrai champion \nMais fais attention, pour passer sur \nla prochaine planete, tu dois eviter l'etoile \nqui te tueras a son contact ! ";
 			drawTuto(texte);
-		}else {
+		}
+		else
+		{
 			string texte = "Bravo ! \nTu peux maintenant essayer de te mettre en orbite \nou d'atteindre l'autre cote de la \nplanete en un seul clic grace a la gravite!";
 			drawTuto(texte);
 		}
@@ -571,56 +696,63 @@ void AffichageSDL::NiveauTuto(){
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(3))
 	{
-		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition())){
+		if (jeu.getJoueur().getPosition()[0] >= *(jeu.getJoueur().getPlaneteProche()[0]->getPosition()))
+		{
 			string texte = "Atteins la dernière planete en utilisant ton \njet Pack. \nPour cela, fais un clic souris lorsque \ntu es dans l'espace. Attention, cette option \nn'est pas disponible pour touis les niveaux.";
 			drawTuto(texte);
-		}else{
+		}
+		else
+		{
 			string texte = "Tu es bientot pres a jouer, utilise les \nfleches du clavier pour marcher autour de la planete.";
 			drawTuto(texte);
 		}
 	}
-
 }
 
-void AffichageSDL::drawTuto(const string& texte){
-	SDL_Color color = {0,0,0};
+void AffichageSDL::drawTuto(const string &texte)
+{
+	SDL_Color color = {0, 0, 0};
 	SDL_Rect dest;
 	SDL_Rect destText;
 
 	// Taille et position de la bulle
-    dest.w = 600; 
-    dest.h = 200; 
-    dest.x = (jeu.getLargeur() - dest.w) / 2; 
-    dest.y = jeu.getHauteur() - dest.h - 50; 
+	dest.w = 600;
+	dest.h = 200;
+	dest.x = (jeu.getLargeur() - dest.w) / 2;
+	dest.y = jeu.getHauteur() - dest.h - 50;
 
-	if (bulleTuto) {
-        SDL_RenderCopy(renderer, bulleTuto, NULL, &dest);
-    } 
+	if (bulleTuto)
+	{
+		SDL_RenderCopy(renderer, bulleTuto, NULL, &dest);
+	}
 
+	SDL_Surface *surface = TTF_RenderText_Solid_Wrapped(font, texte.c_str(), color, 0);
+	if (surface != nullptr)
+	{
 
-	SDL_Surface* surface = TTF_RenderText_Solid_Wrapped(font, texte.c_str() ,color,0);
-	if (surface != nullptr){
-		
-		destText.w = dest.w - 55; // Largeur du texte (avec marges)
+		destText.w = dest.w - 55;  // Largeur du texte (avec marges)
 		destText.h = dest.h - 100; // Hauteur du texte (avec marges)
-		destText.x = dest.x + 30; // Décalage horizontal pour centrer le texte dans la bulle
-		destText.y = dest.y + 30; // Décalage vertical pour centrer le texte dans la bulle
+		destText.x = dest.x + 30;  // Décalage horizontal pour centrer le texte dans la bulle
+		destText.y = dest.y + 30;  // Décalage vertical pour centrer le texte dans la bulle
 
-		if (tuto != nullptr) {
-			SDL_DestroyTexture(tuto); 
+		if (tuto != nullptr)
+		{
+			SDL_DestroyTexture(tuto);
 		}
 		// SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
 		// SDL_RenderFillRect(renderer, &dest);
 		tuto = SDL_CreateTextureFromSurface(renderer, surface);
-		SDL_FreeSurface(surface); 
+		SDL_FreeSurface(surface);
 
-		if (tuto != nullptr) {
+		if (tuto != nullptr)
+		{
 			SDL_RenderCopy(renderer, tuto, NULL, &destText);
 		}
 	}
 }
 
-void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein){
+void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, bool plein)
+{
 	int32_t diametre = rayon * 2;
 	rayon = int(rayon);
 	int32_t x = (rayon - 1);
@@ -628,48 +760,54 @@ void AffichageSDL::drawCircle(float rayon, const float posX, const float posY, b
 	int32_t tx = 1;
 	int32_t ty = 1;
 	int32_t error = (tx - diametre);
-	
+
 	const int arrSize = ((int(rayon) * 8 * 35 / 49) + 7) & -8;
 	SDL_FPoint points[arrSize];
 	int drawCount = 0;
-	
-	while (x >= y){
+
+	while (x >= y)
+	{
 		//  Each of the following renders an octant of the circle
-		points[drawCount+0] = {posX + x, posY - y};
-		points[drawCount+1] = {posX + x, posY + y};
-		points[drawCount+2] = {posX - x, posY - y};
-		points[drawCount+3] = {posX - x, posY + y};
-		points[drawCount+4] = {posX + y, posY - x};
-		points[drawCount+5] = {posX + y, posY + x};
-		points[drawCount+6] = {posX - y, posY - x};
-		points[drawCount+7] = {posX - y, posY + x};      
+		points[drawCount + 0] = {posX + x, posY - y};
+		points[drawCount + 1] = {posX + x, posY + y};
+		points[drawCount + 2] = {posX - x, posY - y};
+		points[drawCount + 3] = {posX - x, posY + y};
+		points[drawCount + 4] = {posX + y, posY - x};
+		points[drawCount + 5] = {posX + y, posY + x};
+		points[drawCount + 6] = {posX - y, posY - x};
+		points[drawCount + 7] = {posX - y, posY + x};
 		drawCount += 8;
-		
-		if (error <= 0){
+
+		if (error <= 0)
+		{
 			++y;
 			error += ty;
 			ty += 2;
 		}
-		if (error > 0){
+		if (error > 0)
+		{
 			--x;
 			tx += 2;
 			error += (tx - diametre);
 		}
 	}
-	vector< SDL_Vertex > verts;
+	vector<SDL_Vertex> verts;
 	verts.clear();
-	//Ne marche pas pour l'instant
-	if(plein){
+	// Ne marche pas pour l'instant
+	if (plein)
+	{
 		Uint8 r, g, b, a;
 		SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
-		
+
 		verts.reserve(drawCount);
-		for (int i = 0; i < drawCount; i++) {
-			verts.push_back({ points[i], SDL_Color{ r, g, b, a }, SDL_FPoint{ 0, 0 } });
+		for (int i = 0; i < drawCount; i++)
+		{
+			verts.push_back({points[i], SDL_Color{r, g, b, a}, SDL_FPoint{0, 0}});
 		}
 		SDL_RenderGeometry(renderer, nullptr, verts.data(), verts.size(), nullptr, 0);
-		
-	}else{
-		SDL_RenderDrawPointsF(renderer,points,drawCount);
+	}
+	else
+	{
+		SDL_RenderDrawPointsF(renderer, points, drawCount);
 	}
 }
