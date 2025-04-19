@@ -6,71 +6,71 @@
 /**
  * @class Oxygene
  *
- * @brief Une classe pour gérer l'oxygène 
+ * @brief Une classe pour gérer l'oxygène
  */
-class Oxygene{
+class Oxygene
+{
     /**
      * @param StartTime : le temps de début
      * @param EndTime : le temps de fin
      * @param TempsTotal : le niveau d'oxygène total
      * @param TempsRestant : le niveau d'oxygène restant
      */
-    private: 
+private:
     std::chrono::time_point<std::chrono::steady_clock> StartTime;
     std::chrono::time_point<std::chrono::steady_clock> EndTime;
     std::chrono::duration<double> TempsTotal;
     std::chrono::duration<double> TempsRestant;
 
-    public: 
+public:
+    /**
+     * @brief Constructeur de la classe Oxygene
+     */
+    Oxygene();
 
-        /**
-         * @brief Constructeur de la classe Oxygene
-         */
-        Oxygene ();
+    /**
+     * @brief Destructeur de la classe Oxygene
+     */
+    ~Oxygene();
 
-        /**
-         * @brief Destructeur de la classe Oxygene
-         */
-        ~Oxygene();
+    /**
+     * @return Le temps restant de l'oxygène
+     */
+    std::chrono::duration<double> getTempsRestant();
 
-        /**
-         * @return Le temps restant de l'oxygène
-         */
-        std::chrono::duration<double> getTempsRestant();
-        
-        /**
-         * @brief Permet de changer le temps restant de l'oxygène
-         * 
-         * @param duree : nouvelle durée de l'oxygène
-         */
-        void setTempsRestant(std::chrono::duration<double> duree);
+    /**
+     * @brief Permet de changer le temps restant de l'oxygène
+     *
+     * @param duree : nouvelle durée de l'oxygène
+     */
+    void setTempsRestant(std::chrono::duration<double> duree);
 
-        /**
-         * @return Un temps qui correspond au niveau total de l'oxygène
-         */
-        std::chrono::duration<double> getTempsTotal();
+    /**
+     * @return Un temps qui correspond au niveau total de l'oxygène
+     */
+    std::chrono::duration<double> getTempsTotal();
 
-        /**
-         * @brief Permet de démarrer le timer
-         */
-        void start(int temps);
+    /**
+     * @brief Permet de démarrer le timer
+     */
+    void start(int temps);
 
-        /**
-         * @brief Permet d'arrêter le timer
-         */
-        void stop();
+    /**
+     * @brief Permet d'arrêter le timer
+     */
+    void stop();
 
-        /**
-         * @brief Permet de savoir si le joueur a perdu et de mettre a jour le temps restant
-         * 
-         * @return true si le joueur a perdu, false sinon
-         */
-        bool perdu();
+    /**
+     * @brief Permet de savoir si le joueur a perdu et de mettre a jour le temps restant
+     *
+     * @return true si le joueur a perdu, false sinon
+     */
+    bool perdu();
 
-        /**
-         * @brief Fonction de test de régression de la classe Oxygene
-         */
-        static void testRegression();
+    /**
+     * @brief Fonction de test de régression de la classe Oxygene
+     */
+    static void testRegression();
 };
 
 #endif

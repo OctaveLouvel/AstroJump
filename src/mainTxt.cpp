@@ -3,18 +3,18 @@ using namespace std;
 #include "affichageTxt.h"
 #include "oxygene.h"
 
+int main()
+{
+    // Tests regression
+    // Joueur::testRegression();
+    // Planete::testRegression();
+    // Jeu::testRegression();
 
-int main(){
-    //Tests regression
-    //Joueur::testRegression();
-    //Planete::testRegression();
-    //Jeu::testRegression();
-    
-    AffichageTxt affichageTxt(1920,1080);
+    AffichageTxt affichageTxt(1920, 1080);
     affichageTxt.boucle();
 
-    //AffichageTxt window;
-    //window.boucle();
+    // AffichageTxt window;
+    // window.boucle();
 
     // Oxygene oxygene;
     // bool test = false;
@@ -26,7 +26,6 @@ int main(){
     // test = oxygene.perdu(5s);
     // cout << "perdu: " << test << endl;
     // }
-
 
     return 0;
 }

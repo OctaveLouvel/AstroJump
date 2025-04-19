@@ -1,7 +1,8 @@
 #ifndef PLANETE_H
 #define PLANETE_H
 
-enum Type{
+enum Type
+{
     NORMALE,
     ETOILE,
     RADIOACTIVE,
@@ -9,11 +10,12 @@ enum Type{
 };
 
 /**
-    * @class Planete
-    *
-    * @brief Une classe pour créer des Planetes
-    */
-class Planete {
+ * @class Planete
+ *
+ * @brief Une classe pour créer des Planetes
+ */
+class Planete
+{
 protected:
     /**
      * @param position : position de la planete
@@ -33,51 +35,50 @@ protected:
     Type type;
 
 public:
-
     /**
      * @brief Constructeur sans paramètre de la classe Planète
      */
-    Planete ();
+    Planete();
 
     /**
-    * @brief Constructeur de la classe Planete
-    *
-    * @param positionX : position en x de la planete
-    * @param positionY : position en y de la planete
-    * @param masse : masse de la planete
-    * @param rayon : rayon de la planete
-    * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
-    * @param type : type de la planete (NORMALE, ETOILE, RADIOACTIVE)
-    * @param dynamique : si la planete est dynamique ou non
-    */
-    Planete (float positionX,float positionY, float masse, float rayon, float rayonAttraction, 
-        int type = 0,float vitesseX = 0.f, float vitesseY = 0.f, float accelerationX = 0.f, float accelerationY = 0.f );
+     * @brief Constructeur de la classe Planete
+     *
+     * @param positionX : position en x de la planete
+     * @param positionY : position en y de la planete
+     * @param masse : masse de la planete
+     * @param rayon : rayon de la planete
+     * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
+     * @param type : type de la planete (NORMALE, ETOILE, RADIOACTIVE)
+     * @param dynamique : si la planete est dynamique ou non
+     */
+    Planete(float positionX, float positionY, float masse, float rayon, float rayonAttraction,
+            int type = 0, float vitesseX = 0.f, float vitesseY = 0.f, float accelerationX = 0.f, float accelerationY = 0.f);
 
     /**
      * @brief Destructeur de la classe Planete
      */
     virtual ~Planete();
 
-    bool operator == (const Planete& autrePlanete) const;
-    
+    bool operator==(const Planete &autrePlanete) const;
+
     /**
      * @brief Getter de la position de la planete
      * @return Un tableau de deux réels qui représente la position de la planète
      */
-    const float* getPosition() const;
+    const float *getPosition() const;
 
     /**
      * @brief Getter de la vitesse de la planete
      * @return Un tableau de deux réels qui représente la vitesse de la planète
      */
-    const float* getVitesse() const;
+    const float *getVitesse() const;
 
     /**
      * @brief Getter de l'acceleration de la planete
      * @return Un tableau de deux réels qui représente l'acceleration de la planète
      */
-    const float* getAcceleration() const;
-   
+    const float *getAcceleration() const;
+
     /**
      * @brief Getter de la masse de la planete
      * @return Un réel qui représente la masse de la planète
@@ -100,7 +101,7 @@ public:
      * @brief Getter du type de la planete
      * @return Un entier qui représente le type de la planète
      */
-    Type getType()const;
+    Type getType() const;
 
     /**
      * @brief Getter de la dynamique de la planete
@@ -125,9 +126,6 @@ public:
      * @brief Fonction de test de régression de la classe Planète
      */
     static void testRegression();
-
-
 };
-
 
 #endif
