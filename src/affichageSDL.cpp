@@ -138,9 +138,8 @@ void AffichageSDL::loadAudio() {
 	}
 }
 
-
-void AffichageSDL::boucle(){
-	float fps = 75;
+void AffichageSDL::boucleNiveau(){
+	float fps = 120;
 	float tick = 240;
 	Uint64 fpscounter = 0, tickcounter = 0;
 	float deltatimeFps = 1/fps, deltatimeTick = 1/tick;
@@ -150,7 +149,7 @@ void AffichageSDL::boucle(){
 	bool spacePressed = false;
 	tempImpu = 0;
 	
-	jeu.setNumNiveau(0);
+	jeu.setNumNiveau(jeu.getNumNiveau());
 	loadSprites();
 	loadAudio();
 
@@ -168,13 +167,20 @@ void AffichageSDL::boucle(){
 		if (jeu.getPerdu() && sonPerdu){
 			Mix_PlayChannel(1, sonPerdu, 0);
 		}
-
+		if(jeu.getJoueur().getSituation() == SUR_PLANETE){
+			demander = true;
+		}else{
+			demander = false;
+		}
+		
 		getEvent(demander, cancel, spacePressed);
 		if(deltatimeTick>= 1/tick){
+			//cout << "Deltatime Tick: " << deltatimeTick << endl;
 			tickcounter = SDL_GetPerformanceCounter();
 			jeu.update(demander, cancel, deltatimeTick);
 		}
 		if(deltatimeFps>= 1/fps){
+			//cout << "Deltatime Fps: " << deltatimeFps << endl;
 			fpscounter = SDL_GetPerformanceCounter();
 			draw(demander);
 		}
@@ -201,13 +207,12 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel, bool& spacePressed){
 	double angle;
 
 	while(SDL_PollEvent(&event)){
-		//Event de cliquer sur la croix de la fenetre
 		switch (event.type){
+			//Event de cliquer sur la croix de la fenetre
 			case SDL_QUIT:
 			cancel = true;
 			break;
 			case SDL_MOUSEBUTTONDOWN:
-			// Si le joueur est sur une planete on prend en compte les actions clavier
 			if(demander){
 				if(tempImpu == 0){
 					debutImpu = chrono::steady_clock::now();
@@ -216,8 +221,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel, bool& spacePressed){
 			}
 			break;
 			case SDL_MOUSEBUTTONUP:
-				if(demander){
-
+			if(demander){
 				if (sonSaut){
 					Mix_PlayChannel(1, sonSaut, 0);
 				}
@@ -326,7 +330,7 @@ void AffichageSDL::getEvent(bool& demander,bool& cancel, bool& spacePressed){
 void AffichageSDL::draw(const bool demander){
 	SDL_SetRenderDrawColor(renderer, 0, 10, 20,SDL_ALPHA_OPAQUE);
 	SDL_RenderClear(renderer);
-	float zoom = 1;
+	float zoom = 1.f;
 	
 	//Position relative du joueur
 	float posX, posY;
@@ -383,8 +387,6 @@ void AffichageSDL::draw(const bool demander){
 		
 	}
 	
-
-
 	//Affichage avec SDL sans texture
 		// switch (jeu.getPlanete(i).getType())
 		// {
@@ -424,7 +426,7 @@ void AffichageSDL::draw(const bool demander){
 	float anglePlanete = 0;
 	float angleMouse = 0;
 	float angle = 0;
-	if(demander || (jeu.getJoueur().getSituation()== DANS_ESPACE) && jeu.getJoueur().getJetpackActive()){
+	if(demander || ((jeu.getJoueur().getSituation()== DANS_ESPACE) && jeu.getJoueur().getJetpackActive())){
 		float tempsImpu = 0;
 		int mousX, mousY, opacite;
 		SDL_GetMouseState(&mousX,&mousY);
@@ -548,7 +550,7 @@ void AffichageSDL::drawDebugPanel(const bool demander,const float angle,const fl
 	}
 }
 
-void AffichageSDL:: NiveauTuto(){
+void AffichageSDL::NiveauTuto(){
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(0))
 	{
@@ -580,7 +582,7 @@ void AffichageSDL:: NiveauTuto(){
 
 }
 
-void AffichageSDL:: drawTuto(const string& texte){
+void AffichageSDL::drawTuto(const string& texte){
 	SDL_Color color = {0,0,0};
 	SDL_Rect dest;
 	SDL_Rect destText;

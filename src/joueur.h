@@ -34,6 +34,7 @@ private:
     float orientation;
     float masse;
     float rayon;
+    bool firstTimeOnPlanet;
     Oxygene oxygene;
     bool jetPackActive;
     /**
@@ -60,7 +61,7 @@ public:
      * @param posX : nouvelle position en x
      * @param posY : nouvelle position en y
      */
-    void setPosition(float posX, float posY); 
+    void setPosition(float posX, float posY);
 
     /**
      * @param vitX : nouvelle vitesse en x
@@ -142,6 +143,10 @@ public:
      * @return La situation du joueur
     */
     OuEstJoueur getSituation()const;
+
+    bool getFirstTimeOnPlanet() const;
+
+    void setFirstTimeOnPlanet(bool value);
 
     /**
      * @brief Permet de récuperer la postion précedente du joueur

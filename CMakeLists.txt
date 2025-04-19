@@ -23,12 +23,12 @@ set(SRCS_TXT ./src/affichageTxt.cpp ./src/mainTxt.cpp ./src/jeu.cpp ./src/joueur
 set(SRCS_SDL ./src/affichageSDL.cpp ./src/mainSdl.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp)
 
 
-add_executable(debug_txt ${SRCS_TXT})
-add_executable(debug_sdl ${SRCS_SDL})
+add_executable(astrojump_txt ${SRCS_TXT})
+add_executable(astrojump ${SRCS_SDL})
 
-target_link_libraries(debug_txt nlohmann_json::nlohmann_json)
+target_link_libraries(astrojump_txt nlohmann_json::nlohmann_json)
 
-target_link_libraries(debug_sdl SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image SDL2_mixer nlohmann_json::nlohmann_json)
+target_link_libraries(astrojump SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image SDL2_mixer nlohmann_json::nlohmann_json)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_definitions(-DDEBUG)

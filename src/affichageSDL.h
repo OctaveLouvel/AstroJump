@@ -97,14 +97,9 @@ public:
     void loadSprites();
 
     /**
-     * @brief Charge la bulle contenant le texte du Tuto
+     * @brief Boucle principale de l'affichage d'un niveau
      */
-    void loadBulleTuto();
-
-    /**
-     * @brief Boucle principale de l'affichage
-     */
-    void boucle();
+    void boucleNiveau();
 
     void jetPack(bool& spacePressed);
 

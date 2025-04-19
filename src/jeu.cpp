@@ -121,16 +121,18 @@ void Jeu::chargerNiveau(){
     j.setVitesse(0,0);
     j.setAcceleration(0,0);
     j.setSituation(DANS_ESPACE);
+    j.setFirstTimeOnPlanet(true);
 }
 
-void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
-    // Vérification si le joueur a perdu tout son oxygène
+void Jeu::update(bool& surPlanete, bool& finDuJeu, float deltatime) {
+    // Pour la gestion des son
     setPerdu(false);
     setFinNiveau(false);
+    // Vérification si le joueur a perdu tout son oxygène
     if (j.getOxygene().perdu()) {
         setPerdu(true);
         chargerNiveau(); // Recharge le niveau
-        demander = false; // Réinitialise l'état de demande
+        //surPlanete = false; // Réinitialise l'état de demande
         return; // Sortie immédiate
     }
 
@@ -142,24 +144,21 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     // Mise à jour de la position du joueur
     j.updatePos(deltatime);
 
-    // Mise à jour de la situation du joueur (SUR_PLANETE, DANS_ATTRACTION, DANS_ESPACE)
-    if(!demander){
-
-    } 
-    updateSituation();
-
     // Gestion des différentes situations du joueur
     if (j.getSituation() == SUR_PLANETE) {
         
         // Calcul de l'intersection avec la planète
-        calculateIntersection(j.getPlaneteProche());
+        if(j.getFirstTimeOnPlanet()){
+            calculateIntersection(j.getPlaneteProche());
+            j.setFirstTimeOnPlanet(false);
+        }
 
         // Gestion selon le type de planète
         switch (j.getPlaneteProche()[0]->getType()) {
             case ETOILE:
                 setPerdu(true);
-                chargerNiveau(); // Réinitialise le niveau
-                demander = false;
+                setNumNiveau(numNiveau); // Réinitialise le niveau
+                //surPlanete = false;
                 return;
                 break;
 
@@ -167,7 +166,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
                 setFinNiveau(true);
                 numNiveau++; // Passe au niveau suivant
                 setNumNiveau(numNiveau);
-                demander = false;
+                //surPlanete = false;
                 return;
                 break;
 
@@ -177,17 +176,16 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
                     j.getPlaneteProche()[0]->getVitesse()[0],
                     j.getPlaneteProche()[0]->getVitesse()[1]
                 );
-                demander = true;
+                // surPlanete = true;
                 break;
         }
     } else if (j.getSituation() == DANS_ATTRACTION) {
-        // Applique la gravité si le joueur n'est pas en train de demander une action
-        if (!demander) {
-            gravite();
-        }
+        updateSituation();
+        j.setFirstTimeOnPlanet(true);
+        gravite();
     } else if (j.getSituation() == DANS_ESPACE) {
-        // Rien à faire pour l'instant
-        demander = false;
+        updateSituation();
+        j.setFirstTimeOnPlanet(true);
     }
 
     // Vérifie si le joueur est hors des limites de l'écran
@@ -195,7 +193,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
         (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)) {
         chargerNiveau(); // Recharge le niveau si le joueur sort des limites
         setPerdu(true);
-        demander = false;
+        surPlanete = false;
     }
 
     // Met à jour la dernière position du joueur
@@ -205,7 +203,7 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     // if ((j.getPosition()[0] < 0) || (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)) {
     //     chargerNiveau(); // Recharge le niveau si le joueur sort des limites
     //     return;
-    //     demander = false;
+    //     surPlanete = false;
     // }
 
 }

@@ -9,7 +9,7 @@ int main(){
 
     // Avec SDL
     AffichageSDL affichageSdl(1920,1080);
-    affichageSdl.boucle();
+    affichageSdl.boucleNiveau();
 
     return 0;
 }

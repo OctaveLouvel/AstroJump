@@ -17,6 +17,7 @@ Joueur:: Joueur(float mas, float ray){
     lastPosition[1]=0;
     orientation=0;
     pProche.clear();
+    firstTimeOnPlanet = true;
 
     assert(mas>0);
     masse=mas;
@@ -30,9 +31,22 @@ Joueur::~Joueur(){
 
 
 void Joueur:: setPosition(float posX, float posY){
+    if(isnan(posY)){
+        cerr << "Error" << endl;
+        return;
+    }
     position[0]=posX;
     position[1]=posY;
 }
+
+bool Joueur::getFirstTimeOnPlanet() const{
+    return firstTimeOnPlanet;
+}
+
+void Joueur::setFirstTimeOnPlanet(bool value){
+    firstTimeOnPlanet = value;
+}
+
 
 void Joueur:: setVitesse(float vitX, float vitY){
     vitesse[0]=vitX;
@@ -104,7 +118,6 @@ void Joueur::clearPlaneteProche(){
 
 
 void Joueur::updatePos(float deltatime){
-
     vitesse[0] = vitesse[0] + acceleration[0] * deltatime;
     vitesse[1] = vitesse[1] + acceleration[1] * deltatime;
 
@@ -115,6 +128,7 @@ void Joueur::updatePos(float deltatime){
 void Joueur::impulsion(float orientation, float intensite){
     vitesse[0] -= cos(orientation)*intensite* G/2;
     vitesse[1] -= sin(orientation)*intensite* G/2;
+    situation = DANS_ATTRACTION;
 }
 
 void Joueur::JetPack(float directionX , float directionY){
