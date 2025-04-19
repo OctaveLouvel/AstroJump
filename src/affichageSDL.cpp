@@ -673,6 +673,7 @@ void AffichageSDL::drawDebugPanel(const bool demander, const float angle, const 
 
 void AffichageSDL::NiveauTuto()
 {
+	if (!(jeu.getJoueur().getSituation() == SUR_PLANETE))return;
 
 	if (!(jeu.getJoueur().getPlaneteProche().empty()) && *(jeu.getJoueur().getPlaneteProche()[0]) == jeu.getPlanete(0))
 	{
