@@ -9,7 +9,7 @@
 
 /**
  * @class AffichageSDL
- * 
+ *
  * @brief Classe pour l'affichage du jeu avec SDL
  */
 class AffichageSDL
@@ -30,36 +30,35 @@ private:
      * @param texAtrPanete : texture de l'attraction de la planète
      */
     Jeu jeu;
-    SDL_Window* window;
-    SDL_Renderer* renderer;
-    TTF_Font* font;
-    SDL_Texture* text;
-    SDL_Texture* tuto;
+    SDL_Window *window;
+    SDL_Renderer *renderer;
+    TTF_Font *font;
+    SDL_Texture *text;
+    SDL_Texture *tuto;
     chrono::time_point<chrono::steady_clock> debutImpu;
     float tempImpu;
 
-    SDL_Texture* texPlanetes;
+    SDL_Texture *texPlanetes;
     SDL_Rect recPlaneteNormale;
     SDL_Rect recPlaneteFin;
     SDL_Rect recPlaneteEtoile;
     SDL_Rect recAttraction;
     SDL_Rect recAttractionAnim;
-    SDL_Texture* texJoueur;
+    SDL_Texture *texJoueur;
     SDL_Rect recJoueur;
     SDL_Rect recJoueurImpu;
     SDL_Rect recJoueurSol;
-    SDL_Texture* bulleTuto;
+    SDL_Texture *bulleTuto;
 
-    Mix_Music* musiqueFond;
-    Mix_Chunk* sonPerdu;
-    Mix_Chunk* sonSaut;
-    Mix_Chunk* sonFin;
-    Mix_Chunk* sonJetpack;
+    Mix_Music *musiqueFond;
+    Mix_Chunk *sonPerdu;
+    Mix_Chunk *sonSaut;
+    Mix_Chunk *sonFin;
+    Mix_Chunk *sonJetpack;
 
-    vector<SDL_Texture*> frames;
+    vector<SDL_Texture *> frames;
 
 public:
-
     /**
      * @brief Constructeur de la classe AffichageSDL
      *
@@ -75,16 +74,16 @@ public:
 
     void drawCircle(float rayon, const float posX, const float posY, bool plein);
 
-    void loadAnimationFin(SDL_Renderer* renderer);
+    void loadAnimationFin(SDL_Renderer *renderer);
 
     /**
      * @brief Charge les textures des sprites
-     * 
+     *
      * @param file : chemin du fichier image
      * @param ren : rendu SDL
      * @return : texture SDL
      */
-    SDL_Texture* LoadTexture(const char* file, SDL_Renderer* ren);
+    SDL_Texture *LoadTexture(const char *file, SDL_Renderer *ren);
 
     /**
      * @brief Charge les audios du jeu
@@ -97,48 +96,41 @@ public:
     void loadSprites();
 
     /**
-     * @brief Charge la bulle contenant le texte du Tuto
+     * @brief Boucle principale de l'affichage d'un niveau
      */
-    void loadBulleTuto();
+    void boucleNiveau();
 
-    /**
-     * @brief Boucle principale de l'affichage
-     */
-    void boucle();
-
-    void jetPack(bool& spacePressed);
+    void jetPack(bool &spacePressed);
 
     /**
      * @brief Dessine le jeu
-     * 
+     *
      * @param demander : booléen pour savoir si on doit dessiner ou non la flèche de pré-direction
      */
     void draw(const bool demander);
 
     /**
      * @brief Récupère les actions clavier de l'utilisateur
-     * 
+     *
      * @param demander Booléen qui permet de savoir si le joueur est sur une planète
      * @param cancel Booléen qui permet de savoir si le joueur veut quitter le jeu
      */
-    void getEvent(bool& demander,bool& cancel, bool& space);
+    void getEvent(bool &demander, bool &cancel, bool &space);
 
     /**
      * @brief Dessine le panneau de débogage
-     * 
+     *
      * @param demander Booléen qui permet de savoir si le joueur est sur une planète
      * @param angle Angle de la flèche de pré-direction
      * @param angleMouse Angle de la souris
      * @param anglePlanete Angle de la planète
      */
-    void drawDebugPanel(const bool demander,const float angle,const float angleMouse,const float anglePlanete);
-    
-    void drawTuto(const string& texte);
+    void drawDebugPanel(const bool demander, const float angle, const float angleMouse, const float anglePlanete);
+
+    void drawTuto(const string &texte);
 
     void NiveauTuto();
-    //void drawCircle(float rayon, const float posX, const float posY, bool plein);
+    // void drawCircle(float rayon, const float posX, const float posY, bool plein);
 };
-
-
 
 #endif

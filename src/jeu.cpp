@@ -11,21 +11,22 @@ const double G = 10e2;
 #include "affichageTxt.h"
 #include "joueur.h"
 
-
-Jeu::Jeu(int l, int h) : j(100,20){
+Jeu::Jeu(int l, int h) : j(100, 20)
+{
     numNiveau = 0;
     largeur = l;
     hauteur = h;
     nbPlanete = 0;
     tab_p.clear();
-    //pProche.clear();
+    // pProche.clear();
     finNiveau = false;
     perdu = false;
 }
 
-Jeu::~Jeu(){
+Jeu::~Jeu()
+{
     tab_p.clear();
-    //pProche.clear();
+    // pProche.clear();
 }
 
 int Jeu::getNbPlanetes() const
@@ -33,109 +34,134 @@ int Jeu::getNbPlanetes() const
     return nbPlanete;
 }
 
-Joueur& Jeu::getJoueur(){
+Joueur &Jeu::getJoueur()
+{
     return j;
 }
 
-const Planete& Jeu::getPlanete(int indice)const{
-    assert(indice>=0 && indice<nbPlanete);
+const Planete &Jeu::getPlanete(int indice) const
+{
+    assert(indice >= 0 && indice < nbPlanete);
     return tab_p[indice];
 }
 
-int Jeu::getNumNiveau() const{
+int Jeu::getNumNiveau() const
+{
     return numNiveau;
 }
 
-int Jeu::getNombreNiveau() const{
+int Jeu::getNombreNiveau() const
+{
     return maxNumNiveau;
 }
 
-void Jeu::setNumNiveau(int num){
-    numNiveau = num<0 ? maxNumNiveau + (num % maxNumNiveau): num % maxNumNiveau;
+void Jeu::setNumNiveau(int num)
+{
+    numNiveau = num < 0 ? maxNumNiveau + (num % maxNumNiveau) : num % maxNumNiveau;
     chargerNiveau();
 }
 
-void Jeu::setFinNiveau(bool fin){
+void Jeu::setFinNiveau(bool fin)
+{
     finNiveau = fin;
 }
 
-void Jeu::setPerdu(bool perd){
+void Jeu::setPerdu(bool perd)
+{
     perdu = perd;
 }
 
-bool Jeu::getFinNiveau() const{
+bool Jeu::getFinNiveau() const
+{
     return finNiveau;
 }
 
-bool Jeu::getPerdu() const{
+bool Jeu::getPerdu() const
+{
     return perdu;
 }
 
-int Jeu::getLargeur()const{
+int Jeu::getLargeur() const
+{
     return largeur;
 }
 
-int Jeu::getHauteur()const{
+int Jeu::getHauteur() const
+{
     return hauteur;
 }
 
-void Jeu::chargerNiveau(){
+void Jeu::chargerNiveau()
+{
     string path = "../levels/levels.json";
     ifstream file(path);
-    if(!file.is_open()){
+    if (!file.is_open())
+    {
         cerr << "Unable to open level file: " << path << endl;
         return;
     }
-    
+
     json data;
     file >> data;
-    const auto& leveldata = data["Niveaux"][numNiveau];
+    const auto &leveldata = data["Niveaux"][numNiveau];
     // Recuperation de maxNumNiveau avec le nombre de data["Niveaux"]
     maxNumNiveau = data["Niveaux"].size();
 
-    //planetes
+    // planetes
     tab_p.clear();
 
-    for(const auto& p : leveldata["planetes"]){
-        if(p.contains("vitessex")){
-            Planete plan(p["x"],p["y"],p["masse"],p["rayon"],p["rayonAttraction"],p["type"], p["vitessex"], p["vitessey"]);
+    for (const auto &p : leveldata["planetes"])
+    {
+        if (p.contains("vitessex"))
+        {
+            Planete plan(p["x"], p["y"], p["masse"], p["rayon"], p["rayonAttraction"], p["type"], p["vitessex"], p["vitessey"]);
             tab_p.push_back(plan);
-        }else{
-            Planete plan(p["x"],p["y"],p["masse"],p["rayon"],p["rayonAttraction"],p["type"]);
+        }
+        else
+        {
+            Planete plan(p["x"], p["y"], p["masse"], p["rayon"], p["rayonAttraction"], p["type"]);
             tab_p.push_back(plan);
         }
     }
-    nbPlanete= tab_p.size();
+    nbPlanete = tab_p.size();
 
     auto jdata = leveldata["joueur"];
-    j.setPosition(jdata["x"],jdata["y"]);
-    j.setLastPosition(jdata["x"],jdata["y"]);
-    j.getOxygene().start(jdata["oxygene"]); 
+    j.setPosition(jdata["x"], jdata["y"]);
+    j.setLastPosition(jdata["x"], jdata["y"]);
+    j.getOxygene().start(jdata["oxygene"]);
 
-    if(jdata.contains("jetpack")){
+    if (jdata.contains("jetpack"))
+    {
         j.setJetpackActive(true);
-    }else{
+    }
+    else
+    {
         j.setJetpackActive(false);
     }
 
-    j.setVitesse(0,0);
-    j.setAcceleration(0,0);
+    j.setVitesse(0, 0);
+    j.setAcceleration(0, 0);
     j.setSituation(DANS_ESPACE);
+    j.setFirstTimeOnPlanet(true);
 }
 
-void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
-    // Vérification si le joueur a perdu tout son oxygène
+void Jeu::update(bool &surPlanete, bool &finDuJeu, float deltatime)
+{
+    // Pour la gestion des son
     setPerdu(false);
     setFinNiveau(false);
-    if (j.getOxygene().perdu()) {
+    // Vérification si le joueur a perdu tout son oxygène
+    if (j.getOxygene().perdu())
+    {
         setPerdu(true);
         chargerNiveau(); // Recharge le niveau
-        demander = false; // Réinitialise l'état de demande
+        // surPlanete = false; // Réinitialise l'état de demande
         return; // Sortie immédiate
     }
 
     // Mise à jour des positions des planètes statiques
-    for (int i = 0; i < nbPlanete; i++) {
+    for (int i = 0; i < nbPlanete; i++)
+    {
         tab_p[i].updatePos(deltatime);
     }
 
@@ -146,53 +172,62 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     updateSituation();
 
     // Gestion des différentes situations du joueur
-    if (j.getSituation() == SUR_PLANETE) {
-        
+    if (j.getSituation() == SUR_PLANETE)
+    {
+
         // Calcul de l'intersection avec la planète
-        calculateIntersection(j.getPlaneteProche());
+        if (j.getFirstTimeOnPlanet())
+        {
+            calculateIntersection(j.getPlaneteProche());
+            j.setFirstTimeOnPlanet(false);
+        }
 
         // Gestion selon le type de planète
-        switch (j.getPlaneteProche()[0]->getType()) {
-            case ETOILE:
-                setPerdu(true);
-                chargerNiveau(); // Réinitialise le niveau
-                demander = false;
-                return;
-                break;
+        switch (j.getPlaneteProche()[0]->getType())
+        {
+        case ETOILE:
+            setPerdu(true);
+            setNumNiveau(numNiveau); // Réinitialise le niveau
+            // surPlanete = false;
+            return;
+            break;
 
-            case FIN:
-                setFinNiveau(true);
-                numNiveau++; // Passe au niveau suivant
-                setNumNiveau(numNiveau);
-                demander = false;
-                return;
-                break;
+        case FIN:
+            setFinNiveau(true);
+            numNiveau++; // Passe au niveau suivant
+            setNumNiveau(numNiveau);
+            // surPlanete = false;
+            return;
+            break;
 
-            default:
-                // Synchronise la vitesse du joueur avec celle de la planète
-                j.setVitesse(
-                    j.getPlaneteProche()[0]->getVitesse()[0],
-                    j.getPlaneteProche()[0]->getVitesse()[1]
-                );
-                demander = true;
-                break;
+        default:
+            // Synchronise la vitesse du joueur avec celle de la planète
+            j.setVitesse(
+                j.getPlaneteProche()[0]->getVitesse()[0],
+                j.getPlaneteProche()[0]->getVitesse()[1]);
+            // surPlanete = true;
+            break;
         }
-    } else if (j.getSituation() == DANS_ATTRACTION) {
-        // Applique la gravité si le joueur n'est pas en train de demander une action
-        if (!demander) {
-            gravite();
-        }
-    } else if (j.getSituation() == DANS_ESPACE) {
-        // Rien à faire pour l'instant
-        demander = false;
+    }
+    else if (j.getSituation() == DANS_ATTRACTION)
+    {
+        updateSituation();
+        j.setFirstTimeOnPlanet(true);
+        gravite();
+    }
+    else if (j.getSituation() == DANS_ESPACE)
+    {
+        updateSituation();
+        j.setFirstTimeOnPlanet(true);
     }
 
     // Vérifie si le joueur est hors des limites de l'écran
     if ((j.getPosition()[0] < 0) ||
-        (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)) {
+        (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur))
+    {
         chargerNiveau(); // Recharge le niveau si le joueur sort des limites
         setPerdu(true);
-        demander = false;
+        surPlanete = false;
     }
 
     // Met à jour la dernière position du joueur
@@ -202,65 +237,74 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     // if ((j.getPosition()[0] < 0) || (j.getPosition()[1] < 0) || (j.getPosition()[1] > hauteur)) {
     //     chargerNiveau(); // Recharge le niveau si le joueur sort des limites
     //     return;
-    //     demander = false;
+    //     surPlanete = false;
     // }
-
 }
 
-float Jeu::cubicDistance(const Planete& p)const{
-    return pow(j.getPosition()[0] - p.getPosition()[0],2) + pow(j.getPosition()[1] - p.getPosition()[1],2);
+float Jeu::cubicDistance(const Planete &p) const
+{
+    return pow(j.getPosition()[0] - p.getPosition()[0], 2) + pow(j.getPosition()[1] - p.getPosition()[1], 2);
 }
 
-void Jeu::gravite(){
-    //double G = 6.67* pow(10,3); // Surement à changer
+void Jeu::gravite()
+{
+    // double G = 6.67* pow(10,3); // Surement à changer
     vector<float> distance;
     vector<double> force;
-    for(long unsigned int i =0;i<j.getPlaneteProche().size();i++){
+    for (long unsigned int i = 0; i < j.getPlaneteProche().size(); i++)
+    {
         distance.push_back(cubicDistance(*j.getPlaneteProche()[i]));
     }
 
-    for(long unsigned int i =0;i<j.getPlaneteProche().size();i++){
-        force.push_back(-G*(j.getPlaneteProche()[i]->getMasse() * j.getMasse()) / distance[i]);
+    for (long unsigned int i = 0; i < j.getPlaneteProche().size(); i++)
+    {
+        force.push_back(-G * (j.getPlaneteProche()[i]->getMasse() * j.getMasse()) / distance[i]);
     }
-    
+
     float accX = 0, accY = 0;
-    for(long unsigned int i =0;i<j.getPlaneteProche().size();i++){
-        accX += (j.getPosition()[0]-j.getPlaneteProche()[i]->getPosition()[0])/sqrt(distance[i])*force[i];
-        accY += (j.getPosition()[1]-j.getPlaneteProche()[i]->getPosition()[1])/sqrt(distance[i])*force[i];
+    for (long unsigned int i = 0; i < j.getPlaneteProche().size(); i++)
+    {
+        accX += (j.getPosition()[0] - j.getPlaneteProche()[i]->getPosition()[0]) / sqrt(distance[i]) * force[i];
+        accY += (j.getPosition()[1] - j.getPlaneteProche()[i]->getPosition()[1]) / sqrt(distance[i]) * force[i];
     }
-    
-    j.setAcceleration(accX,accY);
+
+    j.setAcceleration(accX, accY);
 }
 
-void Jeu::updateSituation(){
+void Jeu::updateSituation()
+{
     bool space = true;
     float distance;
     j.clearPlaneteProche();
-    for(int i =0; i<nbPlanete;i++){
+    for (int i = 0; i < nbPlanete; i++)
+    {
         distance = cubicDistance(tab_p[i]);
         // Si sur planete
-        if(distance <= pow(tab_p[i].getRayon() + j.getRayon(),2)){
+        if (distance <= pow(tab_p[i].getRayon() + j.getRayon(), 2))
+        {
             j.setSituation(SUR_PLANETE);
             j.clearPlaneteProche();
-            //j.getPlaneteProche().push_back(&tab_p[i]);
+            // j.getPlaneteProche().push_back(&tab_p[i]);
             j.setPlaneteProche(tab_p[i]);
             return;
         }
         // Si dans l'attraction
-        else if(distance <= pow(tab_p[i].getRayonAttraction(),2)){
+        else if (distance <= pow(tab_p[i].getRayonAttraction(), 2))
+        {
             j.setSituation(DANS_ATTRACTION);
             j.setPlaneteProche(tab_p[i]);
             space = false;
         }
-
     }
-    if(space){
+    if (space)
+    {
         j.setSituation(DANS_ESPACE);
-        j.setAcceleration(0,0);
+        j.setAcceleration(0, 0);
     }
 }
 
-void Jeu::calculateIntersection(const vector<Planete*> p) {
+void Jeu::calculateIntersection(const vector<Planete *> p)
+{
     float lastPosX = j.getLastPosition()[0];
     float lastPosY = j.getLastPosition()[1];
     float posX = j.getPosition()[0];
@@ -270,11 +314,14 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
     float planeteRayon = p[0]->getRayon() + j.getRayon();
     double x, y;
 
-    if(posX == lastPosX){
+    if (posX == lastPosX)
+    {
         x = posX;
         double deltaY = sqrt(planeteRayon * planeteRayon - (x - planetePosX) * (x - planetePosX));
         y = (lastPosY < posY) ? planetePosY - deltaY : planetePosY + deltaY; // Choisir le bon y
-    }else{
+    }
+    else
+    {
         double a = (posY - lastPosY) / (posX - lastPosX);
         double b = posY - a * posX;
         double A = 1 + a * a;
@@ -283,7 +330,8 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
         double discriminant = (B * B - 4 * A * C);
 
         // Vérification du discriminant
-        if (discriminant < 0) {
+        if (discriminant < 0)
+        {
             cerr << "Erreur : discriminant négatif dans calculateIntersection" << endl;
             return;
         }
@@ -297,10 +345,13 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
 
         // Choix de la solution
         if ((lastPosX - x1) * (lastPosX - x1) + (lastPosY - y1) * (lastPosY - y1) <
-            (lastPosX - x2) * (lastPosX - x2) + (lastPosY - y2) * (lastPosY - y2)) {
+            (lastPosX - x2) * (lastPosX - x2) + (lastPosY - y2) * (lastPosY - y2))
+        {
             x = x1;
             y = y1;
-        } else {
+        }
+        else
+        {
             x = x2;
             y = y2;
         }
@@ -314,10 +365,10 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
         // cout << "Deuxiemes points: " << x2 << ',' << y2 << endl;
         // cout << "Point finaux: " << x << ',' << y << endl;
     }
-    
 
     // Limiter les valeurs pour éviter des positions aberrantes
-    if (abs(x - planetePosX) > 1000 || abs(y - planetePosY) > 1000) {
+    if (abs(x - planetePosX) > 1000 || abs(y - planetePosY) > 1000)
+    {
         cerr << "Erreur : position calculée trop éloignée de la planète" << endl;
         return;
     }
@@ -327,12 +378,12 @@ void Jeu::calculateIntersection(const vector<Planete*> p) {
     x = x * (1 + alpha) - alpha * planetePosX;
     y = y * (1 + alpha) - alpha * planetePosY;
 
-    j.setPosition(x,y);
-    j.setVitesse(0,0);
-    j.setAcceleration(0,0);
+    j.setPosition(x, y);
+    j.setVitesse(0, 0);
+    j.setAcceleration(0, 0);
 }
 
-/* 
+/*
 void Jeu:: testRegression()
 {
     //Test du constructeur
@@ -387,7 +438,7 @@ void Jeu:: testRegression()
     assert(jeu.getLargeur()==100);
 
     cout<<"Test de la fonction chargerNiveau"<<endl;
-    //a faire quand la fonction sera implémenté 
+    //a faire quand la fonction sera implémenté
 
     cout<<"Test de la fonction updatePos"<<endl;
     jeu.j.setPosition(1,2);
@@ -407,7 +458,7 @@ void Jeu:: testRegression()
     float expectedVitesseY = 2 + sin(1 * (M_PI / 180));
     float tolerance = 1e-5; // Tolérance pour la comparaison des valeurs flottantes
     assert((jeu.getJoueur().getVitesse()[0] - expectedVitesseX) < tolerance);
-    assert((jeu.getJoueur().getVitesse()[1] - expectedVitesseY) < tolerance); 
+    assert((jeu.getJoueur().getVitesse()[1] - expectedVitesseY) < tolerance);
 
     cout<<"Test de la fonction cubicDistance"<<endl;
     Planete p3(1,2,0,0,0);
