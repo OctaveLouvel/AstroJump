@@ -8,8 +8,7 @@ using namespace std;
 #include "assert.h"
 
 
-AffichageTxt:: AffichageTxt(int hauteur, int largeur) : jeu(hauteur,largeur){
-}
+AffichageTxt:: AffichageTxt(int hauteur, int largeur) : jeu(hauteur,largeur){}
 
 unsigned int AffichageTxt::choixNiveau(){
     int niveau;
@@ -78,39 +77,45 @@ void AffichageTxt::afficherConsole()
     cout<<endl;
 }
 
-
 void AffichageTxt::boucle(){
-    bool cancel = false;
-	bool demander = false;
-    cout<<"test"<<endl;
-    int niveau = choixNiveau();
-    cout<<"test"<<endl;
-    //jeu.chargerNiveau(niveau);
+	float fps = 75;
+	float tick = 240;
+	// float fpscounter = 0, tickcounter = 0;
+	// float deltatimeFps = 1/fps, 
+    float deltatimeTick = 1/tick;
+	
+	bool cancel = false, demander = false;
+	float angle, intensite;
+	int numNiveau = 1;
 
-    //int niveau = choixNiveau();
-    jeu.setNumNiveau(niveau);
+	jeu.setNumNiveau(1);
+    cout<< "Niveau : "<< jeu.getNumNiveau() << endl;
     initFichierLog();
+	
+	while(!cancel){
+        if(numNiveau != jeu.getNumNiveau()){
+            initFichierLog();
+            cout<< "Niveau : "<< jeu.getNumNiveau() << endl;
+        }
 
-    while(!cancel){
-        float angle, intensite;
-        jeu.update(demander, cancel, 10.f);
         afficherConsole();
+        jeu.update(demander, cancel, deltatimeTick);
         boucleFichierLog();
 
+        cout<<demander<<endl;
         if (demander){ 
             cout<<"Le joueur est sur une planète"<<endl;
             cout<<"position du joueur: "<<jeu.getJoueur().getPosition()[0]<< " , "<<jeu.getJoueur().getPosition()[1]<<endl;
 
+            
             getEvent(angle, intensite, cancel);
-            //inversé à cause de SDL
-            angle *= -(M_PI / 180);
+            angle *= (M_PI / 180);
             jeu.getJoueur().impulsion(angle, intensite);
         }
         
-        this_thread::sleep_for(chrono::milliseconds(10));
-    }
-    cout << "PERDU" << endl;
+	}
 }
+
 
 void AffichageTxt::initFichierLog(){
     ofstream file("../log/log.txt");

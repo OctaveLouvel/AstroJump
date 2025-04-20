@@ -30,11 +30,24 @@ temp = ligneList[5][:-1].split(';')
 posJoueur = np.empty([0,2])
 posVit = np.empty([0,2])
 posAcc = np.empty([0,2])
+# for i in temp:
+#     i = i.split('|')
+#     posJoueur = np.append(posJoueur, [list(map(float,i[0].split(',')))], axis=0)
+#     posVit = np.append(posVit, [list(map(float,i[1].split(',')))], axis=0)
+#     posAcc = np.append(posAcc, [list(map(float,i[2].split(',')))], axis=0)
+posJoueur_list = []
+posVit_list = []
+posAcc_list = []
+
 for i in temp:
     i = i.split('|')
-    posJoueur = np.append(posJoueur, [list(map(float,i[0].split(',')))], axis=0)
-    posVit = np.append(posVit, [list(map(float,i[1].split(',')))], axis=0)
-    posAcc = np.append(posAcc, [list(map(float,i[2].split(',')))], axis=0)
+    posJoueur_list.append(list(map(float, i[0].split(','))))
+    posVit_list.append(list(map(float, i[1].split(','))))
+    posAcc_list.append(list(map(float, i[2].split(','))))
+
+posJoueur = np.array(posJoueur_list)
+posVit = np.array(posVit_list)
+posAcc = np.array(posAcc_list)
 
 
 # Filtrer les positions des joueurs pour ne garder que celles dans les limites de la fenêtre

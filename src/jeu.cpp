@@ -143,9 +143,6 @@ void Jeu::update(bool& demander, bool& finDuJeu, float deltatime) {
     j.updatePos(deltatime);
 
     // Mise à jour de la situation du joueur (SUR_PLANETE, DANS_ATTRACTION, DANS_ESPACE)
-    if(!demander){
-
-    } 
     updateSituation();
 
     // Gestion des différentes situations du joueur
