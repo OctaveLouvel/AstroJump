@@ -13,9 +13,6 @@ int main()
     AffichageTxt affichageTxt(1920, 1080);
     affichageTxt.boucle();
 
-    // AffichageTxt window;
-    // window.boucle();
-
     // Oxygene oxygene;
     // bool test = false;
 

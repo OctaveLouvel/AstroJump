@@ -48,6 +48,8 @@ private:
     SDL_Rect recJoueur;
     SDL_Rect recJoueurImpu;
     SDL_Rect recJoueurSol;
+    SDL_Rect flecheDirection;
+    SDL_Rect flecheJetPack;
     SDL_Texture *bulleTuto;
 
     Mix_Music *musiqueFond;

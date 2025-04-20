@@ -118,6 +118,8 @@ void AffichageSDL::loadSprites()
 	recJoueurSol = {0, 0, 23, 40};
 	recJoueurImpu = {23, 0, 23, 37};
 	recJoueur = {23 * 2, 0, 23, 32};
+	flecheDirection = {23 * 3, 0, 12, 17};
+	flecheJetPack = {23 * 3, 18, 12, 17};
 
 	bulleTuto = LoadTexture("../sprites/BulleTuto.png", renderer);
 	if (!bulleTuto)
@@ -139,7 +141,7 @@ void AffichageSDL::loadAudio()
 	}
 	else
 	{
-		Mix_VolumeMusic(MIX_MAX_VOLUME / 5);
+		Mix_VolumeMusic(MIX_MAX_VOLUME / 10);
 	}
 
 	sonPerdu = Mix_LoadWAV("../audio/sonPerdu.mp3");
@@ -525,6 +527,8 @@ void AffichageSDL::draw(const bool demander)
 	SDL_RenderFillRectF(renderer, &oxygen);
 
 	SDL_Rect situationJoueur = recJoueurSol;
+	float rJ = jeu.getJoueur().getRayon() * zoom;
+	currentTex = texJoueur;
 	// Voir ou on va
 	float anglePlanete = 0;
 	float angleMouse = 0;
@@ -580,11 +584,16 @@ void AffichageSDL::draw(const bool demander)
 		float X = 10 * tempsImpu * cos(angleMouse) + posX;
 		float Y = 10 * tempsImpu * sin(angleMouse) + posY;
 		SDL_RenderDrawLine(renderer, posX, posY, X, Y);
+		// float longueurF = rJ*17/40;
+		// float largeurF = longueurF * 17.f / 12.f;
+		// SDL_Rect dstfleche = {int(posX - longueurF), int(posY - largeurF), int(longueurF * 2), int(largeurF * 2)};	// Rectangle de destination ajusté pour respecter le ratio 23:40
+		// SDL_Point centerfleche = {int(longueurF * 2), int(longueurF)};		// Centre de rotation
+		// SDL_RenderFillRect(renderer, &dstfleche);
+		// SDL_RenderCopyEx(renderer, currentTex, &flecheDirection, &dstfleche, angleMouse * M_1_PI * 180 +90, &centerfleche, SDL_FLIP_NONE);
+		
 	}
 
-	// Pour le rendu du joueur
-	float rJ = jeu.getJoueur().getRayon() * zoom;
-	currentTex = texJoueur;
+	//Pour le rendu du joueur
 	if (currentTex)
 	{
 		SDL_Rect dst = {int(posX - rJ), int(posY - rJ), int(rJ * 40.0f / 23.0f), int(rJ * 2)}; // Rectangle de destination ajusté pour respecter le ratio 23:40

@@ -14,12 +14,12 @@ AffichageTxt::AffichageTxt(int hauteur, int largeur) : jeu(hauteur, largeur)
 unsigned int AffichageTxt::choixNiveau()
 {
     int niveau;
-    cout << "Choisir niveau : (1 <-> " << jeu.getFinNiveau() + 1 << ')' << endl;
+    cout << "Choisir niveau : (1 <-> " << jeu.getNombreNiveau() + 1 << ')' << endl;
     cin >> niveau;
-    while (niveau < 1 || niveau > jeu.getFinNiveau() + 1)
+    while (niveau < 1 || niveau > jeu.getNombreNiveau() + 1)
     {
-        cout << "Niveau invalide, veuillez entrer un Niveau entre 1 et " << jeu.getFinNiveau() + 1 << endl;
-        cout << "Choisir niveau : (1 <-> " << jeu.getFinNiveau() + 1 << ')' << endl;
+        cout << "Niveau invalide, veuillez entrer un Niveau entre 1 et " << jeu.getNombreNiveau() + 1 << endl;
+        cout << "Choisir niveau : (1 <-> " << jeu.getNombreNiveau() + 1 << ')' << endl;
         cin >> niveau;
     }
 

@@ -21,6 +21,18 @@ Jeu::Jeu(int l, int h) : j(100, 20)
     // pProche.clear();
     finNiveau = false;
     perdu = false;
+
+    string path = "../levels/levels.json";
+    ifstream file(path);
+    if (!file.is_open())
+    {
+        cerr << "Unable to open level file: " << path << endl;
+        return;
+    }
+    json data;
+    file >> data;
+    // Recuperation de maxNumNiveau avec le nombre de data["Niveaux"]
+    maxNumNiveau = data["Niveaux"].size();
 }
 
 Jeu::~Jeu()
