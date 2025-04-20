@@ -1,11 +1,15 @@
 #ifndef PLANETE_H
 #define PLANETE_H
 
+/**
+ * @enum Type
+ * 
+ * @brief Enumération pour les types de planètes ( NORMALE, ETOILE, FIN )
+ */
 enum Type
 {
     NORMALE,
     ETOILE,
-    RADIOACTIVE,
     FIN
 };
 
@@ -35,10 +39,6 @@ private:
     Type type;
 
 public:
-    /**
-     * @brief Constructeur sans paramètre de la classe Planète
-     */
-    Planete();
 
     /**
      * @brief Constructeur de la classe Planete
@@ -47,9 +47,12 @@ public:
      * @param positionY : position en y de la planete
      * @param masse : masse de la planete
      * @param rayon : rayon de la planete
-     * @param rayonAttraction : rayon à partir duquel est attiré vers la planète
+     * @param rayonAttraction : rayon à partir duquel le joueur est attiré vers la planète
      * @param type : type de la planete (NORMALE, ETOILE, RADIOACTIVE)
-     * @param dynamique : si la planete est dynamique ou non
+     * @param vitesseX : vitesse en x de la planete
+     * @param vitesseY : vitesse en y de la planete
+     * @param accelerationX : acceleration en x de la planete
+     * @param accelerationY : acceleration en y de la planete
      */
     Planete(float positionX, float positionY, float masse, float rayon, float rayonAttraction,
             int type = 0, float vitesseX = 0.f, float vitesseY = 0.f, float accelerationX = 0.f, float accelerationY = 0.f);
@@ -58,6 +61,11 @@ public:
      * @brief Destructeur de la classe Planete
      */
     virtual ~Planete();
+
+    /**
+     * @brief Surcharge de l'opérateur == pour savoir si deux planètes sont les memes
+     * @return Un booléen : true si les deux planètes sont les memes, false sinon
+     */
 
     bool operator==(const Planete &autrePlanete) const;
 
@@ -104,24 +112,10 @@ public:
     Type getType() const;
 
     /**
-     * @brief Getter de la dynamique de la planete
-     * @return Un booléen qui représente si la planète est dynamique ou non
-     SUPPRIMERRRRRRRRRRRRRRRRRRRRR
-     */
-    bool getDynamique() const;
-
-    /**
      * @brief Met a jour la position de la planète en fonction de sa vitesse et de son acceleration
      * @param deltatime : le temps écoulé depuis la dernière mise à jour
      */
-    void updatePos(float deltatime);
-
-    /**
-     * @brief Setter de la position de la planete
-     * @param posX : position en x de la planete
-     * @param posY : position en y de la planete
-     */
-    void setPosition(float posX, float posY);
+    void updatePos(const float &deltatime);
 
     /**
      * @brief Fonction de test de régression de la classe Planète

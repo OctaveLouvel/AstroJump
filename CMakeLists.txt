@@ -21,14 +21,18 @@ include_directories(${SDL_INCLUDE_DIRS} ${SDL2_TTF_INCLUDE_DIRS} ${SDL2_IMG_INCL
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../bin)
 set(SRCS_TXT ./src/affichageTxt.cpp ./src/mainTxt.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp)
 set(SRCS_SDL ./src/affichageSDL.cpp ./src/mainSdl.cpp ./src/jeu.cpp ./src/joueur.cpp ./src/planete.cpp ./src/oxygene.cpp)
+set(SRCS_TEST ./src/jeu.cpp ./src/joueur.cpp ./src/oxygene.cpp ./src/planete.cpp ./src/mainTestRegression.cpp)
 
 
 add_executable(astrojump_txt ${SRCS_TXT})
 add_executable(astrojump ${SRCS_SDL})
+add_executable(astrojump_test ${SRCS_TEST})
 
 target_link_libraries(astrojump_txt nlohmann_json::nlohmann_json)
 
 target_link_libraries(astrojump SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image SDL2_mixer nlohmann_json::nlohmann_json)
+
+target_link_libraries(astrojump_test nlohmann_json::nlohmann_json)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_definitions(-DDEBUG)

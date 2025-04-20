@@ -4,40 +4,39 @@
 
 using namespace std;
 
+//Constructeur de la classe Oxygene
 Oxygene::Oxygene() {}
 
+//Destructeur de la classe Oxygene
 Oxygene::~Oxygene() {}
 
+//Retourne le temps restant d'oxygene
 chrono::duration<double> Oxygene::getTempsRestant()
 {
     return TempsRestant;
 }
 
+//Met a jour le temps restant d'oxygene
 void Oxygene::setTempsRestant(chrono::duration<double> duree)
 {
     TempsRestant = duree;
 }
 
+//Retourne le temps d'oxygene total
 std::chrono::duration<double> Oxygene::getTempsTotal()
 {
     return TempsTotal;
 }
 
+//Demarre le chrono de l'oxygene
 void Oxygene::start(int temps)
 {
     StartTime = chrono::steady_clock::now();
     TempsTotal = chrono::duration<double>(temps);
-    // setTempsRestant(chrono::duration<double>(50));
 
     setTempsRestant(chrono::duration<double>(temps));
 }
-
-void Oxygene::stop()
-{
-    EndTime = chrono::steady_clock::now();
-    TempsRestant = TempsRestant - (EndTime - StartTime);
-}
-
+//renvoie si le joueur a perdu ( il n'a plus d'oxygene )
 bool Oxygene::perdu()
 {
     EndTime = chrono::steady_clock::now();
@@ -45,13 +44,15 @@ bool Oxygene::perdu()
     StartTime = EndTime;
     TempsRestant = TempsRestant - tempsEcoulee;
 
-    // cout<<"Temps restant: "<<Duree.count()<<endl;
-
     if (TempsRestant.count() <= 0)
     {
-        stop();
         return true;
     }
 
     return false;
+}
+
+//Fonction de test regression de la classe Oxygene
+void Oxygene:: testRegression(){
+    cout<<"test regression de la classe Oxygene";
 }

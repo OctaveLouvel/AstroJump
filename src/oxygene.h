@@ -11,8 +11,8 @@
 class Oxygene
 {
     /**
-     * @param StartTime : le temps de début
-     * @param EndTime : le temps de fin
+     * @param StartTime : le temps de début du chrono
+     * @param EndTime : le temps de fin du chrono
      * @param TempsTotal : le niveau d'oxygène total
      * @param TempsRestant : le niveau d'oxygène restant
      */
@@ -54,11 +54,6 @@ public:
      * @brief Permet de démarrer le timer
      */
     void start(int temps);
-
-    /**
-     * @brief Permet d'arrêter le timer
-     */
-    void stop();
 
     /**
      * @brief Permet de savoir si le joueur a perdu et de mettre a jour le temps restant

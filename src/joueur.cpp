@@ -4,8 +4,7 @@ using namespace std;
 #include <assert.h>
 #include <chrono>
 
-const double G = 10e2;
-
+//Constructeur de joueur
 Joueur::Joueur(float mas, float ray)
 {
     acceleration[0] = 0;
@@ -26,18 +25,18 @@ Joueur::Joueur(float mas, float ray)
     rayon = ray;
 }
 
+//Destructeur de Joueur
 Joueur::~Joueur()
 {
     pProche.clear();
 }
 
+//Mise à jour de la position du joueur
 void Joueur::setPosition(float posX, float posY)
 {
-    if (isnan(posY))
-    {
-        cerr << "Error" << endl;
-        return;
-    }
+    assert(!isnan(posY));
+    assert(!isnan(posX));
+
     position[0] = posX;
     position[1] = posY;
 }
@@ -52,90 +51,114 @@ void Joueur::setFirstTimeOnPlanet(bool value)
     firstTimeOnPlanet = value;
 }
 
+//Met a jour la vitesse du joueur
 void Joueur::setVitesse(float vitX, float vitY)
 {
+    assert(!isnan(vitX));
+    assert(!isnan(vitY));
+
     vitesse[0] = vitX;
     vitesse[1] = vitY;
 }
 
+//Met a jour l'acceleration du joueur
 void Joueur::setAcceleration(float accX, float accY)
 {
+    assert(!isnan(accX));
+    assert(!isnan(accY));
+
     acceleration[0] = accX;
     acceleration[1] = accY;
 }
 
+//Met a jour l'orientation du joueur
 void Joueur::setOrientation(float angle)
 {
     assert(angle >= 0 && angle <= 360);
     orientation = angle;
 }
 
+//Met a jour la situation du joueur
 void Joueur::setSituation(OuEstJoueur sit)
 {
+    assert(!isnan(sit));
     situation = sit;
 }
 
+//Met a jour la dernière position du joueur
 void Joueur::setLastPosition(float posX, float posY)
 {
     lastPosition[0] = posX;
     lastPosition[1] = posY;
 }
 
+//Ajoute une planète au tableau de planètes proche
 void Joueur::setPlaneteProche(Planete &p)
 {
     pProche.push_back(&p);
 }
 
+//Renvoie la position du joueur
 const float *Joueur::getPosition() const
 {
     return position;
 }
 
+//Renvoie la vitesse du joueur
 const float *Joueur::getVitesse() const
 {
     return vitesse;
 }
 
+//Renvoie l'acceleration du joueur
 const float *Joueur::getAcceleration() const
 {
     return acceleration;
 }
 
+//Renvoie la masse du joueur
 float Joueur::getMasse() const
 {
     return masse;
 }
 
+//Renvoie le rayon du joueur
 float Joueur::getRayon() const
 {
     return rayon;
 }
 
+//Renvoie la situation du joueur
 OuEstJoueur Joueur::getSituation() const
 {
     return situation;
 }
 
+//Renvoie la dernière position du joueur
 const float *Joueur::getLastPosition() const
 {
     return lastPosition;
 }
 
+//Renvoie l'oxygene du joueur
 Oxygene &Joueur::getOxygene()
 {
     return oxygene;
 }
 
+//Renvoie un tableau de planètes proches du joueur
 vector<Planete *> Joueur::getPlaneteProche() const
 {
     return pProche;
 }
 
+//Enlève toutes les planètes du tableau de planète proche du joueur
 void Joueur::clearPlaneteProche()
 {
     pProche.clear();
 }
 
+//Met a jour la position du joueur
 void Joueur::updatePos(float deltatime)
 {
     vitesse[0] = vitesse[0] + acceleration[0] * deltatime;
@@ -145,13 +168,17 @@ void Joueur::updatePos(float deltatime)
     position[1] = position[1] + vitesse[1] * deltatime;
 }
 
+//Met a jour la vitesse du joueur en lui donnant une  impulsion dans une direction donnée
 void Joueur::impulsion(float orientation, float intensite)
 {
+    const double G = 10e2;
+
     vitesse[0] -= cos(orientation) * intensite * G / 2;
     vitesse[1] -= sin(orientation) * intensite * G / 2;
     situation = DANS_ATTRACTION;
 }
 
+//Met a jour l'oxygene et la vitesse du joueur lorsqu'il utilise son jetPack
 void Joueur::JetPack(float directionX, float directionY)
 {
     double angle;
@@ -164,16 +191,19 @@ void Joueur::JetPack(float directionX, float directionY)
     }
 }
 
+//Renvoie si le jetPack du Joueur est actif
 bool Joueur::getJetpackActive() const
 {
     return jetPackActive;
 }
 
+//Met a jour l'etat du jetPack (actif ou non)
 void Joueur::setJetpackActive(bool etat)
 {
     jetPackActive = etat;
 }
 
+//Fonction de test regression de la classe joueur 
 void Joueur::testRegression()
 {
     cout << "creation du joueur" << endl;

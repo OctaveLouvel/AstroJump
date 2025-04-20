@@ -3,8 +3,7 @@
 #include <assert.h>
 using namespace std;
 
-Planete::Planete() {}
-
+//constructeur de la classe planète
 Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, int t, float vitX, float vitY, float accX, float accY)
 {
     type = static_cast<Type>(t);
@@ -19,8 +18,10 @@ Planete::Planete(float posX, float posY, float mas, float ray, float rayAtt, int
     rayonAttraction = rayAtt;
 }
 
+//Destructeur de la classe Planète
 Planete::~Planete() {}
 
+//Surcharge de l'opérateur == pour determiner si deux planètes sont égales
 bool Planete::operator==(const Planete &autre) const
 {
     return (position[0] == autre.position[0] &&
@@ -35,42 +36,50 @@ bool Planete::operator==(const Planete &autre) const
             type == autre.type);
 }
 
+//Retourne la position de la planète
 const float *Planete::getPosition() const
 {
     return position;
 }
 
+//Retourne la vitesse de la planète
 const float *Planete::getVitesse() const
 {
     return vitesse;
 }
 
+//Retourne l'acceleration de la planète
 const float *Planete::getAcceleration() const
 {
     return acceleration;
 }
 
+// Retourne la masse de la planète
 float Planete::getMasse() const
 {
     return masse;
 }
 
+//Retourne le rayon de la planète
 float Planete::getRayon() const
 {
     return rayon;
 }
 
+// Retourne le rayon d'attraction de la planète
 float Planete::getRayonAttraction() const
 {
     return rayonAttraction;
 }
 
+//Retourne le type de la planète
 Type Planete::getType() const
 {
     return type;
 }
 
-void Planete::updatePos(float deltatime)
+//Met a jour la position de la planète en fonction de sa vitesse et son acceleration
+void Planete::updatePos(const float &deltatime)
 {
 
     vitesse[0] = vitesse[0] + acceleration[0] * deltatime;
@@ -96,6 +105,7 @@ void Planete::updatePos(float deltatime)
     }
 }
 
+//Fonction de test regression de la classe Planete
 void Planete::testRegression()
 {
     cout << "création de la planète" << endl;

@@ -23,10 +23,11 @@ private:
      * @param largeur : la largeur de la fenêtre
      * @param j : le joueur
      * @param nbPlanete : le nombre de planètes
-     * @param numNiveau : le numéro du niveau
+     * @param numNiveau : le numéro du niveau en cours
      * @param maxNumNiveau : le nombre maximum de niveaux
      * @param tab_p : le tableau de planètes
-     * @param timer : le timer pour avoir 1/2/3 étoiles
+     * @param finNiveau : booléen qui indique si le joueur a fini le niveau
+     * @param perdu : booléen qui indique si le joueur a perdu dans le niveau
      */
     int hauteur;
     int largeur;
@@ -35,8 +36,6 @@ private:
     int numNiveau;
     int maxNumNiveau;
     vector<Planete> tab_p;
-    // vector<Planete*> pProche;
-    //clock_t timer; // Timer pour avoir 1/2/3 étoiles
     bool finNiveau;
     bool perdu;
 
@@ -57,7 +56,7 @@ public:
     void terminerNiveau();
 
     /**
-     * @brief Charge le niveau
+     * @brief Charge un niveau
      */
     void chargerNiveau();
 
@@ -71,54 +70,64 @@ public:
      */
     int getNombreNiveau() const;
 
+    /**
+     * @return booléen qui indique si le joueur a fini le niveau
+     */
     bool getFinNiveau() const;
 
+    /**
+     * @return booléen qui indique si le joueur a perdu dans le niveau
+     */
     bool getPerdu() const;
 
     /**
-     * @brief Set le numéro du niveau
+     * @brief Met a jour le numéro du niveau
      * @param num : le numéro du niveau
      */
     void setNumNiveau(int num);
 
+    /**
+     * @brief Met a jour la valeur de FinNiveau
+     * @param fin : valeur de FinNiveau (vrai ou faux)
+     */
     void setFinNiveau(bool fin);
 
+    /**
+     * @brief Met a jour la valeur de Perdu
+     * @param fin : valeur de Perdu (vrai ou faux)
+     */
     void setPerdu(bool fin);
 
     /**
      * @return retourne le carré de la distance entre le joueur et une planête
+     * @param p : planete avec laquel on fait les calculs
      */
     float cubicDistance(const Planete &p) const;
 
     // Par rapport au joueur
     /**
-     * @brief Applique la gravité au joueur
-     * @param p le tableau de planete dans le rayon de gravité
+     * @brief Fais les calculs de la gravité a appliquer au joueur
      */
     void gravite();
 
     /**
-     * @brief appelé chaque frame pour le déplacement du joueur
-     */
-    void updatePos(float deltatime);
-
-    /**
      * @brief Permet de repositionner le joueur sur la surface d'une planète
+     * @param p : Pointeur vers la planete avec laquelle on fait les calculs
      */
-    void calculateIntersection(const vector<Planete *> p);
+    void calculateIntersection(const Planete * p);
 
     /**
-     * @brief change la situation du joueur
+     * @brief Met a jour la situation du joueur
      */
     void updateSituation();
 
     /**
-     * @brief appelé chaque frame pour toute les opérations relatives
-     * à ce qui est fait à chaque moment
-     * @param demander donne à l'affiche le moment auquel il doit prendre en compte les action
-     * @param finDuJeu si vrai alors le jeu est fini
+     * @brief Appelé chaque frame pour mettre a jour les position et la situation du joueur et de la planète
+     * @param surPlanete : Booleen qui est à vrai si le joueur est sur une planète
+     * @param finDuJeu  : Booleen qui est a vrai si le jeu est fini
+     * @param deltatime : Le temps écoulé depuis la dernière mise à jour
      */
-    void update(bool &demander, bool &finDuJeu, float deltatim);
+    void update(bool &surPLanete, bool &finDuJeu, float deltatim);
 
     // asseceurs
     /**
@@ -127,24 +136,15 @@ public:
     int getNbPlanetes() const;
 
     /**
-     * @return entier, le nombre de planetes dynamique
-     * 
-     * SUPPRIMERRRRRRRR
-     */
-    int getNbPlanetesDynamique() const;
-
-    /**
-     * @return Un pointeur sur le joueur
+     * @return Une référence sur le joueur
      */
     Joueur &getJoueur();
 
     /**
-     * @param indice l'indice de la planete recupérée
-     * @return Le tableau de planete
+     * @param indice l'indice de la planete à recupérée
+     * @return Une référence sur la planète
      */
     const Planete &getPlanete(int indice) const;
-
-    // vector<Planete*> getPlaneteProche()const;
 
     /**
      * @return La hauteur de la fenêtre de jeu

@@ -5,6 +5,9 @@
 #include "planete.h"
 #include <math.h>
 
+/**
+ * @enum Enumeration pour la situation du joueur (SUR_PLANETE, DANS_ATTRACTION, DANS_ESPACE)
+ */
 enum OuEstJoueur
 {
     SUR_PLANETE,
@@ -22,13 +25,19 @@ class Joueur
 private:
     /**
      * @param position : position du joueur
-     * @param lastPosition : La postion juste précédente du joueur
+     * @param lastPosition : La postion précédente du joueur
      * @param vitesse : vitesse du joueur
      * @param acceleration : acceleration du joueur
      * @param orientation : orientation du joueur
      * @param masse : masse du joueur
      * @param rayon : rayon du joueur
+     * @param firstTimOnPlanet : booléen a vrai si c'est la première fois que le joueur se pose sur la planète
+     * @param oxygene : oxygene du joueur
+     * @param jetPack : booléen a vrai si le jetPack peut etre utilisé 
+     * @param situation : situation du joueur
+     * @param pProche : tableau des planetes proches du joueur
      */
+
     float position[2];
     float lastPosition[2];
     float vitesse[2];
@@ -39,10 +48,6 @@ private:
     bool firstTimeOnPlanet;
     Oxygene oxygene;
     bool jetPackActive;
-    /**
-     * @param situation : situation du joueur
-     * @param pProche : tableau de planete proche
-     */
     OuEstJoueur situation;
     vector<Planete *> pProche;
 
@@ -50,51 +55,57 @@ public:
     /**
      * @brief Constructeur de la classe Joueur
      *
-     * @param mas : masse du joueur (par défaut 1)
-     * @param ray : rayon du joueur (par défaut 1)
+     * @param mas : masse du joueur (par défaut 100)
+     * @param ray : rayon du joueur (par défaut 20)
      */
     Joueur(float mas = 100, float ray = 20);
+
     /**
      * @brief Destructeur de la classe Joueur
      */
     ~Joueur();
 
     /**
+     * @brief Met a jour la position du joueur
      * @param posX : nouvelle position en x
      * @param posY : nouvelle position en y
      */
     void setPosition(float posX, float posY);
 
     /**
+     * @brief Met a jour la vitesse du joueur
      * @param vitX : nouvelle vitesse en x
      * @param vitY : nouvelle vitesse en y
      */
     void setVitesse(float vitX, float vitY);
 
     /**
+     * @brief Met a jour l'acceleration du joueur
      * @param accX : nouvelle acceleration en x
      * @param accY : nouvelle acceleration en y
      */
     void setAcceleration(float accX, float accY);
 
     /**
+     * @brief Met a jour l'orientation du joueur
      * @param angle : nouvelle orientation du joueur
      */
     void setOrientation(float angle);
 
     /**
-     * @param sit : nouvelle situation du joueur
+     * @brief Met a jour la situation du joueur
+     * @param situation : nouvelle situation du joueur
      */
-    void setSituation(OuEstJoueur sit);
+    void setSituation(OuEstJoueur situation);
 
     /**
-     * @brief Utilisée dans les calculs pour l'intersection
+     * @brief Met a jour la derniere position du joueur
      */
     void setLastPosition(float posX, float posY);
 
     /**
      * @brief Rempli le tableau de planete proche
-     * @param p : tableau de planete proche
+     * @param p : Une référence sur une planète proche du joueur
      */
     void setPlaneteProche(Planete &p);
 
@@ -107,19 +118,6 @@ public:
      * @return Un tableau de deux réels qui représente la position du joueur
      */
     const float *getPosition() const;
-
-    /**
-     * @brief update la position du joueur
-     */
-    void updatePos(float deltatime);
-
-    /**
-     * @brief Donne une impulsion au joueur selon un angle et avec une certaine force
-     *
-     * @param orientation : entre 0 et 2pi en radian
-     * @param intensite : entre 0 et 10
-     */
-    void impulsion(float orientation, float intensite);
 
     /**
      * @return Un tableau de deux réels qui représente la vitesse du joueur
@@ -146,17 +144,24 @@ public:
      */
     OuEstJoueur getSituation() const;
 
+    /**
+     * @return Un booléen
+     */
     bool getFirstTimeOnPlanet() const;
 
+    /**
+     * @brief Met a jour FirstTimeOnPlanet
+     * @param value : nouvelle valeur booléenne de FirstTimeOnPlanet
+     */
     void setFirstTimeOnPlanet(bool value);
 
     /**
-     * @brief Permet de récuperer la postion précedente du joueur
+     * @return La postion précedente du joueur
      */
     const float *getLastPosition() const;
 
     /**
-     * @brief Permet de récuperer l'oxygene du joueur
+     * @return L'oxygene du joueur
      */
     Oxygene &getOxygene();
 
@@ -166,14 +171,35 @@ public:
      */
     vector<Planete *> getPlaneteProche() const;
 
+    /**
+     * @return Si le jetPack est actif
+     */
     bool getJetpackActive() const;
 
+    /**
+     * @brief Met a jour si le jetPack est actif
+     * @param etat : Etat du jetPack (actif ou non)
+     */
     void setJetpackActive(bool etat);
 
     /**
      * @brief Permet de diminuer l'oxygene lorsque l'utilisateur utilise son JetPack et de donner une impulsion
      */
     void JetPack(float directionX, float directionY);
+
+    /**
+     * @brief Met a jour la position du joueur
+     * @param deltatime : Temps depuis la dernière mise a jour
+     */
+    void updatePos(float deltatime);
+
+    /**
+     * @brief Donne une impulsion au joueur selon un angle et avec une certaine force
+     *
+     * @param orientation : entre 0 et 2pi en radian
+     * @param intensite : entre 0 et 10
+     */
+    void impulsion(float orientation, float intensite);
 
     /**
      * @brief Fonction de test de régression de la classe Joueur
