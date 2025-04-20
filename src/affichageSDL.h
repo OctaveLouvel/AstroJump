@@ -74,9 +74,7 @@ public:
      */
     ~AffichageSDL();
 
-    void drawCircle(float rayon, const float posX, const float posY, bool plein);
-
-    void loadAnimationFin(SDL_Renderer *renderer);
+    // void drawCircle(float rayon, const float posX, const float posY, bool plein);
 
     /**
      * @brief Charge les textures des sprites
@@ -127,7 +125,7 @@ public:
      * @param angleMouse Angle de la souris
      * @param anglePlanete Angle de la planète
      */
-    void drawDebugPanel(const bool demander, const float angle, const float angleMouse, const float anglePlanete);
+    void drawDebugPanel(const bool demander, const float angle, const float angleSouris, const float anglePlanete);
 
     void drawTuto(const string &texte);
 

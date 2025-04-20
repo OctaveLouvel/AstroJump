@@ -36,7 +36,7 @@ private:
     int maxNumNiveau;
     vector<Planete> tab_p;
     // vector<Planete*> pProche;
-    clock_t timer; // Timer pour avoir 1/2/3 étoiles
+    //clock_t timer; // Timer pour avoir 1/2/3 étoiles
     bool finNiveau;
     bool perdu;
 
@@ -128,6 +128,8 @@ public:
 
     /**
      * @return entier, le nombre de planetes dynamique
+     * 
+     * SUPPRIMERRRRRRRR
      */
     int getNbPlanetesDynamique() const;
 

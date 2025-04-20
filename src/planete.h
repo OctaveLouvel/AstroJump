@@ -16,7 +16,7 @@ enum Type
  */
 class Planete
 {
-protected:
+private:
     /**
      * @param position : position de la planete
      * @param vitesse : vitesse de la planete
@@ -106,6 +106,7 @@ public:
     /**
      * @brief Getter de la dynamique de la planete
      * @return Un booléen qui représente si la planète est dynamique ou non
+     SUPPRIMERRRRRRRRRRRRRRRRRRRRR
      */
     bool getDynamique() const;
 
