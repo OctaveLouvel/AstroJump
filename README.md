@@ -20,19 +20,19 @@ cmake ../CMakeLists.txt
 Pour faire tourner la version SDL **(Recommendé)**
 ```
 # Toujours dans le dossier build
-make debug_sdl # ou ninja debug_sdl
+make astrojump # ou ninja astrojump
 cd ../bin
-./debug_sdl
+./astrojump
 ```
 
 Pour faire tourner la version texte
 ```
 # Toujours dans le dossier build
-make debug_txt # ou ninja debug_txt
+make astrojump_txt # ou ninja astrojump_txt
 cd ../log
 ```
 
-Vous pouvez aussi utiliser python3 et matplotlib et numpy pour revoir votre partie en mode texte
+Vous pouvez ensuite utiliser python3, matplotlib et numpy pour revoir votre partie en mode texte
 ```
 # Créer votre machine virtuelle
 python3 -m venv .venv

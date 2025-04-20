@@ -180,6 +180,9 @@ void Jeu::update(bool &surPlanete, bool &finDuJeu, float deltatime)
     // Mise à jour de la position du joueur
     j.updatePos(deltatime);
 
+    // Mise à jour de la situation du joueur (SUR_PLANETE, DANS_ATTRACTION, DANS_ESPACE)
+    updateSituation();
+
     // Gestion des différentes situations du joueur
     if (j.getSituation() == SUR_PLANETE)
     {
