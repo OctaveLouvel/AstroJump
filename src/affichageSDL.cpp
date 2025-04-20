@@ -4,7 +4,7 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(1920, 1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL), bulleTuto(NULL)
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(1920, 1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL), texAccessoires(NULL), bulleTuto(NULL)
 {
 	if (SDL_Init(SDL_INIT_VIDEO) < 0)
 	{
@@ -35,6 +35,12 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(192
 
 	window = SDL_CreateWindow("AstroJump", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, hauteur, largeur, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP);
 	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+
+	// Rempli le tableau d'étoiles
+	for(int i=0; i<50; i++)	
+	{
+		tableauPosEtoiles.push_back(std::array<float, 3>{static_cast<float>(rand() % hauteur), static_cast<float>(rand() % largeur), static_cast<float>(rand() % 4)});
+	}
 }
 
 AffichageSDL::~AffichageSDL()
@@ -57,6 +63,8 @@ AffichageSDL::~AffichageSDL()
 		SDL_DestroyTexture(texJoueur);
 	if (texPlanetes)
 		SDL_DestroyTexture(texPlanetes);
+	if (texAccessoires)
+		SDL_DestroyTexture(texAccessoires);
 	if (musiqueFond)
 		Mix_FreeMusic(musiqueFond);
 	if (sonPerdu)
@@ -75,6 +83,7 @@ AffichageSDL::~AffichageSDL()
 	bulleTuto = NULL;
 	texPlanetes = NULL;
 	texJoueur = NULL;
+	texAccessoires = NULL;
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 	// Ferme sdl
@@ -97,7 +106,6 @@ SDL_Texture *AffichageSDL::LoadTexture(const char *file, SDL_Renderer *ren)
 
 void AffichageSDL::loadSprites()
 {
-
 	// chargement des planètes "normales"
 	texPlanetes = LoadTexture("../sprites/Planetes.png", renderer);
 	if (!texPlanetes)
@@ -118,8 +126,25 @@ void AffichageSDL::loadSprites()
 	recJoueurSol = {0, 0, 23, 40};
 	recJoueurImpu = {23, 0, 23, 37};
 	recJoueur = {23 * 2, 0, 23, 32};
-	flecheDirection = {23 * 3, 0, 12, 17};
-	flecheJetPack = {23 * 3, 18, 12, 17};
+
+	texAccessoires = LoadTexture("../sprites/Accessoires.png", renderer);
+	if(!texAccessoires)
+	{
+
+		cout << "Erreur lors du chargement de la texture des accessoires : " << IMG_GetError() << endl;
+	}
+
+	flecheDirection = {0, 0, 12, 16};
+	flecheJetPack = {0, 16, 12, 16};
+
+	visuelOxygene = {48, 0, 13, 14};
+	visuelJetPack = {64, 0, 11, 15};
+	visuelJetpackAlume = {64, 16, 11, 15};
+
+	etoile = {16, 0, 15, 15};
+	etoile2 = {16, 16, 15, 15};
+	etoile3 = {32, 0, 15, 15};
+	etoile4 = {32, 16, 15, 15};
 
 	bulleTuto = LoadTexture("../sprites/BulleTuto.png", renderer);
 	if (!bulleTuto)
@@ -239,7 +264,8 @@ void AffichageSDL::boucleNiveau()
 		{
 			// cout << "Deltatime Fps: " << deltatimeFps << endl;
 			fpscounter = SDL_GetPerformanceCounter();
-			draw(demander);
+			draw(demander, spacePressed);
+			
 		}
 		deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter) / (float)SDL_GetPerformanceFrequency();
 		deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter) / (float)SDL_GetPerformanceFrequency();
@@ -428,10 +454,11 @@ void AffichageSDL::getEvent(bool &demander, bool &cancel, bool &spacePressed)
 	}
 }
 
-void AffichageSDL::draw(const bool demander)
+void AffichageSDL::draw(const bool demander, bool jetpackActif)
 {
 	SDL_SetRenderDrawColor(renderer, 0, 10, 20, SDL_ALPHA_OPAQUE);
 	SDL_RenderClear(renderer);
+	drawEtoiles();
 	float zoom = 1.f;
 
 	// Position relative du joueur
@@ -512,20 +539,6 @@ void AffichageSDL::draw(const bool demander)
 	// 	drawCircle(rAP,posPX,posPY, false);
 	// 	drawCircle(jeu.getPlanete(i).getRayonAttraction(),jeu.getPlanete(i).getPosition()[0]+decalX,jeu.getPlanete(i).getPosition()[1]+decalY, false);
 
-	// Oxygene
-	float tBarreX = 500;
-	float tBarreY = 20;
-	float poseOxyX = (jeu.getLargeur() - 500) / 2;
-	float poseOxyY = jeu.getHauteur() - tBarreY * 2;
-	SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
-	SDL_FRect oxygen = {poseOxyX - 3, poseOxyY - 3, tBarreX + 6, tBarreY + 6};
-	SDL_RenderFillRectF(renderer, &oxygen);
-	SDL_SetRenderDrawColor(renderer, 23, 104, 200, SDL_ALPHA_OPAQUE);
-	float niOxy = jeu.getJoueur().getOxygene().getTempsRestant().count();
-	float lerp = niOxy * tBarreX / (jeu.getJoueur().getOxygene().getTempsTotal().count());
-	oxygen = {poseOxyX, poseOxyY, lerp, tBarreY};
-	SDL_RenderFillRectF(renderer, &oxygen);
-
 	SDL_Rect situationJoueur = recJoueurSol;
 	float rJ = jeu.getJoueur().getRayon() * zoom;
 	currentTex = texJoueur;
@@ -593,9 +606,7 @@ void AffichageSDL::draw(const bool demander)
 		float largeurF = longueurF * 17.f / 12.f;
 		SDL_FRect dstfleche = {posX - longueurF, posY - largeurF*4 * (1+tempsImpu/10), longueurF * 2, largeurF * 2};	// Rectangle de destination ajusté pour respecter le ratio 23:40
 		SDL_FPoint centerfleche = {longueurF, largeurF*4 * (1+tempsImpu/10)};		// Centre de rotation
-		SDL_RenderCopyExF(renderer, currentTex, fleche, &dstfleche, angleMouse * M_1_PI * 180 +90, &centerfleche, SDL_FLIP_NONE);
-		
-		
+		SDL_RenderCopyExF(renderer, texAccessoires, fleche, &dstfleche, angleMouse * M_1_PI * 180 +90, &centerfleche, SDL_FLIP_NONE);
 	}
 
 	//Pour le rendu du joueur
@@ -617,21 +628,21 @@ void AffichageSDL::draw(const bool demander)
 		}
 	}
 
-// Debug panel
-#ifdef DEBUG
-	SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
-	drawCircle(rJ, posX, posY, false);
+	// Debug panel
+	#ifdef DEBUG
+		SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
+		drawCircle(rJ, posX, posY, false);
 
-	// Direction fleche acceleration
-	SDL_SetRenderDrawColor(renderer, 255, 0, 255, SDL_ALPHA_OPAQUE);
-	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0] / 5.f, posY + jeu.getJoueur().getAcceleration()[1] / 5.f);
+		// Direction fleche acceleration
+		SDL_SetRenderDrawColor(renderer, 255, 0, 255, SDL_ALPHA_OPAQUE);
+		SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getAcceleration()[0] / 5.f, posY + jeu.getJoueur().getAcceleration()[1] / 5.f);
 
-	// Direction fleche vitesse
-	SDL_SetRenderDrawColor(renderer, 255, 255, 0, SDL_ALPHA_OPAQUE);
-	SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0] / 5.f, posY + jeu.getJoueur().getVitesse()[1] / 5.f);
+		// Direction fleche vitesse
+		SDL_SetRenderDrawColor(renderer, 255, 255, 0, SDL_ALPHA_OPAQUE);
+		SDL_RenderDrawLine(renderer, posX, posY, posX + jeu.getJoueur().getVitesse()[0] / 5.f, posY + jeu.getJoueur().getVitesse()[1] / 5.f);
 
-	drawDebugPanel(demander, angle, angleMouse, anglePlanete);
-#endif
+		drawDebugPanel(demander, angle, angleMouse, anglePlanete);
+	#endif
 
 	// tuto du niveau 1
 	if (jeu.getNumNiveau() == 0)
@@ -639,7 +650,73 @@ void AffichageSDL::draw(const bool demander)
 		NiveauTuto();
 	}
 
+	drawOxygen(jetpackActif);
+
 	SDL_RenderPresent(renderer);
+}
+
+void AffichageSDL::drawOxygen(bool jetpackActif) 
+{
+	// Oxygene
+	float tBarreX = 30.f;
+	float tBarreY = jeu.getHauteur()/2;
+	float poseOxyX = 20.f;
+	float poseOxyY = (jeu.getHauteur() - tBarreY) - 100.f;
+	float niOxy = jeu.getJoueur().getOxygene().getTempsRestant().count();
+	float lerp = niOxy * tBarreY / (jeu.getJoueur().getOxygene().getTempsTotal().count());
+
+	SDL_SetRenderDrawColor(renderer, 0, 40, 89, SDL_ALPHA_OPAQUE);
+	SDL_FRect Barreoxygen = {poseOxyX - 5.f, poseOxyY - (lerp - tBarreY) - 5.f, tBarreX + 10.f, lerp + 10.f};
+	SDL_RenderFillRectF(renderer, &Barreoxygen);
+
+	SDL_SetRenderDrawColor(renderer, 0, 120, 153, SDL_ALPHA_OPAQUE);
+	Barreoxygen = {poseOxyX, poseOxyY - (lerp - tBarreY), tBarreX, lerp};
+	SDL_RenderFillRectF(renderer, &Barreoxygen);
+	
+	// Logo oxygene et Jetpack
+	SDL_FRect LogoOxygene = {10.f, jeu.getHauteur()-75.f, 65.f, 70.f};
+	SDL_RenderCopyExF(renderer, texAccessoires, &visuelOxygene, &LogoOxygene, 0, nullptr, SDL_FLIP_NONE);
+
+	if(jeu.getJoueur().getJetpackActive()){
+		SDL_Rect * visuelJetPackActif = &visuelJetPack;
+		if(jetpackActif)
+		{
+			visuelJetPackActif = &visuelJetpackAlume;
+		}
+		SDL_FRect LogoJetpack = {85.f, jeu.getHauteur()-75.f, 11.f*5.f, 15.f*5.f};
+		SDL_RenderCopyExF(renderer, texAccessoires, visuelJetPackActif, &LogoJetpack, 0, nullptr, SDL_FLIP_NONE);
+	}
+
+}
+
+void AffichageSDL::drawEtoiles(){	
+	for(int i=0; i<static_cast<int>(tableauPosEtoiles.size()); i++){
+		SDL_FRect dstetoile = {0, 0, 20, 20};
+		SDL_Rect * etoile_choisie;
+		switch (static_cast<int>(tableauPosEtoiles[i][2]))
+		{
+		case 0:
+			etoile_choisie = &etoile;
+			break;
+		case 1:
+			etoile_choisie = &etoile2;
+			break;
+		case 2:
+			etoile_choisie = &etoile3;
+			break;
+		case 3:
+			etoile_choisie = &etoile4;
+			break;
+		default:
+			etoile_choisie = nullptr;
+			break;
+		}
+		dstetoile.x = tableauPosEtoiles[i][0];
+		dstetoile.y = tableauPosEtoiles[i][1];
+		dstetoile.w = 20;
+		dstetoile.h = 20;
+		SDL_RenderCopyExF(renderer, texAccessoires, etoile_choisie, &dstetoile, 0, nullptr, SDL_FLIP_NONE);
+	}
 }
 
 void AffichageSDL::drawDebugPanel(const bool demander, const float angle, const float angleMouse, const float anglePlanete)

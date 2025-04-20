@@ -5,6 +5,7 @@
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_mixer.h>
 #include <time.h>
+#include <array>
 #include "jeu.h"
 
 /**
@@ -37,6 +38,7 @@ private:
     SDL_Texture *tuto;
     chrono::time_point<chrono::steady_clock> debutImpu;
     float tempImpu;
+    vector<array<float, 3>> tableauPosEtoiles;
 
     SDL_Texture *texPlanetes;
     SDL_Rect recPlaneteNormale;
@@ -48,9 +50,17 @@ private:
     SDL_Rect recJoueur;
     SDL_Rect recJoueurImpu;
     SDL_Rect recJoueurSol;
+    SDL_Texture *texAccessoires;
+    SDL_Texture *bulleTuto;
     SDL_Rect flecheDirection;
     SDL_Rect flecheJetPack;
-    SDL_Texture *bulleTuto;
+    SDL_Rect visuelOxygene;
+    SDL_Rect visuelJetPack;
+    SDL_Rect visuelJetpackAlume;
+    SDL_Rect etoile;
+    SDL_Rect etoile2;
+    SDL_Rect etoile3;
+    SDL_Rect etoile4;
 
     Mix_Music *musiqueFond;
     Mix_Chunk *sonPerdu;
@@ -109,7 +119,11 @@ public:
      *
      * @param demander : booléen pour savoir si on doit dessiner ou non la flèche de pré-direction
      */
-    void draw(const bool demander);
+    void draw(const bool demander, bool jetpackActif);
+
+    void drawEtoiles();
+
+    void drawOxygen(bool jetpackActif);
 
     /**
      * @brief Récupère les actions clavier de l'utilisateur
