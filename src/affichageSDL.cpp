@@ -535,6 +535,7 @@ void AffichageSDL::draw(const bool demander)
 	float angle = 0;
 	if (demander || ((jeu.getJoueur().getSituation() == DANS_ESPACE) && jeu.getJoueur().getJetpackActive()))
 	{
+		SDL_Rect* fleche = &flecheJetPack;
 		float tempsImpu = 0;
 		int mousX, mousY, opacite;
 		SDL_GetMouseState(&mousX, &mousY);
@@ -552,7 +553,7 @@ void AffichageSDL::draw(const bool demander)
 		else
 		{
 			opacite = 3;
-			tempsImpu = 10;
+			tempsImpu = 0;
 		}
 
 		angleMouse = atan2(mousY - posY, mousX - posX);
@@ -560,6 +561,7 @@ void AffichageSDL::draw(const bool demander)
 		// Faire que l'angle de visée sois reduit à la tangente du cercle
 		if (demander)
 		{
+			fleche = &flecheDirection;
 			float posPX = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[0] + decalX;
 			float posPY = jeu.getJoueur().getPlaneteProche()[0]->getPosition()[1] + decalY;
 			anglePlanete = atan2(posY - posPY, posX - posPX);
@@ -580,16 +582,19 @@ void AffichageSDL::draw(const bool demander)
 			}
 		}
 
+		#ifdef DEBUG
 		SDL_SetRenderDrawColor(renderer, 0, (int)(255 / opacite), (int)(255 / opacite), SDL_ALPHA_OPAQUE);
 		float X = 10 * tempsImpu * cos(angleMouse) + posX;
 		float Y = 10 * tempsImpu * sin(angleMouse) + posY;
 		SDL_RenderDrawLine(renderer, posX, posY, X, Y);
-		// float longueurF = rJ*17/40;
-		// float largeurF = longueurF * 17.f / 12.f;
-		// SDL_Rect dstfleche = {int(posX - longueurF), int(posY - largeurF), int(longueurF * 2), int(largeurF * 2)};	// Rectangle de destination ajusté pour respecter le ratio 23:40
-		// SDL_Point centerfleche = {int(longueurF * 2), int(longueurF)};		// Centre de rotation
-		// SDL_RenderFillRect(renderer, &dstfleche);
-		// SDL_RenderCopyEx(renderer, currentTex, &flecheDirection, &dstfleche, angleMouse * M_1_PI * 180 +90, &centerfleche, SDL_FLIP_NONE);
+		//SDL_RenderFillRect(renderer, &dstfleche);
+		#endif
+		float longueurF = rJ*17/40;
+		float largeurF = longueurF * 17.f / 12.f;
+		SDL_FRect dstfleche = {posX - longueurF, posY - largeurF*4 * (1+tempsImpu/10), longueurF * 2, largeurF * 2};	// Rectangle de destination ajusté pour respecter le ratio 23:40
+		SDL_FPoint centerfleche = {longueurF, largeurF*4 * (1+tempsImpu/10)};		// Centre de rotation
+		SDL_RenderCopyExF(renderer, currentTex, fleche, &dstfleche, angleMouse * M_1_PI * 180 +90, &centerfleche, SDL_FLIP_NONE);
+		
 		
 	}
 
