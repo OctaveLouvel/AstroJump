@@ -254,13 +254,13 @@ void Jeu::update(bool &finDuJeu, float deltatime)
 }
 
 void Jeu::ImpuJetPack(int mousX, int mousY){
-    if (j.getJetpackActif()) // Corrected from jeu.getJoueur() to j
+    if (j.getJetpackActif()) 
 	{
-		if (j.getPosition()[0] > getLargeur() / 3) // Corrected from jeu.getJoueur() to j
+		if (j.getPosition()[0] > getLargeur() / 3) 
 		{
-			mousX = -int(getLargeur() / 3) + j.getPosition()[0] + mousX; // Corrected from jeu.getJoueur() to j
-		}
-		j.JetPack(mousX, mousY); // Corrected from jeu.getJoueur() to j
+			mousX = -int(getLargeur() / 3) + j.getPosition()[0] + mousX; 
+        }
+		j.JetPack(mousX, mousY);
 	}
 }
 
@@ -484,86 +484,44 @@ void Jeu:: testRegression()
 
     cout<<"ok"<<endl;
 
-    /*
-    cout<<"Test de la fonction updatePos"<<endl;
-    jeu.j.setPosition(1,2);
-    jeu.j.setVitesse(3,4);
-    jeu.j.setAcceleration(5,6);
-    jeu.updatePos(1/60);
-    assert(jeu.getJoueur().getPosition()[0]==9);
-    assert(jeu.getJoueur().getPosition()[1]==12);
-    assert(jeu.getJoueur().getVitesse()[0]==8);
-    assert(jeu.getJoueur().getVitesse()[1]==10);
+    //fonction update
+    cout << "fonction update: ";
+    // Initialisation
+    Jeu jeu2(100, 100);
+    jeu.maxNumNiveau = 5;
+    jeu.setNumNiveau(0);
+    jeu.nbPlanete = 1;
+    Planete p2(50, 50, 10, 5, 20);
+    jeu.tab_p.clear();
+    jeu.tab_p.push_back(p2);
+    jeu.getJoueur().setPosition(50, 50);
+    jeu.getJoueur().getOxygene().setTempsRestant(std::chrono::duration<double>(10));
+    bool finDuJeu = false;
+    float deltatime = 1.0f / 60.0f;
 
+    jeu.update(finDuJeu, deltatime);
 
-    cout<<"Test de la fonction impulsion"<<endl;
+    assert(jeu.getJoueur().getPosition()[0] == 50); 
+    assert(jeu.getJoueur().getSituation() == SUR_PLANETE); 
+    assert(!jeu.getPerdu()); 
+    assert(!finDuJeu); 
+    cout << "ok" << endl;
+
+    
+    //fonction impulsion
+    cout<<"fonction impulsion: ";
     jeu.j.setVitesse(1, 2);
-    jeu.impulsion(1, 1);
+    jeu.getJoueur().impulsion(1, 1);
     float expectedVitesseX = 1 + cos(1 * (M_PI / 180));
     float expectedVitesseY = 2 + sin(1 * (M_PI / 180));
-    float tolerance = 1e-5; // Tolérance pour la comparaison des valeurs flottantes
-    assert((jeu.getJoueur().getVitesse()[0] - expectedVitesseX) < tolerance);
-    assert((jeu.getJoueur().getVitesse()[1] - expectedVitesseY) < tolerance);
+    assert((jeu.getJoueur().getVitesse()[0] - expectedVitesseX) < 1e-5); //tolérance de 1e-5 pour une comparaison de flottants
+    assert((jeu.getJoueur().getVitesse()[1] - expectedVitesseY) < 1e-5); //tolérance de 1e-5 pour une comparaison de flottants
+    cout<<"ok"<<endl;
 
-    cout<<"Test de la fonction cubicDistance"<<endl;
+    
+    cout<<"fonction cubicDistance: ";
     Planete p3(1,2,0,0,0);
     jeu.j.setPosition(5,6);
     assert(jeu.cubicDistance(p3)==32);
-
-    cout << "Test de la fonction gravite" << endl;
-    Planete p4(10, 10, 100, 5, 20);
-    vector<Planete*> planetes = {&p4};
-    jeu.j.setPosition(15, 15);
-    jeu.gravite(planetes);
-    float expectedAccX = (jeu.getJoueur().getPosition()[0] - p4.getPosition()[0]) / sqrt(jeu.cubicDistance(p4)) * (-6.67 * pow(10, -1) * (p4.getMasse() * jeu.getJoueur().getMasse()) / jeu.cubicDistance(p4));
-    float expectedAccY = (jeu.getJoueur().getPosition()[1] - p4.getPosition()[1]) / sqrt(jeu.cubicDistance(p4)) * (-6.67 * pow(10, -1) * (p4.getMasse() * jeu.getJoueur().getMasse()) / jeu.cubicDistance(p4));
-    assert((jeu.getJoueur().getAcceleration()[0] - expectedAccX) < tolerance);
-    assert((jeu.getJoueur().getAcceleration()[1] - expectedAccY) < tolerance);
-
-    cout << "Test de la fonction updateSituation - SUR_PLANETE" << endl;
-    jeu.j.setPosition(50, 50);
-    jeu.tab_p.clear();
-    Planete p5(50, 50, 10, 5, 20);
-    jeu.tab_p.push_back(p5);
-    vector<Planete*> situation = jeu.updateSituation();
-    assert(jeu.getJoueur().getSituation() == SUR_PLANETE);
-    assert(situation.size() == 1);
-    assert(situation[0] == &jeu.getPlanete(0));
-
-    cout << "Test de la fonction updateSituation - DANS_ATTRACTION" << endl;
-    jeu.j.setPosition(60, 60);
-    jeu.tab_p.clear();
-    Planete p6(50, 50, 0, 5, 20);
-    jeu.tab_p.push_back(p6);
-    situation = jeu.updateSituation();
-    assert(jeu.getJoueur().getSituation() == DANS_ATTRACTION);
-    assert(situation[0] == &jeu.getPlanete(0));
-
-    // Test de la situation DANS_ESPACE
-    cout << "Test de la fonction updateSituation - DANS_ESPACE" << endl;
-    jeu.j.setPosition(100, 100);
-    jeu.tab_p.clear();
-    Planete p7(50, 50, 0, 0, 0);
-    jeu.tab_p.push_back(p7);
-    jeu.nbPlanete = 1;
-    situation = jeu.updateSituation();
-    assert(jeu.getJoueur().getSituation() == DANS_ESPACE);
-
-    // cout << "Test de la fonction calculateIntersection" << endl;
-    // jeu.j.setPosition(55, 55);
-    // jeu.j.setLastPosition(60, 60);
-    // jeu.tab_p.clear();
-    // Planete p8(50, 50, 0, 0, 0);
-    // jeu.tab_p.push_back(p8);
-    // jeu.nbPlanete = 1;
-    // vector<Planete*> planetes8 = {&p8};
-    // jeu.calculateIntersection(planetes8);
-
-    // cout << "Test de la fonction update" << endl;
-    // bool demander = false;
-    // bool finDuJeu = false;
-
-    cout << "Tous les tests ont réussi." << endl;
-    
-*/
+    cout<<"ok"<<endl;    
 } 

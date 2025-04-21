@@ -198,6 +198,4 @@ void Planete::testRegression()
     p2.~Planete();
     p3.~Planete();
     p4.~Planete();
-
-
 }
