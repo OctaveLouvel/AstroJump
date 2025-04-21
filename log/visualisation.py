@@ -126,7 +126,8 @@ def animate(frame):
         acc_mag = np.sqrt(posAcc[i][0]**2 + posAcc[i][1]**2)
         info_text.set_text(f"Frame: {i}/{len(posJoueur)}\nPos: ({posJoueur[i][0]:.1f}, {posJoueur[i][1]:.1f})\nVitesse: {speed:.2f}\nAccélération: {acc_mag:.2f}")
         
-        i += 1
+        # Avancer de plusieurs frames selon le facteur de vitesse
+        i += speed_factor[0]
         
     else:
         # Réinitialiser pour la boucle
@@ -147,19 +148,22 @@ fig.canvas.mpl_connect('motion_notify_event', on_mouse_move)
 fig.canvas.mpl_connect('button_press_event', force_redraw)
 
 # Ajouter une barre d'outils pour mettre en pause/jouer
-from matplotlib.widgets import Button
+from matplotlib.widgets import Button, Slider
 
 # Créer des axes pour les boutons
 pause_ax = plt.axes([0.7, 0.01, 0.1, 0.05])
 reset_ax = plt.axes([0.81, 0.01, 0.1, 0.05])
+speed_ax = plt.axes([0.45, 0.01, 0.2, 0.03])  # Nouvel axe pour le contrôle de vitesse
 
-# Créer des boutons
+# Créer des boutons et slider
 pause_button = Button(pause_ax, 'Pause/Play')
 reset_button = Button(reset_ax, 'Réinitialiser')
+speed_slider = Slider(speed_ax, 'Vitesse', 1, 20, valinit=1, valstep=1)
 
 # Animation mise en pause/jouer state
 animation_paused = [False]
 anim = None
+speed_factor = [1]  # Facteur de vitesse (nombre de frames à sauter)
 
 def toggle_pause(event):
     animation_paused[0] = not animation_paused[0]
@@ -180,14 +184,19 @@ def reset_animation(event):
     acc_vector.set_offsets((posJoueur[0][0], posJoueur[0][1]))
     acc_vector.set_UVC(posAcc[0][0], posAcc[0][1])
     info_text.set_text("")
+    speed_slider.set_val(1)  # Réinitialiser la vitesse
     fig.canvas.draw_idle()
+
+def update_speed(val):
+    speed_factor[0] = int(val)
 
 pause_button.on_clicked(toggle_pause)
 reset_button.on_clicked(reset_animation)
+speed_slider.on_changed(update_speed)
 
 # Seulement créer l'animation s'il y a suffisamment de données pour animer
 if len(posJoueur) > 1:
-    anim = FuncAnimation(fig, animate, interval=50, blit=False,  # Changed to blit=False
+    anim = FuncAnimation(fig, animate, interval=40, blit=False,  # Interval ajusté à 40ms
                         frames=len(posJoueur), repeat=True)
 else:
     print("Animation désactivée: seulement une position disponible.")
