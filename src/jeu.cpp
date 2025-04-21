@@ -253,17 +253,6 @@ void Jeu::update(bool &finDuJeu, float deltatime)
     j.setLastPosition(j.getPosition()[0], j.getPosition()[1]);
 }
 
-void Jeu::ImpuJetPack(int mousX, int mousY){
-    if (j.getJetpackActif()) // Corrected from jeu.getJoueur() to j
-	{
-		if (j.getPosition()[0] > getLargeur() / 3) // Corrected from jeu.getJoueur() to j
-		{
-			mousX = -int(getLargeur() / 3) + j.getPosition()[0] + mousX; // Corrected from jeu.getJoueur() to j
-		}
-		j.JetPack(mousX, mousY); // Corrected from jeu.getJoueur() to j
-	}
-}
-
 //Calcul la distance au carre entre le joueur et une planète
 float Jeu::cubicDistance(const Planete &p) const
 {

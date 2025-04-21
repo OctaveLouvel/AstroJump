@@ -121,8 +121,6 @@ public:
      */
     void updateSituation();
 
-    void ImpuJetPack(int mousX, int mousY);
-
     /**
      * @brief Appelé chaque frame pour mettre a jour les position et la situation du joueur et de la planète
      * @param surPlanete : Booleen qui est à vrai si le joueur est sur une planète

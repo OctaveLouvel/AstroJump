@@ -247,7 +247,11 @@ void AffichageSDL::boucleNiveau()
 			tickcounter = SDL_GetPerformanceCounter();
 			int mousX, mousY;
 			SDL_GetMouseState(&mousX, &mousY);
-			jeu.ImpuJetPack(mousX, mousY);
+			
+			if (jeu.getJoueur().getPosition()[0] > jeu.getLargeur() / 3) 
+				mousX = -int(jeu.getLargeur() / 3) + jeu.getJoueur().getPosition()[0] + mousX;
+			jeu.getJoueur().JetPack(mousX, mousY); 
+			
 			jeu.update(cancel, deltatimeTick);
 		}
 		if (deltatimeFps >= 1 / fps)
