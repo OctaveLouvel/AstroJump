@@ -143,7 +143,7 @@ void Planete::testRegression()
     assert(!(p1 == p2));
     cout << "ok" << endl;
 
-    cout << "test des getters";
+    cout << "getters: ";
     assert(p2.getPosition()[0] == 1);
     assert(p2.getPosition()[1] == 2);
     assert(p2.getMasse() == 3);
@@ -163,7 +163,7 @@ void Planete::testRegression()
     assert(p1.vitesse[0] == 0);
     assert(p1.vitesse[1] == 0);
 
-    Planete p4(1,1,1,1,1,1,1,1,1);
+    Planete p4(1,1,1,1,1,1,1,1,1,1);
     p4.updatePos(1);
     assert(p4.vitesse[0] == 2);
     assert(p4.vitesse[1] == 2);
@@ -178,18 +178,18 @@ void Planete::testRegression()
     assert(p4.vitesse[1] == -2);
 
     p4.position[1] = 0;
-    p4.vitesse[1] = 1;
-    p4.acceleration[1] = 1;
+    p4.vitesse[1] = -1;
+    p4.acceleration[1] = -1;
     p4.updatePos(1);
     assert(p4.position[1] == 0);
-    assert(p4.vitesse[1] == -2);
+    assert(p4.vitesse[1] == 2);
 
     p4.position[0] = 0;
-    p4.vitesse[0] = 1;
-    p4.acceleration[0] = 1;
+    p4.vitesse[0] = -1;
+    p4.acceleration[0] = -1;
     p4.updatePos(1);
-    assert(p4.position[0] == 0);
-    assert(p4.vitesse[0] == -2);
+    assert(p4.position[0] == 9);
+    assert(p4.vitesse[0] == 2);
 
     cout<<"ok"<<endl;
 

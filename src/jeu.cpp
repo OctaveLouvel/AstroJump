@@ -411,7 +411,7 @@ void Jeu::calculateIntersection(const Planete* p)
 
 void Jeu:: testRegression()
 {
-    cout<<"test de regression de la classe Jeu";
+    cout<<endl<<"test de regression de la classe Jeu"<<endl;
 }
 /*
 {
