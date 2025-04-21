@@ -175,24 +175,35 @@ void Joueur::JetPack(float directionX, float directionY)
     angle = atan2(position[1] - directionY, position[0] - directionX);
     if (jetPackActive)
     {
-        impulsion(angle, 0.1f);
+        impulsion(angle, 0.01f);
         std::chrono::duration<double> temps = std::chrono::duration<double>(oxygene.getTempsRestant().count() - 0.1f);
         oxygene.setTempsRestant(temps);
     }
 }
 
-//Renvoie si le jetPack du Joueur est actif
+//Renvoie si le jetPack du Joueur est activé
 bool Joueur::getJetpackActive() const
 {
     return jetPackActive;
 }
 
-//Met a jour l'etat du jetPack (actif ou non)
+//Met a jour l'etat du jetPack (activé ou désactivé)
 void Joueur::setJetpackActive(bool etat)
 {
     jetPackActive = etat;
 }
 
+//Renvoie si le jetPack du Joueur est actif
+bool Joueur::getJetpackActif() const
+{
+    return jetPackActif;
+}
+
+///Met a jour l'etat du jetPack (actif ou non)
+void Joueur::setJetpackActif(bool etat)
+{
+    jetPackActif = etat;
+}
 
 //Fonction de test regression de la classe joueur 
 void Joueur::testRegression()

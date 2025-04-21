@@ -48,6 +48,7 @@ private:
     bool firstTimeOnPlanet;
     Oxygene oxygene;
     bool jetPackActive;
+    bool jetPackActif;
     OuEstJoueur situation;
     vector<Planete *> pProche;
 
@@ -172,15 +173,26 @@ public:
     vector<Planete *> getPlaneteProche() const;
 
     /**
-     * @return Si le jetPack est actif
+     * @return Si le jetPack est activé
      */
     bool getJetpackActive() const;
+
+    /**
+     * @brief Met a jour si le jetPack est activé
+     * @param etat : Etat du jetPack (activé ou désactivé)
+     */
+    void setJetpackActive(bool etat);
+
+    /**
+     * @return Si le jetPack est actif
+     */
+    bool getJetpackActif() const;
 
     /**
      * @brief Met a jour si le jetPack est actif
      * @param etat : Etat du jetPack (actif ou non)
      */
-    void setJetpackActive(bool etat);
+    void setJetpackActif(bool etat);
 
     /**
      * @brief Permet de diminuer l'oxygene lorsque l'utilisateur utilise son JetPack et de donner une impulsion

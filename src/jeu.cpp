@@ -160,20 +160,17 @@ void Jeu::chargerNiveau()
     j.setAcceleration(0, 0);
     j.setSituation(DANS_ESPACE);
     j.setFirstTimeOnPlanet(true);
+    j.setJetpackActif(false);
+    j.setJetpackActive(false);
 
     //Si l'utilisation du jetPack est autorisé pendant se niveau, on met JetPackActive a vrai, sinon a faux
     if (jdata.contains("jetpack"))
-    {
         j.setJetpackActive(true);
-    }
-    else
-    {
-        j.setJetpackActive(false);
-    }
+    
 }
 
 //Appelé a chaque frame, met a jour toutes les données du joueur et de la planète
-void Jeu::update(bool &surPlanete, bool &finDuJeu, float deltatime)
+void Jeu::update(bool &finDuJeu, float deltatime)
 {
     // Remet a false perdu et finNiveau pour que les sons s'arretent s'il ont été activés
     setPerdu(false);
@@ -196,10 +193,11 @@ void Jeu::update(bool &surPlanete, bool &finDuJeu, float deltatime)
     // Mise à jour de la position du joueur
     j.updatePos(deltatime);
 
+    
+
     // Gestion des différentes situations du joueur
     if (j.getSituation() == SUR_PLANETE)
     {
-        surPlanete = true;
         // Calcul de l'intersection avec la planète
         if (j.getFirstTimeOnPlanet())
         {
@@ -236,13 +234,11 @@ void Jeu::update(bool &surPlanete, bool &finDuJeu, float deltatime)
         updateSituation();  //On remet a jour sa situation 
         j.setFirstTimeOnPlanet(true);
         gravite();  //On applique la gravite au joueur
-        surPlanete = false;
     }
     else if (j.getSituation() == DANS_ESPACE)
     {
         updateSituation(); //On remet a jour sa situation 
         j.setFirstTimeOnPlanet(true);
-        surPlanete = false;
     }
 
     // Vérification si le joueur est hors des limites de l'écran
@@ -251,11 +247,21 @@ void Jeu::update(bool &surPlanete, bool &finDuJeu, float deltatime)
     {
         chargerNiveau(); // Recharge le niveau si le joueur sort des limites
         setPerdu(true);
-        surPlanete = false;
     }
 
     // Met à jour la dernière position du joueur
     j.setLastPosition(j.getPosition()[0], j.getPosition()[1]);
+}
+
+void Jeu::ImpuJetPack(int mousX, int mousY){
+    if (j.getJetpackActif()) // Corrected from jeu.getJoueur() to j
+	{
+		if (j.getPosition()[0] > getLargeur() / 3) // Corrected from jeu.getJoueur() to j
+		{
+			mousX = -int(getLargeur() / 3) + j.getPosition()[0] + mousX; // Corrected from jeu.getJoueur() to j
+		}
+		j.JetPack(mousX, mousY); // Corrected from jeu.getJoueur() to j
+	}
 }
 
 //Calcul la distance au carre entre le joueur et une planète
