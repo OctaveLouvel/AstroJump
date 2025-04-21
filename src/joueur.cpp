@@ -171,7 +171,7 @@ void Joueur::impulsion(float orientation, float intensite)
 //Met a jour l'oxygene et la vitesse du joueur lorsqu'il utilise son jetPack
 void Joueur::JetPack(float directionX, float directionY)
 {
-    if (jetPackActive && jetPackActif)
+    if (jetPackActive && jetPackActif && situation == DANS_ESPACE)
     {
         double angle;
         angle = atan2(position[1] - directionY, position[0] - directionX);
@@ -203,7 +203,10 @@ bool Joueur::getJetpackActif() const
 ///Met a jour l'etat du jetPack (actif ou non)
 void Joueur::setJetpackActif(bool etat)
 {
-    jetPackActif = etat;
+    if(jetPackActive && situation == DANS_ESPACE && etat)
+        jetPackActif = true;
+    else
+        jetPackActif = false;
 }
 
 //Fonction de test regression de la classe joueur 

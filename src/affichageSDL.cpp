@@ -359,6 +359,10 @@ void AffichageSDL::getEvent(bool &cancel)
 					{
 						Mix_PlayChannel(2, sonJetpack, -1);
 					}
+				}else{
+					jeu.getJoueur().setJetpackActif(false);
+					if(Mix_Playing(2))
+						Mix_HaltChannel(2);
 				}
 				break;
 			case SDL_SCANCODE_RIGHT:
