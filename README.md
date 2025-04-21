@@ -41,7 +41,7 @@ cd projet-s
 ```
 mkdir build
 cd build
-cmake ../CMakeLists.txt
+cmake .. # -DCMAKE_BUILD_TYPE:STRING=Debug (pour les informations de debug)
 ```
 
 ### Version graphique (SDL) - Recommandée
