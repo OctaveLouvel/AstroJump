@@ -7,7 +7,7 @@ AstroJump est un jeu de plateforme où vous contrôlez un astronaute naviguant �
 - Léa Bourgeois @p2301760
 - Octave Louvel @p2303652
 
-## Organisation de l'archive 
+## Structure du projet
 - `bin/` : Contient les exécutables générés 
 - `build/` : Contient les fichiers de construction générés par CMake
 - `data/` : Contient les fichiers de données, comme la police d'écriture utilisée 
@@ -137,14 +137,6 @@ Vous pouvez également générer la documentation localement :
 doxygen doc/doxyfile
 firefox doc/html/index.html
 ```
-
-## Structure du projet
-- `src/` - Fichiers source
-- `include/` - Fichiers d'en-tête
-- `assets/` - Ressources du jeu (sprites, sons, polices)
-- `bin/` - Exécutables compilés
-- `log/` - Sorties du mode texte et outils de visualisation
-- `doc/` - Fichiers de documentation
 
 ## Dépannage
 - **Bibliothèques SDL introuvables** : Assurez-vous que les bibliothèques SDL2 sont correctement installées et que CMake peut les trouver en utilisant CMAKE_PREFIX_PATH
