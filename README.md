@@ -5,16 +5,16 @@
 - Octave Louvel @p2303652
 
 ## Organisation de l'archive 
-`bin/` : Contient les exécutables générés
-`build/` : Contient les fichiers de construction générés par CMake
-`data/` : Contient les fichiers de données, comme la police d'écriture utilisée 
-`doc/` : Contient la documentation générée par Doxygen
-`src/` : Contient les fichiers source du projet
-`obj/` : Contient les fichiers objets générés
-`audio/` : Contient les fichiers audio utilisés 
-`sprites/` : Contient les visuels du jeu
-`levels/` : Contient les fichiers de niveaux du jeu  
-`log/` : Contient les scripts d'analyse  pour debugger  
+- `bin/` : Contient les exécutables générés 
+- `build/` : Contient les fichiers de construction générés par CMake
+- `data/` : Contient les fichiers de données, comme la police d'écriture utilisée 
+- `doc/` : Contient la documentation générée par Doxygen
+- `src/` : Contient les fichiers source du projet
+- `obj/` : Contient les fichiers objets générés
+- `audio/` : Contient les fichiers audio utilisés 
+- `sprites/` : Contient les visuels du jeu
+- `levels/` : Contient les fichiers de niveaux du jeu  
+- `log/` : Contient les scripts d'analyse  pour debugger  
 
 
 ## Compiler
