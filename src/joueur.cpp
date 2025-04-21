@@ -38,11 +38,6 @@ void Joueur::setPosition(float posX, float posY)
     position[1] = posY;
 }
 
-bool Joueur::getFirstTimeOnPlanet() const
-{
-    return firstTimeOnPlanet;
-}
-
 void Joueur::setFirstTimeOnPlanet(bool value)
 {
     firstTimeOnPlanet = value;
@@ -86,6 +81,11 @@ void Joueur::setLastPosition(float posX, float posY)
 void Joueur::setPlaneteProche(Planete &p)
 {
     pProche.push_back(&p);
+}
+
+bool Joueur::getFirstTimeOnPlanet() const
+{
+    return firstTimeOnPlanet;
 }
 
 //Renvoie la position du joueur
@@ -212,7 +212,7 @@ void Joueur::testRegression()
     cout<<"test regression de la classe Joueur: "<<endl;
 
 
-    cout << "constructeurs" << endl;
+    cout << "constructeurs: ";
     Joueur j1;
     Joueur j2(2, 5);
 
@@ -243,8 +243,9 @@ void Joueur::testRegression()
     assert(j2.firstTimeOnPlanet == true);
     assert(j2.masse == 2);
     assert(j2.rayon == 5);
+    cout << "ok" << endl;
 
-    cout << "Test des setters" << endl;
+    cout << "setters: ";
     j1.setPosition(1, 2);
     assert(j1.position[0] == 1);
     assert(j1.position[1] == 2);
@@ -260,18 +261,87 @@ void Joueur::testRegression()
     j1.setOrientation(7);
     assert(j1.orientation == 7);
 
-    cout << "Test des getters" << endl;
+    j1.setFirstTimeOnPlanet(false);
+    assert(j1.firstTimeOnPlanet == false);
+
+    j1.setLastPosition(8, 9);
+    assert(j1.lastPosition[0] == 8);
+    assert(j1.lastPosition[1] == 9);
+
+    j1.setSituation(DANS_ATTRACTION);
+    assert(j1.situation == DANS_ATTRACTION);
+
+    j1.clearPlaneteProche();
+    Planete p(1, 2, 3, 4, 5);
+    j1.setPlaneteProche(p);
+    assert(j1.pProche.size() == 1);
+    assert(j1.pProche[0] == &p);
+
+    j1.setJetpackActive(true);
+    assert(j1.jetPackActive == true);
+    cout<< "ok" << endl;
+
+    cout << "getters: ";
+
     assert(j1.getPosition()[0] == 1);
     assert(j1.getPosition()[1] == 2);
-
     assert(j1.getVitesse()[0] == 3);
     assert(j1.getVitesse()[1] == 4);
-
     assert(j1.getAcceleration()[0] == 5);
     assert(j1.getAcceleration()[1] == 6);
+    assert(j1.getMasse() == 100);
+    assert(j1.getRayon() == 20);
+    assert(j1.getSituation() == DANS_ATTRACTION);
+    assert(j1.getLastPosition()[0] == 8);
+    assert(j1.getLastPosition()[1] == 9);
+    assert(j1.getPlaneteProche()[0] == &p);
+    assert(j1.getFirstTimeOnPlanet() == false);
+    assert(j1.getJetpackActive() == true);
+    assert(&j1.getOxygene() == &j1.oxygene);
+    cout << "ok" << endl;
+    
+    cout<< "clearPlaneteProche: ";
+    j1.clearPlaneteProche();
+    assert(j1.pProche.empty());
+    cout << "ok" << endl;
 
-    assert(j1.getMasse() == 1);
-    assert(j1.getRayon() == 1);
+    cout << "updatePos: ";
+    j1.position[0] = 1;
+    j1.position[1] = 1;
+    j1.vitesse[0] = 1;
+    j1.vitesse[1] = 1;
+    j1.acceleration[0] = 1;
+    j1.acceleration[1] = 1;
+    j1.updatePos(1);
+    assert(j1.getPosition()[0] == 3);
+    assert(j1.getPosition()[1] == 3);
+    assert(j1.getVitesse()[0] == 2);
+    assert(j1.getVitesse()[1] == 2);
+    cout<<"ok"<<endl;
 
-    cout << "Tests ok" << endl;
+    cout<< "impulsion: ";
+    j1.vitesse[0] = 1;
+    j1.vitesse[1] = 1;
+    j1.impulsion(0, 2);
+    assert(j1.vitesse[0] == 1-10e2);
+    assert(j1.vitesse[1] == 1);
+    assert(j1.situation == DANS_ATTRACTION);
+    cout<<"ok"<<endl;
+
+    cout << "JetPack: ";
+    j1.position[0] = 1;
+    j1.position[1] = 1;
+    j1.oxygene.setTempsRestant(std::chrono::duration<double>(10));
+
+    j1.jetPackActive = false;
+    j1.JetPack(2, 2);
+    assert(j1.position[0] == 1);
+    assert(j1.position[1] == 1);
+    assert(j1.oxygene.getTempsRestant().count() == 10);
+
+    j1.jetPackActive = true;
+    j1.JetPack(2, 2);
+    assert(std::abs(j1.oxygene.getTempsRestant().count() - 9.9) < 1e-8);
+    cout<<"ok"<<endl;
+
 }
