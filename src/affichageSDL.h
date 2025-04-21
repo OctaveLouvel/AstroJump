@@ -110,41 +110,38 @@ public:
      */
     void boucleNiveau();
 
-    void jetPack(bool &spacePressed);
-
     /**
      * @brief Dessine le jeu
-     *
-     * @param demander : booléen pour savoir si on doit dessiner ou non la flèche de pré-direction
      */
-    void draw(const bool demander, bool jetpackActif);
+    void draw();
 
     void drawEtoiles();
 
-    void drawOxygen(bool jetpackActif);
+    void drawHud();
 
     /**
      * @brief Récupère les actions clavier de l'utilisateur
      *
-     * @param demander Booléen qui permet de savoir si le joueur est sur une planète
      * @param cancel Booléen qui permet de savoir si le joueur veut quitter le jeu
      */
-    void getEvent(bool &demander, bool &cancel, bool &space);
+    void getEvent(bool &cancel);
 
     /**
      * @brief Dessine le panneau de débogage
      *
-     * @param demander Booléen qui permet de savoir si le joueur est sur une planète
      * @param angle Angle de la flèche de pré-direction
      * @param angleMouse Angle de la souris
      * @param anglePlanete Angle de la planète
      */
-    void drawDebugPanel(const bool demander, const float angle, const float angleSouris, const float anglePlanete);
+    void drawDebugPanel(const float angle, const float angleSouris, const float anglePlanete);
 
     void drawTuto(const string &texte);
 
     void NiveauTuto();
-    // void drawCircle(float rayon, const float posX, const float posY, bool plein);
+    
+    #ifdef DEBUG
+    void drawCircle(float rayon, const float posX, const float posY, bool plein);
+    #endif
 };
 
 #endif
