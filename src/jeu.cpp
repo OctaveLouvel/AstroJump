@@ -19,7 +19,7 @@ Jeu::Jeu(int l, int h) : j(100, 20)
     finNiveau = false;
     perdu = false;
 
-    string path = "../levels/levels.json";
+    string path = "../data/levels/levels.json";
     ifstream file(path);
     if (!file.is_open())
     {
@@ -117,7 +117,7 @@ int Jeu::getHauteur() const
 void Jeu::chargerNiveau()
 {
     //récupère les données stockés dans le fichier levels.json
-    string path = "../levels/levels.json";
+    string path = "../data/levels/levels.json";
     ifstream file(path);
     if (!file.is_open())
     {

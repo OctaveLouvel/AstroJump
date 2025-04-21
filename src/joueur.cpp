@@ -344,8 +344,9 @@ void Joueur::testRegression()
     assert(j1.oxygene.getTempsRestant().count() == 10);
 
     j1.jetPackActive = true;
+    j1.jetPackActif = true;
     j1.JetPack(2, 2);
-    assert(std::abs(j1.oxygene.getTempsRestant().count() - 9.9) < 1e-8);
+    assert(abs(j1.oxygene.getTempsRestant().count() - 9.9) < 1.e-8);
     cout<<"ok"<<endl;
 
 }

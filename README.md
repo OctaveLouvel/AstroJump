@@ -1,7 +1,7 @@
 # Project S - AstroJump
 
 ## À propos
-AstroJump est un jeu de plateforme où vous contrôlez un astronaute naviguant à travers divers environnements spatiaux. Le jeu comprend des mécanismes de gravité, des obstacles et des objets à collecter.
+AstroJump est un jeu de plateforme captivant où vous incarnez un astronaute explorant différents environnements spatiaux. Le gameplay repose sur des mécanismes de gravité, des obstacles à éviter et des objets à collecter. Les visuels et la musique, entièrement originaux, accompagnent le joueur tout au long de l'aventure.
 
 ## Contributeurs et licence
 - Léa Bourgeois @p2301760
@@ -9,14 +9,10 @@ AstroJump est un jeu de plateforme où vous contrôlez un astronaute naviguant �
 
 ## Structure du projet
 - `bin/` : Contient les exécutables générés 
-- `build/` : Contient les fichiers de construction générés par CMake
-- `data/` : Contient les fichiers de données, comme la police d'écriture utilisée 
+- `build/` : Contient les fichiers de construction générés par CMake ainsi que les fichiers obj
+- `data/` : Contient les fichiers de données, comme la police d'écriture utilisée, les visuels du jeu, fichiers de niveaux du jeu   et les fichiers audio
 - `doc/` : Contient la documentation générée par Doxygen
 - `src/` : Contient les fichiers source du projet
-- `obj/` : Contient les fichiers objets générés
-- `audio/` : Contient les fichiers audio utilisés 
-- `sprites/` : Contient les visuels du jeu
-- `levels/` : Contient les fichiers de niveaux du jeu  
 - `log/` : Contient les scripts d'analyse  pour debugger  
 
 
