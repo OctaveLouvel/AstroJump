@@ -108,22 +108,96 @@ void Planete::updatePos(const float &deltatime)
 //Fonction de test regression de la classe Planete
 void Planete::testRegression()
 {
-    cout << "création de la planète" << endl;
-    Planete p(1, 2, 10, 5, 3);
+    cout<<endl;
+    cout<<"test regression de la classe Planete: "<<endl;
 
-    cout << "Test du constructeur" << endl;
-    assert(p.position[0] == 1);
-    assert(p.position[1] == 2);
-    assert(p.masse == 10);
-    assert(p.rayon == 5);
-    assert(p.rayonAttraction == 3);
+    cout << "constructeur: ";
+    Planete p1(1, 2, 3, 4, 5);
+    assert(p1.position[0] == 1);
+    assert(p1.position[1] == 2);
+    assert(p1.masse == 3);
+    assert(p1.rayon == 4);
+    assert(p1.rayonAttraction == 5);
+    assert(p1.type == 0);
+    assert(p1.vitesse[0] == 0);
+    assert(p1.vitesse[1] == 0);
+    assert(p1.acceleration[0] == 0);
+    assert(p1.acceleration[1] == 0);
 
-    cout << "Test des getters" << endl;
-    assert(p.getPosition()[0] == 1);
-    assert(p.getPosition()[1] == 2);
-    assert(p.getMasse() == 10);
-    assert(p.getRayon() == 5);
-    assert(p.getRayonAttraction() == 3);
+    Planete p2(1, 2, 3, 4, 5, 1, 6, 7, 8, 9);
+    assert(p2.position[0] == 1);
+    assert(p2.position[1] == 2);
+    assert(p2.masse == 3);
+    assert(p2.rayon == 4);
+    assert(p2.rayonAttraction == 5);
+    assert(p2.type == 1);
+    assert(p2.vitesse[0] == 6);
+    assert(p2.vitesse[1] == 7);
+    assert(p2.acceleration[0] == 8);
+    assert(p2.acceleration[1] == 9);
+    cout << "ok" << endl;
 
-    cout << "Tests ok" << endl;
+    cout<< "operateur == : ";
+    Planete p3(1, 2, 3, 4, 5);
+    assert(p1 == p3);
+    assert(!(p1 == p2));
+    cout << "ok" << endl;
+
+    cout << "test des getters";
+    assert(p2.getPosition()[0] == 1);
+    assert(p2.getPosition()[1] == 2);
+    assert(p2.getMasse() == 3);
+    assert(p2.getRayon() == 4);
+    assert(p2.getRayonAttraction() == 5);
+    assert(p2.getType() == 1);
+    assert(p2.getVitesse()[0] == 6);
+    assert(p2.getVitesse()[1] == 7);
+    assert(p2.getAcceleration()[0] == 8);
+    assert(p2.getAcceleration()[1] == 9);
+    cout << "ok" << endl;
+
+    cout << "updatePos: ";
+    p1.updatePos(1);
+    assert(p1.position()[0] == 1);
+    assert(p1.position()[1] == 2);
+    assert(p1.vitesse()[0] == 0);
+    assert(p1.vitesse()[1] == 0);
+
+    Planete p4(1,1,1,1,1,1,1,1,1);
+    p4.updatePos(1);
+    assert(p4.vitesse[0] == 2);
+    assert(p4.vitesse[1] == 2);
+    assert(p4.position[0] == 3);
+    assert(p4.position[1] == 3);
+
+    p4.position[1] = 1080;
+    p4.vitesse[1] = 1;
+    p4.acceleration[1] = 1;
+    p4.updatePos(1);
+    assert(p4.position[1] == 1080);
+    assert(p4.vitesse[1] == -2);
+
+    p4.position[1] = 0;
+    p4.vitesse[1] = 1;
+    p4.acceleration[1] = 1;
+    p4.updatePos(1);
+    assert(p4.position[1] == 0);
+    assert(p4.vitesse[1] == -2);
+
+    p4.position[0] = 0;
+    p4.vitesse[0] = 1;
+    p4.acceleration[0] = 1;
+    p4.updatePos(1);
+    assert(p4.position[0] == 0);
+    assert(p4.vitesse[0] == -2);
+
+    cout<<"ok"<<endl;
+
+    cout << "destruction des objets planètes" << endl;
+    p1.~Planete();
+    p2.~Planete();
+    p3.~Planete();
+    p4.~Planete();
+
+
 }

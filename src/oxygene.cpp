@@ -1,6 +1,7 @@
 #include <iostream>
 #include <time.h>
 #include "oxygene.h"
+#include <assert.h>
 
 using namespace std;
 
@@ -54,5 +55,41 @@ bool Oxygene::perdu()
 
 //Fonction de test regression de la classe Oxygene
 void Oxygene:: testRegression(){
-    cout<<"test regression de la classe Oxygene";
+
+    cout<<endl;
+    cout<<"test regression de la classe Oxygene: "<<endl;
+
+    cout<<"construction de l'objet Oxygene"<<endl;
+    Oxygene oxygene;
+
+
+    cout<<"setTempsRestant:";
+    oxygene.setTempsRestant(chrono::duration<double>(10));
+    assert(TempsRestant.count() == 10);
+    cout<<"ok"<<endl;
+
+    cout<<"getTempsRestant:";
+    assert(oxygene.getTempsRestant().count() == 10);
+    cout<<"ok"<<endl;
+
+    cout<<"start:";
+    oxygene.start(20);
+    assert(StartTime == chrono::steady_clock::now());
+    assert(TempsTotal.count() == 20);
+    assert(TempsRestant.count() == 20);
+    cout<<"ok"<<endl;
+
+    cout<<"getTempsTotal:";
+    assert(oxygene.getTempsTotal().count() == 20);
+    cout<<"ok"<<endl;
+
+    cout<<"perdu:";
+    oxygene.TempsRestant = chrono::duration<double>(10);
+    assert(oxygene.perdu() == false);
+    oxygene.TempsRestant= chrono::duration<double>(0);
+    assert(oxygene.perdu() == true);
+    cout<<"ok"<<endl;
+
+    cout<<"destruction de l'objet Oxygene"<<endl;
+
 }
