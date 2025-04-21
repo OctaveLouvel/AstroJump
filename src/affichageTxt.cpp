@@ -7,9 +7,10 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-
+//Constructeur de la classe AffichageTxt
 AffichageTxt:: AffichageTxt(int hauteur, int largeur) : jeu(hauteur,largeur){}
 
+//Destructeur de la classe AffichageTxt
 unsigned int AffichageTxt::choixNiveau()
 {
     int niveau;
@@ -25,12 +26,15 @@ unsigned int AffichageTxt::choixNiveau()
     return niveau - 1;
 }
 
+//Recupère les événements clavier de l'utilisateur
 void AffichageTxt::getEvent(float &angle, float &intensite, bool &finDuJeu)
 {
-    // cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
-    // cin>>finDuJeu;
-    // if (finDuJeu) { return;}
+    //demande a l'utilisateur s'il veut arreter de jouer
+    cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
+    cin>>finDuJeu;
+    if (finDuJeu) { return;}
 
+    //demande a l'utilisateur de choisir l'angle de déplacement
     cout << "Se déplacer: " << endl
          << " Angle de déplacement (0° <-> 360°)" << endl;
     cin >> angle;
@@ -41,6 +45,7 @@ void AffichageTxt::getEvent(float &angle, float &intensite, bool &finDuJeu)
         cin >> angle;
     }
 
+    //demande a l'utilisateur de choisir l'intensité de déplacement
     cout << "Intensité du déplacement (0 <-> 10): " << endl;
     cin >> intensite;
     while (intensite < 0 || intensite > 10)
@@ -50,6 +55,7 @@ void AffichageTxt::getEvent(float &angle, float &intensite, bool &finDuJeu)
     }
 }
 
+//Affiche les positions du joueur et des planètes
 void AffichageTxt::afficherConsole()
 {
     cout << "Planètes : " << endl;
@@ -78,11 +84,10 @@ void AffichageTxt::afficherConsole()
     cout << endl;
 }
 
+//Boucle principale de l'affichage
 void AffichageTxt::boucle(){
 	float fps = 75;
 	float tick = 240;
-	// float fpscounter = 0, tickcounter = 0;
-	// float deltatimeFps = 1/fps, 
     float deltatimeTick = 1/tick;
 	
 	bool cancel = false, demander = false;
@@ -117,6 +122,7 @@ void AffichageTxt::boucle(){
 }
 
 
+//Initialise le fichier de log
 void AffichageTxt::initFichierLog(){
     ofstream file("../log/log.txt");
 
@@ -144,6 +150,7 @@ void AffichageTxt::initFichierLog(){
     }
 }
 
+//Boucle d'écriture dans le fichier de log
 void AffichageTxt::boucleFichierLog()
 {
     ofstream file("../log/log.txt", ios::app);
