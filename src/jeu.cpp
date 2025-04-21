@@ -411,64 +411,74 @@ void Jeu::calculateIntersection(const Planete* p)
 
 void Jeu:: testRegression()
 {
-    cout<<endl<<"test de regression de la classe Jeu"<<endl;
-}
-/*
-{
-    //Test du constructeur
-    cout<<"Test de la creation du jeu"<<endl;
-    Jeu jeu(100,100);
-    assert(jeu.getHauteur()==100);
-    assert(jeu.getLargeur()==100);
-    assert(jeu.getNbPlanetes()==0);
-    assert (jeu.tab_p.empty());
+    cout<<endl<<"test regression de la classe Jeu"<<endl;
 
-    cout<<"Test de la fonction getNbPlanetes"<<endl;
+    cout<<"constructeur: ";
+    Jeu jeu(100,100);
+    assert(jeu.numNiveau==0);
+    assert(jeu.hauteur==100);
+    assert(jeu.largeur==100);
+    assert(jeu.nbPlanete==0);
+    assert (jeu.tab_p.empty());
+    assert(jeu.finNiveau==false);
+    assert(jeu.perdu==false);
+    cout<<"ok"<<endl;
+
+
+    cout<<"getters: ";
+    //getNbPlanetes
     jeu.nbPlanete = 5;
     assert(jeu.getNbPlanetes()==5);
 
-    cout<<"Test de la fonction getJoueur"<<endl;
-    jeu.j.setPosition(1,2);
-    jeu.j.setLastPosition(3,4);
-    jeu.j.setVitesse(5,6);
-    jeu.j.setAcceleration(7,8);
-    jeu.j.setOrientation(9);
-    jeu.j.setSituation(SUR_PLANETE);
-    assert(jeu.getJoueur().getPosition()[0]==1);
-    assert(jeu.getJoueur().getPosition()[1]==2);
-    assert(jeu.getJoueur().getLastPosition()[0]==3);
-    assert(jeu.getJoueur().getLastPosition()[1]==4);
-    assert(jeu.getJoueur().getVitesse()[0]==5);
-    assert(jeu.getJoueur().getVitesse()[1]==6);
-    assert(jeu.getJoueur().getAcceleration()[0]==7);
-    assert(jeu.getJoueur().getAcceleration()[1]==8);
-    assert(jeu.getJoueur().getSituation()==SUR_PLANETE);
-
-    cout<<"Test de la fonction getPlanete"<<endl;
+    //getJoueur
+    assert(&jeu.getJoueur() == &jeu.j);
+    
+    //getPlanete
     Planete p1(1,2,3,4,5);
-    Planete p2(6,7,8,9,10);
+    jeu.tab_p.clear();
     jeu.tab_p.push_back(p1);
-    jeu.tab_p.push_back(p2);
-    assert(jeu.getPlanete(0).getPosition()[0]==1);
-    assert(jeu.getPlanete(0).getPosition()[1]==2);
-    assert(jeu.getPlanete(0).getMasse()==3);
-    assert(jeu.getPlanete(0).getRayon()==4);
-    assert(jeu.getPlanete(0).getRayonAttraction()==5);
-    assert(jeu.getPlanete(1).getPosition()[0]==6);
-    assert(jeu.getPlanete(1).getPosition()[1]==7);
-    assert(jeu.getPlanete(1).getMasse()==8);
-    assert(jeu.getPlanete(1).getRayon()==9);
-    assert(jeu.getPlanete(1).getRayonAttraction()==10);
-
-    cout<<"Test de la fonction getHauteur"<<endl;
+    assert(&jeu.getPlanete(0) == &jeu.tab_p[0]);
+    
+    //getHauteur
     assert(jeu.getHauteur()==100);
 
-    cout<<"Test de la fonction getLargeur"<<endl;
+    //getLargeur 
     assert(jeu.getLargeur()==100);
 
-    cout<<"Test de la fonction chargerNiveau"<<endl;
-    //a faire quand la fonction sera implémenté
+    //getNumNiveau
+    jeu.numNiveau = 2;
+    assert(jeu.getNumNiveau()==2);
 
+    //getNombreNiveau
+    jeu.maxNumNiveau = 5;
+    assert(jeu.getNombreNiveau()==5);
+
+    //getFinNiveau
+    jeu.finNiveau = true;
+    assert(jeu.getFinNiveau()==true);
+
+    //getPerdu
+    jeu.perdu = false;
+    assert(jeu.getPerdu()==false);
+
+    cout<<"ok"<<endl;
+
+    cout<<"setters: ";
+    //setNumNiveau
+    jeu.setNumNiveau(2);
+    assert(jeu.numNiveau==2);
+
+    //setFinNiveau
+    jeu.setFinNiveau(true);
+    assert(jeu.finNiveau==true);
+
+    //setPerdu
+    jeu.setPerdu(false);
+    assert(jeu.perdu==false);
+
+    cout<<"ok"<<endl;
+
+    /*
     cout<<"Test de la fonction updatePos"<<endl;
     jeu.j.setPosition(1,2);
     jeu.j.setVitesse(3,4);
@@ -548,4 +558,6 @@ void Jeu:: testRegression()
     // bool finDuJeu = false;
 
     cout << "Tous les tests ont réussi." << endl;
-} */
+    
+*/
+} 
