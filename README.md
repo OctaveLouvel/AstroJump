@@ -44,6 +44,14 @@ pip install matplotlib
 python3 log/visualisation.py
 ```
 
+Pour faire tourner la version test regression
+```
+# Dans dossier build
+make astrojump_test
+cd ../bin
+./astrojump_test
+```
+
 ## Documentation
 [Lien vers le site de la documentation Doxygen](http://p2301760.pages.univ-lyon1.fr/projet-s/)
 
