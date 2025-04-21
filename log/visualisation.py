@@ -49,11 +49,6 @@ posJoueur = np.array(posJoueur_list)
 posVit = np.array(posVit_list)
 posAcc = np.array(posAcc_list)
 
-
-# Filtrer les positions des joueurs pour ne garder que celles dans les limites de la fenêtre
-posJoueur = posJoueur[(posJoueur[:, 0] >= 0) & (posJoueur[:, 0] <= float(winS[0])) & 
-                      (posJoueur[:, 1] >= 0) & (posJoueur[:, 1] <= float(winS[1]))]
-
 ###Affichage
 pgcd = np.gcd(int(winS[0]), int(winS[1]))
 a = int(winS[0])/pgcd
@@ -90,23 +85,36 @@ acc = plt.quiver(posJoueur[0][0],posJoueur[0][1],posAcc[0][0]+0.05,posAcc[0][1])
 # plt.legend()
 
 
-i = 1
+# Changed from i = 0 to i = 0 and added better handling for animation
+i = 0
 def animate(frame):
     global posJoueur, posVit, posAcc, i
-    circle.set_center((posJoueur[i][0], posJoueur[i][1]))
-    #joueur.set_offsets((posJoueur[i][0], posJoueur[i][1]))
-    vit.set_offsets((posJoueur[i][0], posJoueur[i][1]))
-    vit.set_UVC(posVit[i][0], posVit[i][1])
-    acc.set_offsets((posJoueur[i][0], posJoueur[i][1]))
-    acc.set_UVC(posAcc[i][0], posAcc[i][1])
-    if i < len(posJoueur)-1:
-        i += 1
-        #plt.pause(1)
-    else:
-        plt.pause(5)
-        i = 0
-    return
     
-anim = FuncAnimation(fig, animate, interval=1, blit=False, frames=500)
+    # Check if i is within bounds before accessing the array
+    if i < len(posJoueur):
+        circle.set_center((posJoueur[i][0], posJoueur[i][1]))
+        #joueur.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+        vit.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+        vit.set_UVC(posVit[i][0], posVit[i][1])
+        acc.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+        acc.set_UVC(posAcc[i][0], posAcc[i][1])
+        
+        # Only increment if we have more than one position
+        if len(posJoueur) > 1 and i < len(posJoueur)-1:
+            i += 1
+        # Don't cycle if there's only one data point
+        elif len(posJoueur) > 1:
+            plt.pause(1)
+            i = 0
+    else:
+        i = 0  # Reset if index is out of bounds
+    
+    return circle, vit, acc  # Return artists that were modified
+    
+# Only create animation if there's enough data to animate
+if len(posJoueur) > 1:
+    anim = FuncAnimation(fig, animate, interval=1, blit=True, frames=len(posJoueur), repeat=True)
+else:
+    print("Animation désactivée: seulement une position disponible.")
 
 plt.show()

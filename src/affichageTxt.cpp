@@ -7,10 +7,10 @@ using namespace std;
 #include "jeu.h"
 #include "assert.h"
 
-//Constructeur de la classe AffichageTxt
-AffichageTxt:: AffichageTxt(int hauteur, int largeur) : jeu(hauteur,largeur){}
+// Constructeur de la classe AffichageTxt
+AffichageTxt::AffichageTxt(int hauteur, int largeur) : jeu(hauteur, largeur) {}
 
-//Destructeur de la classe AffichageTxt
+// Destructeur de la classe AffichageTxt
 unsigned int AffichageTxt::choixNiveau()
 {
     int niveau;
@@ -26,15 +26,17 @@ unsigned int AffichageTxt::choixNiveau()
     return niveau - 1;
 }
 
-//Recupère les événements clavier de l'utilisateur
+// Recupère les événements clavier de l'utilisateur
 void AffichageTxt::getEvent(float &angle, float &intensite, bool &finDuJeu)
 {
-    //demande a l'utilisateur s'il veut arreter de jouer
-    cout<< "Fin du jeu ?: "<<endl<<" 0: non"<<endl<<" 1: oui"<<endl;
-    cin>>finDuJeu;
-    if (finDuJeu) { return;}
+    // demande a l'utilisateur s'il veut arreter de jouer
+    cout << "Fin du jeu ?: " << endl
+         << " 0: non" << endl
+         << " 1: oui" << endl;
+    cin >> finDuJeu;
+    if (finDuJeu) return;
 
-    //demande a l'utilisateur de choisir l'angle de déplacement
+    // demande a l'utilisateur de choisir l'angle de déplacement
     cout << "Se déplacer: " << endl
          << " Angle de déplacement (0° <-> 360°)" << endl;
     cin >> angle;
@@ -45,7 +47,7 @@ void AffichageTxt::getEvent(float &angle, float &intensite, bool &finDuJeu)
         cin >> angle;
     }
 
-    //demande a l'utilisateur de choisir l'intensité de déplacement
+    // demande a l'utilisateur de choisir l'intensité de déplacement
     cout << "Intensité du déplacement (0 <-> 10): " << endl;
     cin >> intensite;
     while (intensite < 0 || intensite > 10)
@@ -53,9 +55,10 @@ void AffichageTxt::getEvent(float &angle, float &intensite, bool &finDuJeu)
         cout << "Intensité invalide, veuillez entrer une intensité entre 0 et 10" << endl;
         cin >> intensite;
     }
+    intensite = intensite/10.f;
 }
 
-//Affiche les positions du joueur et des planètes
+// Affiche les positions du joueur et des planètes
 void AffichageTxt::afficherConsole()
 {
     cout << "Planètes : " << endl;
@@ -84,31 +87,29 @@ void AffichageTxt::afficherConsole()
     cout << endl;
 }
 
-//Boucle principale de l'affichage
-void AffichageTxt::boucle(){
-	float fps = 75;
-	float tick = 240;
-    float deltatimeTick = 1/tick;
-	
-	bool cancel = false, demander = false;
-	float angle, intensite;
-	int numNiveau = 1;
+// Boucle principale de l'affichage
+void AffichageTxt::boucle()
+{
+    float tick = 240;
+    float deltatimeTick = 1 / tick;
 
-	jeu.setNumNiveau(1);
-    cout<< "Niveau : "<< jeu.getNumNiveau() << endl;
+    bool cancel = false;
+    float angle, intensite;
+    int numNiveau = choixNiveau();
+
+    jeu.setNumNiveau(numNiveau);
+    cout << "Niveau : " << jeu.getNumNiveau() << endl;
     initFichierLog();
-	
-	while(!cancel){
-        if(numNiveau != jeu.getNumNiveau()){
+
+    while (!cancel)
+    {
+        if (numNiveau != jeu.getNumNiveau())
+        {
             initFichierLog();
-            cout<< "Niveau : "<< jeu.getNumNiveau() << endl;
+            cout << "Niveau : " << jeu.getNumNiveau() << endl;
         }
 
-        afficherConsole();
-        jeu.update(demander, cancel, deltatimeTick);
-        boucleFichierLog();
-
-        if (demander)
+        if (jeu.getJoueur().getSituation() == SUR_PLANETE)
         {
             cout << "Le joueur est sur une planète" << endl;
             cout << "position du joueur: " << jeu.getJoueur().getPosition()[0] << " , " << jeu.getJoueur().getPosition()[1] << endl;
@@ -117,13 +118,16 @@ void AffichageTxt::boucle(){
             angle *= (M_PI / 180);
             jeu.getJoueur().impulsion(angle, intensite);
         }
-        
-	}
+
+        jeu.update(cancel, deltatimeTick);
+        afficherConsole();
+        boucleFichierLog();
+    }
 }
 
-
-//Initialise le fichier de log
-void AffichageTxt::initFichierLog(){
+// Initialise le fichier de log
+void AffichageTxt::initFichierLog()
+{
     ofstream file("../log/log.txt");
 
     if (file.is_open())
@@ -150,7 +154,7 @@ void AffichageTxt::initFichierLog(){
     }
 }
 
-//Boucle d'écriture dans le fichier de log
+// Boucle d'écriture dans le fichier de log
 void AffichageTxt::boucleFichierLog()
 {
     ofstream file("../log/log.txt", ios::app);
