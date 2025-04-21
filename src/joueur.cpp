@@ -32,46 +32,46 @@ Joueur::~Joueur()
 }
 
 //Mise à jour de la position du joueur
-void Joueur::setPosition(float posX, float posY)
+void Joueur::setPosition(const float &posX, const float &posY)
 {
     position[0] = posX;
     position[1] = posY;
 }
 
-void Joueur::setFirstTimeOnPlanet(bool value)
+void Joueur::setFirstTimeOnPlanet(const bool &value)
 {
     firstTimeOnPlanet = value;
 }
 
 //Met a jour la vitesse du joueur
-void Joueur::setVitesse(float vitX, float vitY)
+void Joueur::setVitesse(const float &vitX, const float &vitY)
 {
     vitesse[0] = vitX;
     vitesse[1] = vitY;
 }
 
 //Met a jour l'acceleration du joueur
-void Joueur::setAcceleration(float accX, float accY)
+void Joueur::setAcceleration(const float &accX, const float &accY)
 {
     acceleration[0] = accX;
     acceleration[1] = accY;
 }
 
 //Met a jour l'orientation du joueur
-void Joueur::setOrientation(float angle)
+void Joueur::setOrientation(const float &angle)
 {
     assert(angle >= 0 && angle <= 360);
     orientation = angle;
 }
 
 //Met a jour la situation du joueur
-void Joueur::setSituation(OuEstJoueur sit)
+void Joueur::setSituation(const OuEstJoueur &sit)
 {
         situation = sit;
 }
 
 //Met a jour la dernière position du joueur
-void Joueur::setLastPosition(float posX, float posY)
+void Joueur::setLastPosition(const float &posX, const float &posY)
 {
     lastPosition[0] = posX;
     lastPosition[1] = posY;
@@ -189,7 +189,7 @@ bool Joueur::getJetpackActive() const
 }
 
 //Met a jour l'etat du jetPack (activé ou désactivé)
-void Joueur::setJetpackActive(bool etat)
+void Joueur::setJetpackActive(const bool &etat)
 {
     jetPackActive = etat;
 }
