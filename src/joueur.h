@@ -71,38 +71,38 @@ public:
      * @param posX : nouvelle position en x
      * @param posY : nouvelle position en y
      */
-    void setPosition(float posX, float posY);
+    void setPosition(const float &posX, const float &posY);
 
     /**
      * @brief Met a jour la vitesse du joueur
      * @param vitX : nouvelle vitesse en x
      * @param vitY : nouvelle vitesse en y
      */
-    void setVitesse(float vitX, float vitY);
+    void setVitesse(const float &vitX, const float &vitY);
 
     /**
      * @brief Met a jour l'acceleration du joueur
      * @param accX : nouvelle acceleration en x
      * @param accY : nouvelle acceleration en y
      */
-    void setAcceleration(float accX, float accY);
+    void setAcceleration(const float &accX, const float &accY);
 
     /**
      * @brief Met a jour l'orientation du joueur
      * @param angle : nouvelle orientation du joueur
      */
-    void setOrientation(float angle);
+    void setOrientation(const float &angle);
 
     /**
      * @brief Met a jour la situation du joueur
      * @param situation : nouvelle situation du joueur
      */
-    void setSituation(OuEstJoueur situation);
+    void setSituation(const OuEstJoueur &situation);
 
     /**
      * @brief Met a jour la derniere position du joueur
      */
-    void setLastPosition(float posX, float posY);
+    void setLastPosition(const float &posX, const float &posY);
 
     /**
      * @brief Rempli le tableau de planete proche
@@ -154,7 +154,7 @@ public:
      * @brief Met a jour FirstTimeOnPlanet
      * @param value : nouvelle valeur booléenne de FirstTimeOnPlanet
      */
-    void setFirstTimeOnPlanet(bool value);
+    void setFirstTimeOnPlanet(const bool &value);
 
     /**
      * @return La postion précedente du joueur
@@ -181,7 +181,7 @@ public:
      * @brief Met a jour si le jetPack est activé
      * @param etat : Etat du jetPack (activé ou désactivé)
      */
-    void setJetpackActive(bool etat);
+    void setJetpackActive(const bool &etat);
 
     /**
      * @return Si le jetPack est actif
