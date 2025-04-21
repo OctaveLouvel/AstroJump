@@ -65,7 +65,7 @@ void Oxygene:: testRegression(){
 
     cout<<"setTempsRestant:";
     oxygene.setTempsRestant(chrono::duration<double>(10));
-    assert(TempsRestant.count() == 10);
+    assert(oxygene.TempsRestant.count() == 10);
     cout<<"ok"<<endl;
 
     cout<<"getTempsRestant:";
@@ -74,9 +74,9 @@ void Oxygene:: testRegression(){
 
     cout<<"start:";
     oxygene.start(20);
-    assert(StartTime == chrono::steady_clock::now());
-    assert(TempsTotal.count() == 20);
-    assert(TempsRestant.count() == 20);
+    assert(oxygene.StartTime == chrono::steady_clock::now());
+    assert(oxygene.TempsTotal.count() == 20);
+    assert(oxygene.TempsRestant.count() == 20);
     cout<<"ok"<<endl;
 
     cout<<"getTempsTotal:";

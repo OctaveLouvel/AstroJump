@@ -158,10 +158,10 @@ void Planete::testRegression()
 
     cout << "updatePos: ";
     p1.updatePos(1);
-    assert(p1.position()[0] == 1);
-    assert(p1.position()[1] == 2);
-    assert(p1.vitesse()[0] == 0);
-    assert(p1.vitesse()[1] == 0);
+    assert(p1.position[0] == 1);
+    assert(p1.position[1] == 2);
+    assert(p1.vitesse[0] == 0);
+    assert(p1.vitesse[1] == 0);
 
     Planete p4(1,1,1,1,1,1,1,1,1);
     p4.updatePos(1);

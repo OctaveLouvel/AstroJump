@@ -261,7 +261,6 @@ void Jeu::update(bool &surPlanete, bool &finDuJeu, float deltatime)
 //Calcul la distance au carre entre le joueur et une planète
 float Jeu::cubicDistance(const Planete &p) const
 {
-    assert(p != nullptr);
     return pow(j.getPosition()[0] - p.getPosition()[0], 2) + pow(j.getPosition()[1] - p.getPosition()[1], 2);
 }
 
