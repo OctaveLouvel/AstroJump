@@ -34,6 +34,15 @@ target_link_libraries(astrojump SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_i
 
 target_link_libraries(astrojump_test nlohmann_json::nlohmann_json)
 
+# Set default build type to Release if not specified
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build." FORCE)
+endif()
+
+# Set the possible values of build type for cmake-gui
+set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS
+  "Debug" "Release" "MinSizeRel" "RelWithDebInfo")
+
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_definitions(-DDEBUG)
 endif()
