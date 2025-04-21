@@ -3,18 +3,14 @@ import numpy as np
 from matplotlib.animation import FuncAnimation
 import os
 
-#Taille de la fenetre
-#nombres de planete
-#Pour chaque planete
-#Position
-#rayon
-#rayonAttraction
-#posJoueur
+# Check file path - try both relative paths
+log_path = "log/log.txt"
+if not os.path.exists(log_path):
+    log_path = "../log/log.txt"
+    if not os.path.exists(log_path):
+        raise FileNotFoundError("Aucune partie détéctée. Veuillez faire une simulation avant de lancer la visualisation.")
 
-if os.path.exists("log/log.txt"):
-    fichier = open("log/log.txt", 'rt')
-else:
-    raise FileNotFoundError("Aucune partie détéctée. Veuillez faire une simulation avant de lancer la visualisation.")
+fichier = open(log_path, 'rt')
 ligneList = fichier.readlines()
 fichier.close()
 
@@ -27,94 +23,179 @@ rayPlanete = ligneList[3][:-2].split(';')
 rayAtraPlanete = ligneList[4][:-2].split(';')
 
 temp = ligneList[5][:-1].split(';')
-posJoueur = np.empty([0,2])
-posVit = np.empty([0,2])
-posAcc = np.empty([0,2])
-# for i in temp:
-#     i = i.split('|')
-#     posJoueur = np.append(posJoueur, [list(map(float,i[0].split(',')))], axis=0)
-#     posVit = np.append(posVit, [list(map(float,i[1].split(',')))], axis=0)
-#     posAcc = np.append(posAcc, [list(map(float,i[2].split(',')))], axis=0)
 posJoueur_list = []
 posVit_list = []
 posAcc_list = []
 
 for i in temp:
-    i = i.split('|')
-    posJoueur_list.append(list(map(float, i[0].split(','))))
-    posVit_list.append(list(map(float, i[1].split(','))))
-    posAcc_list.append(list(map(float, i[2].split(','))))
+    parts = i.split('|')
+    if len(parts) >= 3:
+        posJoueur_list.append(list(map(float, parts[0].split(','))))
+        posVit_list.append(list(map(float, parts[1].split(','))))
+        posAcc_list.append(list(map(float, parts[2].split(','))))
 
 posJoueur = np.array(posJoueur_list)
 posVit = np.array(posVit_list)
 posAcc = np.array(posAcc_list)
 
 ###Affichage
-pgcd = np.gcd(int(winS[0]), int(winS[1]))
-a = int(winS[0])/pgcd
-b = int(winS[1])/pgcd
-fig = plt.figure(figsize=(a,b))
-plt.plot([0,int(winS[0]),int(winS[0]),0,0],[0,0,int(winS[1]),int(winS[1]),0])
+fig_width = 12
+fig_height = fig_width * int(winS[1]) / int(winS[0])
+fig = plt.figure(figsize=(fig_width, fig_height))
+
+plt.grid(True, linestyle='--', alpha=0.7)
+
+plt.plot([0,int(winS[0]),int(winS[0]),0,0],[0,0,int(winS[1]),int(winS[1]),0], 'k-')
+
+plt.xlim(-100, int(winS[0])+100)
+plt.ylim(-100, int(winS[1])+100)
 
 for i in range(nbPlanete):
-    circle = plt.Circle((posPlanete[i][0], posPlanete[i][1]), float(rayPlanete[i]), color='r')
-    plt.gca().add_patch(circle)
-    circle = plt.Circle((posPlanete[i][0], posPlanete[i][1]), float(rayAtraPlanete[i]), color='b', fill=False)
-    plt.gca().add_patch(circle)
+    planet = plt.Circle((posPlanete[i][0], posPlanete[i][1]), float(rayPlanete[i]), color='r', alpha=0.7)
+    plt.gca().add_patch(planet)
+    attraction = plt.Circle((posPlanete[i][0], posPlanete[i][1]), float(rayAtraPlanete[i]), color='b', fill=False, alpha=0.4)
+    plt.gca().add_patch(attraction)
+    plt.text(posPlanete[i][0], posPlanete[i][1], f"Planet {i+1}", ha='center', va='center', color='white')
 
-#Tout afficher en même temps
-# point = plt.scatter(posJoueur[:,0],posJoueur[:,1])
-# print(posAcc[:,0])
-# vit = plt.quiver(posJoueur[:,0],posJoueur[:,1],posVit[:,0],posVit[:,1], 0.1, clim = [0,1])
-# acc = plt.quiver(posJoueur[:,0],posJoueur[:,1],posAcc[:,0],posAcc[:,1], np.sqrt(posAcc[:,0]**2*posAcc[:,1]**2), clim = [0,0.01])
+# Pour montrer le chemin
+path_line, = plt.plot([], [], 'g-', alpha=0.5, linewidth=1.5)
 
-#point = plt.scatter(posJoueur[0][0],posJoueur[0][1])
-circle = plt.Circle((posJoueur[0][0],posJoueur[0][1]), 20, color='g') #Changer le rayon avec la valeur du rayon du joueur
-joueur = plt.gca().add_patch(circle)
-vit = plt.quiver(posJoueur[0][0],posJoueur[0][1],posVit[0][0],posVit[0][1])
-acc = plt.quiver(posJoueur[0][0],posJoueur[0][1],posAcc[0][0]+0.05,posAcc[0][1])
+# Le Joueur
+player_circle = plt.Circle((posJoueur[0][0], posJoueur[0][1]), 20, color='g')
+plt.gca().add_patch(player_circle)
 
+# Vecteurs pour la vitesse et l'accélération
+vel_vector = plt.quiver(posJoueur[0][0], posJoueur[0][1], posVit[0][0], posVit[0][1], color='b', scale=50)
+acc_vector = plt.quiver(posJoueur[0][0], posJoueur[0][1], posAcc[0][0], posAcc[0][1], color='r', scale=50)
 
-# x = np.linspace(0, float(winS[0]), 400)
-# y = -1.29132*x + 99.601
-# mask = (y >= 0) & (y <= float(winS[1]))
-# plt.plot(x[mask], y[mask], label='droite des points', color='g')
+# Ajouter du texte d'information
+info_text = plt.text(10, int(winS[1])-30, "", fontsize=10)
 
-# Afficher les deux points spécifiés
-# plt.scatter([45.208,45.1601], [41.2229,41.1352], color='purple', label='Point de contact')
-# plt.legend()
+# Ajouter un titre et des étiquettes
+plt.title('Visualisation de la Simulation Physique')
+plt.xlabel('Position X')
+plt.ylabel('Position Y')
 
-
-# Changed from i = 0 to i = 0 and added better handling for animation
 i = 0
+trajectory_x = []
+trajectory_y = []
+
+# Add these two helper functions to handle mouse events
+def on_mouse_move(event):
+    """Force visibility when mouse moves over figure"""
+    if not animation_paused[0]:  # Only if animation is running
+        player_circle.set_visible(True)
+        vel_vector.set_visible(True)
+        acc_vector.set_visible(True)
+        path_line.set_visible(True)
+        fig.canvas.draw_idle()
+
+def force_redraw(event):
+    """Force a complete redraw on mouse click"""
+    player_circle.set_visible(True)
+    vel_vector.set_visible(True)
+    acc_vector.set_visible(True)
+    path_line.set_visible(True)
+    fig.canvas.draw_idle()
+
 def animate(frame):
-    global posJoueur, posVit, posAcc, i
+    global posJoueur, posVit, posAcc, i, trajectory_x, trajectory_y
     
-    # Check if i is within bounds before accessing the array
+    # Vérifier si i est dans les limites avant d'accéder au tableau
     if i < len(posJoueur):
-        circle.set_center((posJoueur[i][0], posJoueur[i][1]))
-        #joueur.set_offsets((posJoueur[i][0], posJoueur[i][1]))
-        vit.set_offsets((posJoueur[i][0], posJoueur[i][1]))
-        vit.set_UVC(posVit[i][0], posVit[i][1])
-        acc.set_offsets((posJoueur[i][0], posJoueur[i][1]))
-        acc.set_UVC(posAcc[i][0], posAcc[i][1])
+        # Mettre à jour la position du joueur
+        player_circle.set_center((posJoueur[i][0], posJoueur[i][1]))
+        player_circle.set_visible(True)  # Force visibility
         
-        # Only increment if we have more than one position
-        if len(posJoueur) > 1 and i < len(posJoueur)-1:
-            i += 1
-        # Don't cycle if there's only one data point
-        elif len(posJoueur) > 1:
-            plt.pause(1)
-            i = 0
+        # Mettre à jour les vecteurs de vitesse et d'accélération
+        vel_vector.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+        vel_vector.set_UVC(posVit[i][0], posVit[i][1])
+        vel_vector.set_visible(True)  # Force visibility
+        
+        acc_vector.set_offsets((posJoueur[i][0], posJoueur[i][1]))
+        acc_vector.set_UVC(posAcc[i][0], posAcc[i][1])
+        acc_vector.set_visible(True)  # Force visibility
+        
+        # Mettre à jour la trajectoire
+        trajectory_x.append(posJoueur[i][0])
+        trajectory_y.append(posJoueur[i][1])
+        path_line.set_data(trajectory_x, trajectory_y)
+        
+        # Mettre à jour le texte d'information
+        speed = np.sqrt(posVit[i][0]**2 + posVit[i][1]**2)
+        acc_mag = np.sqrt(posAcc[i][0]**2 + posAcc[i][1]**2)
+        info_text.set_text(f"Frame: {i}/{len(posJoueur)}\nPos: ({posJoueur[i][0]:.1f}, {posJoueur[i][1]:.1f})\nVitesse: {speed:.2f}\nAccélération: {acc_mag:.2f}")
+        
+        i += 1
+        
     else:
-        i = 0  # Reset if index is out of bounds
+        # Réinitialiser pour la boucle
+        i = 0
+        trajectory_x = []
+        trajectory_y = []
+        path_line.set_data(trajectory_x, trajectory_y)
     
-    return circle, vit, acc  # Return artists that were modified
-    
-# Only create animation if there's enough data to animate
+    return player_circle, vel_vector, acc_vector, path_line, info_text
+
+def on_close(event):
+    plt.close('all')
+
+fig.canvas.mpl_connect('close_event', on_close)
+
+# Connect the mouse event handlers
+fig.canvas.mpl_connect('motion_notify_event', on_mouse_move)
+fig.canvas.mpl_connect('button_press_event', force_redraw)
+
+# Ajouter une barre d'outils pour mettre en pause/jouer
+from matplotlib.widgets import Button
+
+# Créer des axes pour les boutons
+pause_ax = plt.axes([0.7, 0.01, 0.1, 0.05])
+reset_ax = plt.axes([0.81, 0.01, 0.1, 0.05])
+
+# Créer des boutons
+pause_button = Button(pause_ax, 'Pause/Play')
+reset_button = Button(reset_ax, 'Réinitialiser')
+
+# Animation mise en pause/jouer state
+animation_paused = [False]
+anim = None
+
+def toggle_pause(event):
+    animation_paused[0] = not animation_paused[0]
+    if animation_paused[0]:
+        anim.event_source.stop()
+    else:
+        anim.event_source.start()
+
+def reset_animation(event):
+    global i, trajectory_x, trajectory_y
+    i = 0
+    trajectory_x = []
+    trajectory_y = []
+    path_line.set_data(trajectory_x, trajectory_y)
+    player_circle.set_center((posJoueur[0][0], posJoueur[0][1]))
+    vel_vector.set_offsets((posJoueur[0][0], posJoueur[0][1]))
+    vel_vector.set_UVC(posVit[0][0], posVit[0][1])
+    acc_vector.set_offsets((posJoueur[0][0], posJoueur[0][1]))
+    acc_vector.set_UVC(posAcc[0][0], posAcc[0][1])
+    info_text.set_text("")
+    fig.canvas.draw_idle()
+
+pause_button.on_clicked(toggle_pause)
+reset_button.on_clicked(reset_animation)
+
+# Seulement créer l'animation s'il y a suffisamment de données pour animer
 if len(posJoueur) > 1:
-    anim = FuncAnimation(fig, animate, interval=1, blit=True, frames=len(posJoueur), repeat=True)
+    anim = FuncAnimation(fig, animate, interval=50, blit=False,  # Changed to blit=False
+                        frames=len(posJoueur), repeat=True)
 else:
     print("Animation désactivée: seulement une position disponible.")
 
-plt.show()
+try:
+    plt.tight_layout()
+    plt.show()
+except Exception as e:
+    print(f"Error during animation: {e}")
+finally:
+    plt.close('all')
