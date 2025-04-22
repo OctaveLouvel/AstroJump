@@ -5,7 +5,7 @@
       "ID": 0,
       "planetes": [
         {"x":500,"y":500, "masse":100,"rayon":100,"rayonAttraction":300,"type":0},
-        {"x":1500,"y":500, "masse":100,"rayon":100,"rayonAttraction":500,"type":0},
+        {"x":1500,"y":500, "masse":300,"rayon":300,"rayonAttraction":500,"type":0},
         {"x":2150,"y":500, "vitessex":0 ,"vitessey":-150, "masse":100,"rayon":60,"rayonAttraction":100,"type":1},
         {"x":2500,"y":500, "masse":100,"rayon":100,"rayonAttraction":200,"type":0},
         {"x":4000,"y":500, "vitessex":0 ,"vitessey":90, "masse":100,"rayon":100,"rayonAttraction":300,"type":2}

@@ -10,7 +10,6 @@ using namespace std;
 // Constructeur de la classe AffichageTxt
 AffichageTxt::AffichageTxt(int hauteur, int largeur) : jeu(hauteur, largeur) {}
 
-// Destructeur de la classe AffichageTxt
 unsigned int AffichageTxt::choixNiveau()
 {
     int niveau;
@@ -55,7 +54,7 @@ void AffichageTxt::getEvent(float &angle, float &intensite, bool &finDuJeu)
         cout << "Intensité invalide, veuillez entrer une intensité entre 0 et 10" << endl;
         cin >> intensite;
     }
-    intensite = intensite/10.f;
+    intensite = intensite/5.f;
 }
 
 // Affiche les positions du joueur et des planètes
@@ -103,12 +102,7 @@ void AffichageTxt::boucle()
 
     while (!cancel)
     {
-        if (numNiveau != jeu.getNumNiveau())
-        {
-            initFichierLog();
-            cout << "Niveau : " << jeu.getNumNiveau() << endl;
-        }
-
+        jeu.update(cancel, deltatimeTick);
         if (jeu.getJoueur().getSituation() == SUR_PLANETE)
         {
             cout << "Le joueur est sur une planète" << endl;
@@ -116,12 +110,20 @@ void AffichageTxt::boucle()
 
             getEvent(angle, intensite, cancel);
             angle *= (M_PI / 180);
+            cout << angle << endl;
             jeu.getJoueur().impulsion(angle, intensite);
         }
-
-        jeu.update(cancel, deltatimeTick);
+        if (numNiveau != jeu.getNumNiveau())
+        {
+            cancel = true;
+            cout << "Bien joué vous avez réussit" << endl;
+            return;
+            
+        }
         afficherConsole();
         boucleFichierLog();
+        // Faire une pause
+        this_thread::sleep_for(chrono::milliseconds(static_cast<int>(deltatimeTick * 1000)));
     }
 }
 

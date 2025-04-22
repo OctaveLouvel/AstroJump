@@ -115,8 +115,14 @@ public:
      */
     void draw();
 
+    /**
+     * @brief Dessine les étoiles de fond 
+     */
     void drawEtoiles();
 
+    /**
+     * @brief Dessine le niveau d'oxygene et le jetpack s'il est actif
+     */
     void drawHud();
 
     /**
@@ -135,10 +141,24 @@ public:
      */
     void drawDebugPanel(const float angle, const float angleSouris, const float anglePlanete);
 
+    /**
+     * @brief Affiche du texte pour le tuto
+     */
     void drawTuto(const string &texte);
 
+    /**
+     * @brief Affiche le tuto pour jouer dans le niveau tuto
+     */
     void NiveauTuto();
     
+    /**
+     * @brief Dessine un cercle
+     *
+     * @param rayon Rayon du cercle
+     * @param posX Position X du cercle
+     * @param posY Position Y du cercle
+     * @param plein Booléen qui indique si le cercle est plein ou non
+     */
     #ifdef DEBUG
     void drawCircle(float rayon, const float posX, const float posY, bool plein);
     #endif

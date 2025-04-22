@@ -18,7 +18,7 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(192
 		SDL_Quit();
 	}
 
-	font = TTF_OpenFont("../data/ARIAL.TTF", 72);
+	font = TTF_OpenFont("../data/fonts/ARIAL.TTF", 72);
 	if (!font)
 	{
 		cout << "Error loading font: " << TTF_GetError() << endl;
@@ -107,7 +107,7 @@ SDL_Texture *AffichageSDL::LoadTexture(const char *file, SDL_Renderer *ren)
 void AffichageSDL::loadSprites()
 {
 	// chargement des planètes "normales"
-	texPlanetes = LoadTexture("../sprites/Planetes.png", renderer);
+	texPlanetes = LoadTexture("../data/sprites/Planetes.png", renderer);
 	if (!texPlanetes)
 	{
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
@@ -118,16 +118,16 @@ void AffichageSDL::loadSprites()
 	recPlaneteEtoile = {1120, 0, 960, 960};
 	recPlaneteNormale = {0, 0, 960, 960};
 	// chargement du joueur
-	texJoueur = LoadTexture("../sprites/Astronaute.png", renderer);
+	texJoueur = LoadTexture("../data/sprites/Astronaute.png", renderer);
 	if (!texJoueur)
 	{
 		cout << "Erreur lors du chargement de la texture de la planete : " << IMG_GetError() << endl;
 	}
 	recJoueurSol = {0, 0, 23, 40};
-	recJoueurImpu = {23, 0, 23, 37};
-	recJoueur = {23 * 2, 0, 23, 32};
+	recJoueurImpu = {32, 0, 23, 37};
+	recJoueur = {32 * 2, 0, 23, 32};
 
-	texAccessoires = LoadTexture("../sprites/Accessoires.png", renderer);
+	texAccessoires = LoadTexture("../data/sprites/Accessoires.png", renderer);
 	if (!texAccessoires)
 	{
 
@@ -146,20 +146,16 @@ void AffichageSDL::loadSprites()
 	etoile3 = {32, 0, 15, 15};
 	etoile4 = {32, 16, 15, 15};
 
-	bulleTuto = LoadTexture("../sprites/BulleTuto.png", renderer);
+	bulleTuto = LoadTexture("../data/sprites/BulleTuto.png", renderer);
 	if (!bulleTuto)
 	{
 		std::cout << "Erreur lors du chargement de la texture de la bulle : " << IMG_GetError() << std::endl;
 	}
-
-	// recJoueurSol = {0,0,24,24};
-	// recJoueurImpu = {24,0,24,40};
-	// recJoueur = {24*2,0,24,128/4};
 }
 
 void AffichageSDL::loadAudio()
 {
-	musiqueFond = Mix_LoadMUS("../audio/fond2.wav");
+	musiqueFond = Mix_LoadMUS("../data/audio/fond.wav");
 	if (!musiqueFond)
 	{
 		cout << "Erreur lors du chargement de la musique de fond : " << Mix_GetError() << endl;
@@ -169,27 +165,27 @@ void AffichageSDL::loadAudio()
 		Mix_VolumeMusic(MIX_MAX_VOLUME / 10);
 	}
 
-	sonPerdu = Mix_LoadWAV("../audio/sonPerdu.mp3");
+	sonPerdu = Mix_LoadWAV("../data/audio/sonPerdu.mp3");
 	if (!sonPerdu)
 	{
-		cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
+		cout << "Erreur lors du chargement du son de mort : " << Mix_GetError() << endl;
 	}
 	else
 	{
 		Mix_VolumeChunk(sonPerdu, MIX_MAX_VOLUME / 15);
 	}
 
-	sonSaut = Mix_LoadWAV("../audio/sonSaut.ogg");
+	sonSaut = Mix_LoadWAV("../data/audio/sonSaut.ogg");
 	if (!sonSaut)
 	{
-		cout << "Erreur lors du chargement du son pour l'étoile : " << Mix_GetError() << endl;
+		cout << "Erreur lors du chargement du son pour le saut : " << Mix_GetError() << endl;
 	}
 	else
 	{
 		Mix_VolumeChunk(sonSaut, MIX_MAX_VOLUME / 10);
 	}
 
-	sonFin = Mix_LoadWAV("../audio/sonFin.wav");
+	sonFin = Mix_LoadWAV("../data/audio/sonFin.wav");
 	if (!sonFin)
 	{
 		cout << "Erreur lors du chargement du son pour la planète de fin : " << Mix_GetError() << endl;
@@ -198,7 +194,7 @@ void AffichageSDL::loadAudio()
 	{
 		Mix_VolumeChunk(sonFin, MIX_MAX_VOLUME / 15);
 	}
-	sonJetpack = Mix_LoadWAV("../audio/jetpack.wav");
+	sonJetpack = Mix_LoadWAV("../data/audio/jetpack.wav");
 	if (!sonJetpack)
 	{
 		cout << "Erreur lors du chargement du son pour le jetpack : " << Mix_GetError() << endl;
