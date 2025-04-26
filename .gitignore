@@ -8,6 +8,7 @@ log/*
 !log/visualisation.py
 !*/.gitkeep 
 !doc/Diagramme de Gantt.pdf
+!doc/Soutenance Lifapcd.pdf
 !doc/Diagramme des Classe.png
 !doc/doxyfile
 !doc/mainpage.md

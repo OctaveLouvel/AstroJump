@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.10)
 project(Project-S)
 
 find_package(SDL2 REQUIRED)
@@ -30,7 +30,7 @@ add_executable(astrojump_test ${SRCS_TEST})
 
 target_link_libraries(astrojump_txt nlohmann_json::nlohmann_json)
 
-target_link_libraries(astrojump SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image SDL2_mixer nlohmann_json::nlohmann_json)
+target_link_libraries(astrojump SDL2::SDL2main SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image SDL2_mixer nlohmann_json::nlohmann_json)
 
 target_link_libraries(astrojump_test nlohmann_json::nlohmann_json)
 
@@ -48,12 +48,3 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
 endif()
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -ggdb")
-
-# Pas besoin car page web mais remetre pour les erreurs de doc
-find_program(DOXYGEN_PATH doxygen REQUIRED)
-add_custom_target(documentation ALL
-    COMMAND doxygen doc/doxyfile
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Génération de la doc Doxygen"
-    VERBATIM
-)
