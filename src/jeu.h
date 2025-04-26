@@ -123,13 +123,12 @@ public:
 
     /**
      * @brief Appelé chaque frame pour mettre a jour les position et la situation du joueur et de la planète
-     * @param surPlanete : Booleen qui est à vrai si le joueur est sur une planète
      * @param finDuJeu  : Booleen qui est a vrai si le jeu est fini
      * @param deltatime : Le temps écoulé depuis la dernière mise à jour
      */
-    void update(bool &finDuJeu, float deltatim);
+    void update(bool &finDuJeu, float deltatime);
 
-    // asseceurs
+    // accesseurs
     /**
      * @return entier, le nombre de planetes
      */

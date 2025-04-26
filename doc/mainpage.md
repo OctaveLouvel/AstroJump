@@ -84,7 +84,7 @@ cd ../bin
    - Par exemple [MinGW-w64](https://mingw-w64.org/downloads/)
 4. Installez les dépendances SDL2 :
    - Téléchargez les bibliothèques de développement Windows pour [SDL2](https://github.com/libsdl-org/SDL/releases), [SDL2_ttf](https://github.com/libsdl-org/SDL_ttf/releases), [SDL2_image](https://github.com/libsdl-org/SDL_image/releases), et [SDL2_mixer](https://github.com/libsdl-org/SDL_mixer/releases)
-   - Extrayez tous les fichiers dans un dossier accessible (par exemple, C:\SDL2)
+   - Extrayez tous les fichiers dans un dossier accessible (par exemple, C:\\SDL2)
 
 ### Compilation avec MinGW
 1. Clonez le dépôt :

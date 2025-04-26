@@ -6,7 +6,7 @@
 #include <math.h>
 
 /**
- * @enum Enumeration pour la situation du joueur (SUR_PLANETE, DANS_ATTRACTION, DANS_ESPACE)
+ * @enum OuEstJoueur Enumération pour la situation du joueur (SUR_PLANETE, DANS_ATTRACTION, DANS_ESPACE)
  */
 enum OuEstJoueur
 {

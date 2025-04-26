@@ -4,7 +4,7 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 
-AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(1920, 1080), text(NULL), tuto(NULL), texPlanetes(NULL), texJoueur(NULL), texAccessoires(NULL), bulleTuto(NULL)
+AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(1920, 1080), text(NULL), tuto(NULL), bulleTuto(NULL), texPlanetes(NULL), texJoueur(NULL), texAccessoires(NULL)
 {
 	if (SDL_Init(SDL_INIT_VIDEO) < 0)
 	{
@@ -45,6 +45,12 @@ AffichageSDL::AffichageSDL(unsigned int hauteur, unsigned int largeur) : jeu(192
 
 AffichageSDL::~AffichageSDL()
 {
+	// Clean up buttons
+	for (auto& btn : buttons) {
+		delete btn;
+	}
+	buttons.clear();
+	
 	// Detruit tout
 	TTF_CloseFont(font);
 	if (text)
@@ -151,6 +157,34 @@ void AffichageSDL::loadSprites()
 	{
 		std::cout << "Erreur lors du chargement de la texture de la bulle : " << IMG_GetError() << std::endl;
 	}
+}
+
+// Button methods implementation
+void AffichageSDL::addButton(float x, float y, float width, float height, const string& text) {
+    Bouton* btn = new Bouton(x, y, width, height, text);
+    btn->createTextTexture(renderer, font);
+    buttons.push_back(btn);
+}
+
+void AffichageSDL::handleButtonEvents(int mouseX, int mouseY, bool clicked) {
+    for (auto& btn : buttons) {
+        // Check if mouse is over button
+        bool hovered = btn->containsPoint(mouseX, mouseY);
+        btn->setHovered(hovered);
+        
+        // If clicked and hovering over button
+        if (clicked && hovered) {
+            btn->setClicked(true);
+        } else if (!clicked) {
+            btn->setClicked(false);
+        }
+    }
+}
+
+void AffichageSDL::renderButtons() {
+    for (auto& btn : buttons) {
+        btn->render(renderer);
+    }
 }
 
 void AffichageSDL::loadAudio()
@@ -269,6 +303,9 @@ void AffichageSDL::getEvent(bool &cancel)
 
 	while (SDL_PollEvent(&event))
 	{
+		// Get mouse position
+		SDL_GetMouseState(&mousX, &mousY);
+		
 		switch (event.type)
 		{
 		// Event de cliquer sur la croix de la fenetre
@@ -276,6 +313,9 @@ void AffichageSDL::getEvent(bool &cancel)
 			cancel = true;
 			break;
 		case SDL_MOUSEBUTTONDOWN:
+			// Handle button clicks
+			handleButtonEvents(mousX, mousY, true);
+			
 			if (jeu.getJoueur().getSituation() == SUR_PLANETE)
 			{
 				if (tempImpu == 0)
@@ -288,6 +328,9 @@ void AffichageSDL::getEvent(bool &cancel)
 		case SDL_MOUSEBUTTONUP:
 			if (jeu.getJoueur().getSituation() == SUR_PLANETE)
 			{
+				// Handle button releases
+				handleButtonEvents(mousX, mousY, false);
+				
 				if (sonSaut)
 				{
 					Mix_PlayChannel(1, sonSaut, 0);
@@ -611,6 +654,9 @@ void AffichageSDL::draw()
 
 	drawHud();
 
+	// Render buttons last so they appear on top
+	renderButtons();
+	
 	SDL_RenderPresent(renderer);
 }
 
@@ -683,6 +729,7 @@ void AffichageSDL::drawEtoiles()
 	}
 }
 
+#ifdef DEBUG
 void AffichageSDL::drawDebugPanel(const float angle, const float angleMouse, const float anglePlanete)
 {
 	SDL_Color color = {255, 255, 255};
@@ -725,6 +772,7 @@ void AffichageSDL::drawDebugPanel(const float angle, const float angleMouse, con
 		}
 	}
 }
+#endif
 
 void AffichageSDL::NiveauTuto()
 {
