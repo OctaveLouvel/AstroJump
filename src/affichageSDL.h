@@ -15,6 +15,12 @@
 
 using namespace std;
 
+enum GameState{
+	MENU,
+	JEU,
+	PAUSE
+};
+
 /**
  * @class AffichageSDL
  *
@@ -43,6 +49,8 @@ private:
 
     // Jeu
     Jeu jeu;
+
+    GameState gameState;
     
     // Textures
     SDL_Texture* text;

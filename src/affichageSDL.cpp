@@ -248,8 +248,13 @@ void AffichageSDL::boucleNiveau()
 
 	bool cancel = false;
 	tempImpu = 0;
+	gameState = MENU;
 
-	jeu.setNumNiveau(jeu.getNumNiveau());
+	//init des button du menu
+	Bouton* buttonMenu = new Bouton(jeu.getLargeur()/2 - 150, 300, 300, 70, "Jouer");
+	buttonMenu->createTextTexture(renderer,font);
+	buttons.push_back(buttonMenu);
+
 	loadSprites();
 	loadAudio();
 
@@ -269,29 +274,44 @@ void AffichageSDL::boucleNiveau()
 		{
 			Mix_PlayChannel(1, sonPerdu, 0);
 		}
-
 		getEvent(cancel);
-		if (deltatimeTick >= 1 / tick)
+
+		switch (gameState)
 		{
-			// cout << "Deltatime Tick: " << deltatimeTick << endl;
-			tickcounter = SDL_GetPerformanceCounter();
-			int mousX, mousY;
-			SDL_GetMouseState(&mousX, &mousY);
-			
-			if (jeu.getJoueur().getPosition()[0] > jeu.getLargeur() / 3) 
-				mousX = -int(jeu.getLargeur() / 3) + jeu.getJoueur().getPosition()[0] + mousX;
-			jeu.getJoueur().JetPack(mousX, mousY); 
-			
-			jeu.update(cancel, deltatimeTick);
+		case MENU:
+			break;
+			SDL_SetRenderDrawColor(renderer, 0, 10, 20, SDL_ALPHA_OPAQUE);
+			SDL_RenderClear(renderer);
+			renderButtons();
+			SDL_RenderPresent(renderer);
+		case JEU:
+			if (deltatimeTick >= 1 / tick)
+			{
+				tickcounter = SDL_GetPerformanceCounter();
+				int mousX, mousY;
+				SDL_GetMouseState(&mousX, &mousY);
+				
+				if (jeu.getJoueur().getPosition()[0] > jeu.getLargeur() / 3) 
+					mousX = -int(jeu.getLargeur() / 3) + jeu.getJoueur().getPosition()[0] + mousX;
+				jeu.getJoueur().JetPack(mousX, mousY); 
+				
+				jeu.update(cancel, deltatimeTick);
+				if (deltatimeFps >= 1 / fps)
+				{
+					// cout << "Deltatime Fps: " << deltatimeFps << endl;
+					fpscounter = SDL_GetPerformanceCounter();
+					draw();
+				}
+				deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter) / (float)SDL_GetPerformanceFrequency();
+				deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter) / (float)SDL_GetPerformanceFrequency();
+			}
+			break;
+		case PAUSE:
+			break;
 		}
-		if (deltatimeFps >= 1 / fps)
-		{
-			// cout << "Deltatime Fps: " << deltatimeFps << endl;
-			fpscounter = SDL_GetPerformanceCounter();
-			draw();
-		}
-		deltatimeFps = (SDL_GetPerformanceCounter() - fpscounter) / (float)SDL_GetPerformanceFrequency();
-		deltatimeTick = (SDL_GetPerformanceCounter() - tickcounter) / (float)SDL_GetPerformanceFrequency();
+
+		
+		
 	}
 }
 
