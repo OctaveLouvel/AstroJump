@@ -138,3 +138,23 @@ firefox doc/html/index.html
 - **Bibliothèques SDL introuvables** : Assurez-vous que les bibliothèques SDL2 sont correctement installées et que CMake peut les trouver en utilisant CMAKE_PREFIX_PATH
 - **Le jeu plante au démarrage** : Vérifiez que tous les fichiers de ressources sont à l'emplacement correct
 - **La visualisation en mode texte ne fonctionne pas** : Vérifiez que Python et tous les packages requis sont correctement installés
+
+## Créer un ZIP portable (Linux + Windows)
+
+Le projet est configuré pour installer uniquement l'exécutable `astrojump` (version SDL), les ressources (`data/`) et les dépendances SDL runtime, puis générer une archive ZIP via CPack.
+
+### Linux natif
+1. Configurez dans un dossier de build Linux.
+2. Construisez les cibles.
+3. Générez le package avec la cible `package`.
+4. Récupérez le ZIP dans le dossier de build.
+
+### Windows depuis Linux (cross-compilation)
+1. Installez MinGW-w64 et les bibliothèques SDL2 Windows (SDL2, SDL2_ttf, SDL2_image, SDL2_mixer).
+2. Configurez un build Windows séparé avec `-DCMAKE_SYSTEM_NAME=Windows` et une toolchain MinGW.
+3. Pointez `CMAKE_PREFIX_PATH` vers vos dépendances SDL Windows.
+4. Construisez puis lancez la cible `package` pour obtenir un ZIP Windows.
+
+### Remarques importantes
+- Faites un ZIP Linux sur Linux, et un ZIP Windows avec la toolchain Windows (MinGW).
+- Pour Linux, la portabilité dépend de la version de glibc de la machine cible. Idéalement, build sur une distribution assez ancienne pour maximiser la compatibilité.
